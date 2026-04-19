@@ -53,4 +53,4 @@ Ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) aufma
 
 ### Falsche Farbtemperatur-Bereiche oder kaputte Metadaten
 
-Manche Gerätemodelle liefern falsche Metadaten über die Cloud. Der Adapter hat eingebaute Korrekturen für bekannte Fälle. Findest du einen neuen, kannst du einen **Community-Quirk** ergänzen (eine JSON-Datei in `/opt/iobroker/iobroker-data/govee-smart.0/community-quirks.json`). Das Format steht im [README](https://github.com/krobipd/ioBroker.govee-smart#community-quirks). Meistens besser: über GitHub Issue melden (mit Diagnostics-Export) — eingebaute Quirks helfen allen.
+Manche Gerätemodelle liefern falsche Metadaten über die Cloud. Der Adapter hat eingebaute Korrekturen für bekannte Fälle, und du kannst für neue Fälle selbst nachtragen ohne auf ein Release zu warten. Siehe **[Geräte-Korrekturen](Geraete-Korrekturen)** für die Liste der eingebauten Korrekturen, das Dateiformat und wie du einen neuen Fall meldest.

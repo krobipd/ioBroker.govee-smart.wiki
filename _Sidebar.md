@@ -6,6 +6,7 @@
 - [Scenes and Snapshots](Scenes-and-Snapshots)
 - [Groups](Groups)
 - [Behavior](Behavior)
+- [Device Quirks](Device-Quirks)
 
 ### Deutsch
 
@@ -15,3 +16,4 @@
 - [Szenen und Snapshots](Szenen-und-Snapshots)
 - [Gruppen](Gruppen)
 - [Verhalten](Verhalten)
+- [Geräte-Korrekturen](Geraete-Korrekturen)
