@@ -11,5 +11,6 @@ Diese Wiki ist für **Benutzer des Adapters** geschrieben, nicht für Entwickler
 - **[Szenen und Snapshots](Szenen-und-Snapshots)** — warum das Szenen-Dropdown leer sein kann, der Speed-Slider, die zwei verschiedenen Snapshot-Arten
 - **[Gruppen](Gruppen)** — wie Govee-Gruppen hier funktionieren, was du für volle Gruppensteuerung brauchst
 - **[Verhalten](Verhalten)** — Ordnernamen, Startdauer, was tun wenn etwas nicht stimmt
+- **[Geräte-Korrekturen](Geraete-Korrekturen)** — SKU-spezifische Korrekturen wenn ein Gerät falsche Metadaten meldet (brauchst du selten)
 
 Bugs oder Wünsche bitte über [GitHub Issues](https://github.com/krobipd/ioBroker.govee-smart/issues).

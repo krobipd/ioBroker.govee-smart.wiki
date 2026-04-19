@@ -11,5 +11,6 @@ This wiki is written for **users of the adapter**, not developers. It explains t
 - **[Scenes and Snapshots](Scenes-and-Snapshots)** — why the scene dropdown can be empty, the speed slider, the two different snapshot types
 - **[Groups](Groups)** — how Govee groups work here, what you need for full group control
 - **[Behavior](Behavior)** — folder naming, startup time, what to do if something looks wrong
+- **[Device Quirks](Device-Quirks)** — per-SKU corrections when a device reports wrong metadata (you rarely need this)
 
 For bug reports or feature requests please use [GitHub Issues](https://github.com/krobipd/ioBroker.govee-smart/issues).
