@@ -1,0 +1,78 @@
+**English** | [Deutsch](Segmente)
+
+# Segments
+
+LED strips are split into **segments** — individually addressable color zones. A 3 m strip might have 15 of them, a 10 m strip 40+.
+
+## Why the count is sometimes wrong
+
+Govee Cloud often reports incorrect numbers:
+
+- **Under-reported:** Cloud says 15, your strip physically has 20 (common for long strips)
+- **Self-contradicting:** Cloud returns 10 for brightness *and* 15 for color in the same response (e.g., H70D1 Icicle)
+
+The adapter handles both:
+
+- Starts with the smaller value (conservative default)
+- Learns the real count from MQTT pushes and **corrects upward** as soon as the device reveals the truth
+- Persists the learned count — survives restarts
+
+In most cases you don't have to do anything. Set any segment to any color once; the real count arrives shortly after via MQTT.
+
+## The Segment Detection Wizard
+
+If you want to measure *right now*, or if you have a **cut strip with gaps**, use the wizard.
+
+**Where:** Adapter settings → tab **Segment Detection**.
+
+**How:**
+
+1. Pick the LED strip from the dropdown (only online devices are listed)
+2. Click **▶ Start** — the first segment flashes bright white, the rest go dark
+3. Look at the strip:
+   - Lights up where it should? → **✓ Ja, sichtbar**
+   - Dark at this position? → **✗ Nein, dunkel**
+   - Strip ends here, nothing lights up anymore? → **■ Fertig – Strip zu Ende**
+4. Repeat per segment. The wizard measures the real length and spots gaps automatically.
+5. Done — everything is written to the state tree and persisted.
+
+The session aborts itself after 5 minutes of inactivity and restores the previous colors.
+
+## Cut strips (manual mode)
+
+Physically cut or broken segments need a **manual list** of the indices that actually exist. The wizard writes this when you answer "No" somewhere in the middle:
+
+- `segments.manual_mode` = `true`
+- `segments.manual_list` = e.g., `"0-8,10-14"` (segment 9 is cut)
+
+You can also set these states by hand without the wizard. Formats for `manual_list`:
+
+| Value | Meaning |
+|---|---|
+| `0-9` | Segments 0 through 9 |
+| `0-8,10-14` | Segments 0-8 and 10-14, skip 9 |
+| `0,1,2,3,4` | Same as `0-4` |
+
+Set `manual_mode` back to `false` and the strip is treated as contiguous again.
+
+## Batch commands
+
+Setting 20 segments one by one means 20 state writes. Instead, write one string to `segments.command`:
+
+**Format:** `segments:color:brightness`
+
+| Command | Effect |
+|---|---|
+| `all:#ff0000:50` | All segments red, 50% brightness |
+| `1-5:#00ff00` | Segments 1-5 green, brightness unchanged |
+| `0,3,7:#0000ff:80` | Segments 0, 3 and 7 blue, 80% |
+| `all::30` | Brightness to 30%, color unchanged (mind the `::`) |
+| `2-4:ff8800` | `#` is optional |
+
+Indices start at 0. Values above the real count are clamped. At least color *or* brightness must be given.
+
+## Limits
+
+- Segment control needs an **API key** (the definitions come from the Cloud)
+- The device must be reachable on LAN (check `info.online`)
+- Setting segment colors while the strip is in Scene, Gradient or Music mode works — the adapter automatically switches to color mode first (costs about 150 ms)

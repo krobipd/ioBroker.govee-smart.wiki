@@ -1,0 +1,104 @@
+**English** | [Deutsch](Szenen-und-Snapshots)
+
+# Scenes and Snapshots
+
+## Scenes
+
+### Where scenes come from
+
+The `scenes.light_scene` dropdown lists every scene available for *this specific device model*. The list comes from the **Govee Cloud API**, so you need an **API key** for it to populate. Once loaded, the list is cached locally — zero Cloud calls on later starts.
+
+Activation is **local** — the adapter sends the scene over LAN, not via Cloud. Fast, and works offline after the first load.
+
+### Why the dropdown can be empty
+
+- **No API key** — the list needs the Cloud, even though activation doesn't
+- **First Cloud load failed** (rate limit, network hiccup) — restart the adapter, it retries
+- **Device genuinely has no scenes** — some models don't
+
+### Scene variants (A, B, C, D)
+
+Many scenes come in multiple visual versions. The adapter lists each variant separately: `"Aurora-A"`, `"Aurora-B"` and so on. Pick the one you like.
+
+### Scene speed
+
+Some scenes support speed adjustment. For those, a **`scenes.scene_speed`** slider appears (0 = slowest, higher = faster).
+
+**Important:** Setting the speed does *not* change the currently running scene. Set the speed first, then re-select the scene in the dropdown — the speed applies on the next activation.
+
+### DIY scenes
+
+User-created scenes from the Govee Home app show up in the separate **`scenes.diy_scene`** dropdown. Same rules: loaded from Cloud, activated locally.
+
+## Music mode
+
+Activated via `music.music_mode`. The device listens through its built-in microphone.
+
+| State | What it does |
+|---|---|
+| `music_mode` | Which effect (Energic, Spectrum, Rolling, Rhythm, ...) |
+| `music_sensitivity` | Microphone sensitivity 0–100 |
+| `music_auto_color` | Automatic color cycling on/off |
+
+## Dropdown reset
+
+A light can only be in **one mode at a time**. Switching modes snaps the other dropdowns back to `"---"`:
+
+- Selecting a **scene** resets music and both snapshot dropdowns
+- Selecting a **music mode** resets scenes and snapshots
+- Changing **color or color temperature** resets all mode dropdowns
+
+`"---"` in a dropdown means "that mode is not currently active". It's status, not a bug.
+
+## Snapshots — the two kinds
+
+There are **two different** snapshot systems in the state tree, and they are **not the same thing**. This is the single biggest confusion, so here's the short version:
+
+| Type | Datapoint | Created where | Captures |
+|---|---|---|---|
+| **Cloud snapshot** | `snapshots.snapshot` | In the Govee Home app | Full state incl. scenes, effects, segments |
+| **Local snapshot** | `snapshots.snapshot_local` | By this adapter | Visible state (power, brightness, color, per-segment colors) |
+
+### Cloud snapshots
+
+Those "save current state" buttons in the Govee Home app? Those are what end up in `snapshots.snapshot`. You create them in the app, this adapter lists them, selecting one replays that state on the device.
+
+- **Requires:** API key (the list comes from Cloud)
+- **Activation:** Local via BLE-over-LAN when possible, Cloud fallback otherwise
+- **You cannot create or delete Cloud snapshots from ioBroker** — that is app-only
+
+### Local snapshots
+
+Local snapshots are created and managed by *this adapter*. They live on your ioBroker server, independent of the Govee Cloud.
+
+**Four datapoints work together:**
+
+| Datapoint | Write | What happens |
+|---|---|---|
+| `snapshots.snapshot_save` | String, e.g., `"Evening Warm"` | Adapter grabs the current state and saves it under that name |
+| `snapshots.snapshot_local` | Dropdown | Selecting a name restores that state |
+| `snapshots.snapshot_delete` | String with the name | Adapter removes that local snapshot |
+| `snapshots.snapshot` | Dropdown | Unrelated — that's the **Cloud** dropdown |
+
+**Workflow example — save a look you like:**
+
+1. Set up your lights the way you want them (brightness, color, segment colors)
+2. In ioBroker Objects, write `"Evening Warm"` into `snapshots.snapshot_save`
+3. The new name shows up in `snapshots.snapshot_local`
+4. Select it later to restore that state
+
+**What local snapshots save:**
+
+- Power on/off
+- Brightness
+- Color (RGB)
+- Color temperature
+- Per-segment color and brightness
+
+**What they don't save:**
+
+- Scenes / DIY scenes (those are modes, not colors)
+- Music mode
+- Gradient toggle
+
+If you want to save a *scene* for quick recall, use a **Cloud snapshot** — create it in the Govee Home app. Local snapshots capture the **visible color state** you can build with LAN commands.
