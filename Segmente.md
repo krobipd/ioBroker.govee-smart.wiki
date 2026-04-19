@@ -75,4 +75,4 @@ Indices starten bei 0. Werte über der echten Anzahl werden geklemmt. Mindestens
 
 - Segment-Steuerung braucht einen **API-Key** (die Definitionen kommen aus der Cloud)
 - Das Gerät muss per LAN erreichbar sein (`info.online` prüfen)
-- Segment-Farben setzen im Scene-, Gradient- oder Music-Modus funktioniert — der Adapter schaltet automatisch vorher in den Farbmodus (kostet etwa 150 ms)
+- Segment-Farben setzen im Scene-, Gradient- oder Music-Modus funktioniert — der Adapter schaltet automatisch vorher in den Farbmodus, praktisch ohne Verzögerung

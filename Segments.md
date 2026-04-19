@@ -75,4 +75,4 @@ Indices start at 0. Values above the real count are clamped. At least color *or*
 
 - Segment control needs an **API key** (the definitions come from the Cloud)
 - The device must be reachable on LAN (check `info.online`)
-- Setting segment colors while the strip is in Scene, Gradient or Music mode works — the adapter automatically switches to color mode first (costs about 150 ms)
+- Setting segment colors while the strip is in Scene, Gradient or Music mode works — the adapter switches to color mode first, with no perceptible delay

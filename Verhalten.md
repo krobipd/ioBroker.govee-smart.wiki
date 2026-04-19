@@ -18,13 +18,13 @@ Der erste Start nach frischer Installation dauert bis zu einer Minute. Der Adapt
 2. Meldet sich am MQTT an (wenn E-Mail+Passwort eingetragen)
 3. Holt die Geräteliste und Szenen-Bibliotheken aus der Cloud (wenn API-Key eingetragen)
 
-Danach sind Neustarts schnell — alles wird lokal gecached. Volle Cloud-Last erst wieder nach 14 Tagen ohne Gerät-Sichtung (Cache-Pflege) oder nach einem Versions-Update.
+Neustarts danach sind schnell, weil alles lokal gecached ist.
 
 ## Warum manche Aktionen schnell sind, andere langsam
 
-- **LAN-Befehle** (Power, Helligkeit, Farbe, lokaler Snapshot-Restore, Segmente): unter 50 ms, quasi sofort
-- **Szenen / Musik / Cloud-Snapshots per BLE-over-LAN**: immer noch schnell, ca. 100 ms
-- **Cloud-REST als Fallback** (nur wenn LAN ausfällt): mehrere hundert ms, kann rate-limitiert sein
+- **LAN-Befehle** (Power, Helligkeit, Farbe, lokaler Snapshot-Restore, Segmente): praktisch sofort
+- **Szenen, Musik, Cloud-Snapshots**: lokal über LAN aktiviert, fast genauso schnell
+- **Cloud als Fallback** (nur wenn LAN ausfällt): spürbar langsamer, kann rate-limitiert sein
 
 Der Adapter nimmt immer den schnellsten verfügbaren Kanal. Dauert ein Befehl mal länger, ist meist LAN nicht erreichbar und Cloud ist eingesprungen.
 

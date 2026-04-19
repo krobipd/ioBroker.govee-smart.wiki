@@ -13,4 +13,4 @@ Diese Wiki ist für **Benutzer des Adapters** geschrieben, nicht für Entwickler
 - **[Verhalten](Verhalten)** — Ordnernamen, Startdauer, was tun wenn etwas nicht stimmt
 - **[Geräte-Korrekturen](Geraete-Korrekturen)** — SKU-spezifische Korrekturen wenn ein Gerät falsche Metadaten meldet (brauchst du selten)
 
-Bugs oder Wünsche bitte über [GitHub Issues](https://github.com/krobipd/ioBroker.govee-smart/issues).
+Allgemeine Fragen im [ioBroker-Forum](https://forum.iobroker.net/), Bugs und Wünsche als [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues).

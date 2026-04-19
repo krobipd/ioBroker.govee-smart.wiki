@@ -18,13 +18,13 @@ First start after fresh install takes up to about a minute. The adapter is:
 2. Authenticating with MQTT (if email+password given)
 3. Pulling the device list and scene libraries from the Cloud (if API key given)
 
-After that, restarts are fast because everything is cached locally. You'll only see full Cloud traffic again after 14 days without a device sighting (stale-cache pruning) or after a version bump.
+Restarts after that are fast because everything is cached locally.
 
 ## Why some actions feel fast, others slow
 
-- **LAN commands** (power, brightness, color, local snapshot restore, segments): under 50 ms, usually instant
-- **Scenes / music / Cloud snapshots activated via BLE-over-LAN**: still fast, about 100 ms
-- **Cloud REST fallback** (only used when LAN fails): several hundred ms, may be rate-limited
+- **LAN commands** (power, brightness, color, local snapshot restore, segments): effectively instant
+- **Scenes, music, Cloud snapshots**: activated locally over LAN, almost as fast
+- **Cloud fallback** (only used when LAN fails): noticeably slower, may be rate-limited
 
 The adapter always picks the fastest available channel. If a command takes a moment, it usually means LAN was unreachable and Cloud kicked in.
 
