@@ -12,7 +12,7 @@ Controls **Govee smart lights**:
 
 ## What it does not
 
-No heaters, humidifiers, fans, air purifiers, sensors, plugs, ice-makers, kettles or thermometers. For those try **[ioBroker.govee-appliances](https://github.com/krobipd/ioBroker.govee-appliances)** (different device classes can be split between both adapters, they're designed to coexist).
+No heaters, humidifiers, fans, air purifiers, sensors, plugs, ice-makers, kettles or thermometers. A separate adapter for those devices is in early development at **[ioBroker.govee-appliances](https://github.com/krobipd/ioBroker.govee-appliances)** — currently installable from source only, not yet in the ioBroker repository.
 
 ## LAN in the Govee Home app
 
@@ -39,10 +39,6 @@ The key is free, has no expiry, and is tied to your Govee account. Treat it like
 ## Email and password
 
 The adapter uses the same login as the Govee Home app. If you signed up with Google or Apple, set a password in the app first (Profile → Settings → Account → Password).
-
-## Running alongside govee-appliances
-
-Both adapters share the same API key and the same daily budget on Govee's side. `govee-smart` detects when `govee-appliances` is running and automatically halves its rate limits so both stay under the daily quota. Nothing to configure.
 
 ## Network interface
 

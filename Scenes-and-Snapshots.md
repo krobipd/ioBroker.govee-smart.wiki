@@ -64,7 +64,7 @@ There are **two different** snapshot systems in the state tree, and they are **n
 Those "save current state" buttons in the Govee Home app? Those are what end up in `snapshots.snapshot`. You create them in the app, this adapter lists them, selecting one replays that state on the device.
 
 - **Requires:** API key (the list comes from Cloud)
-- **Activation:** Local via BLE-over-LAN when possible, Cloud fallback otherwise
+- **Activation:** Locally over LAN when possible, Cloud fallback otherwise
 - **You cannot create or delete Cloud snapshots from ioBroker** — that is app-only
 
 ### Local snapshots

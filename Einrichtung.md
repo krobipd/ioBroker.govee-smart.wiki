@@ -12,7 +12,7 @@ Steuert **Govee Smart Lights**:
 
 ## Was er nicht kann
 
-Keine Heizer, Luftbefeuchter, Ventilatoren, Luftreiniger, Sensoren, Steckdosen, Eiswürfelmaschinen, Wasserkocher oder Thermometer. Dafür gibt es **[ioBroker.govee-appliances](https://github.com/krobipd/ioBroker.govee-appliances)** (beide Adapter sind für parallele Nutzung gebaut).
+Keine Heizer, Luftbefeuchter, Ventilatoren, Luftreiniger, Sensoren, Steckdosen, Eiswürfelmaschinen, Wasserkocher oder Thermometer. Für diese Geräte gibt es einen eigenen Adapter in früher Entwicklung: **[ioBroker.govee-appliances](https://github.com/krobipd/ioBroker.govee-appliances)** — aktuell nur direkt von GitHub installierbar, noch nicht im ioBroker-Repository.
 
 ## LAN in der Govee-App aktivieren
 
@@ -39,10 +39,6 @@ Der Key ist kostenlos, läuft nicht ab und hängt an deinem Govee-Konto. Behandl
 ## E-Mail und Passwort
 
 Der Adapter nutzt den gleichen Login wie die Govee-App. Bei Anmeldung über Google oder Apple vorher in der App ein Passwort setzen (Profil → Einstellungen → Konto → Passwort).
-
-## Parallel zu govee-appliances
-
-Beide Adapter teilen sich den gleichen API-Key und das Tages-Budget bei Govee. `govee-smart` erkennt automatisch wenn `govee-appliances` läuft und halbiert seine Rate-Limits, damit beide unter dem Tageslimit bleiben. Muss nicht konfiguriert werden.
 
 ## Netzwerk-Interface
 

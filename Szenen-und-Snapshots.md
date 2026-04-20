@@ -64,7 +64,7 @@ Es gibt **zwei verschiedene** Snapshot-Systeme im State-Tree, und sie sind **nic
 Diese "aktuellen Zustand speichern"-Buttons in der Govee Home App? Genau die landen in `snapshots.snapshot`. Du erstellst sie in der App, der Adapter zeigt sie als Liste an, und mit der Auswahl spielst du den Zustand wieder auf dem Gerät ab.
 
 - **Braucht:** API-Key (die Liste kommt aus der Cloud)
-- **Aktivierung:** Lokal per BLE-over-LAN wenn möglich, Cloud als Fallback
+- **Aktivierung:** Lokal über LAN wenn möglich, Cloud als Fallback
 - **Cloud-Snapshots kannst du in ioBroker nicht erstellen oder löschen** — das geht nur in der App
 
 ### Lokale Snapshots

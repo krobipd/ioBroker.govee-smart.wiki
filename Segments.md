@@ -2,7 +2,7 @@
 
 # Segments
 
-LED strips are split into **segments** — individually addressable color zones. A 3 m strip might have 15 of them, a 10 m strip 40+.
+LED strips are split into **segments** — individually addressable color zones. A 3 m strip might have 15 of them; longer strips have more.
 
 ## Why the count is sometimes wrong
 
@@ -30,9 +30,9 @@ If you want to measure *right now*, or if you have a **cut strip with gaps**, us
 1. Pick the LED strip from the dropdown (only online devices are listed)
 2. Click **▶ Start** — the first segment flashes bright white, the rest go dark
 3. Look at the strip:
-   - Lights up where it should? → **✓ Ja, sichtbar**
-   - Dark at this position? → **✗ Nein, dunkel**
-   - Strip ends here, nothing lights up anymore? → **■ Fertig – Strip zu Ende**
+   - Lights up where it should? → **✓ Yes, visible**
+   - Dark at this position? → **✗ No, dark**
+   - Strip ends here, nothing lights up anymore? → **■ Done – end of strip**
 4. Repeat per segment. The wizard measures the real length and spots gaps automatically.
 5. Done — everything is written to the state tree and persisted.
 

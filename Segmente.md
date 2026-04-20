@@ -2,7 +2,7 @@
 
 # Segmente
 
-LED-Strips bestehen aus **Segmenten** — einzeln ansteuerbare Farbzonen. Ein 3-Meter-Strip hat vielleicht 15 davon, ein 10-Meter-Strip 40+.
+LED-Strips bestehen aus **Segmenten** — einzeln ansteuerbare Farbzonen. Ein 3-Meter-Strip hat vielleicht 15 davon; längere Strips entsprechend mehr.
 
 ## Warum die Anzahl manchmal falsch ist
 
@@ -19,9 +19,9 @@ Der Adapter fängt beides ab:
 
 Meistens musst du gar nichts tun. Ein Segment einmal auf eine Farbe setzen, dann kommt die echte Anzahl kurz darauf per MQTT rein.
 
-## Der Segment-Erkennungs-Wizard
+## Der Segment-Erkennungs-Assistent
 
-Wenn du die Länge *jetzt sofort* messen willst, oder einen **gekürzten Strip mit Lücken** hast, nimm den Wizard.
+Wenn du die Länge *jetzt sofort* messen willst, oder einen **gekürzten Strip mit Lücken** hast, nimm den Assistenten.
 
 **Wo:** Adapter-Einstellungen → Reiter **Segment-Erkennung**.
 
@@ -33,19 +33,19 @@ Wenn du die Länge *jetzt sofort* messen willst, oder einen **gekürzten Strip m
    - Leuchtet an der richtigen Stelle? → **✓ Ja, sichtbar**
    - Dunkel an dieser Position? → **✗ Nein, dunkel**
    - Strip endet hier, nichts leuchtet mehr? → **■ Fertig – Strip zu Ende**
-4. Pro Segment wiederholen. Der Wizard misst die echte Länge und erkennt Lücken automatisch.
+4. Pro Segment wiederholen. Der Assistent misst die echte Länge und erkennt Lücken automatisch.
 5. Fertig — alles wird in den State-Tree geschrieben und dauerhaft gespeichert.
 
 Die Session bricht nach 5 Minuten Inaktivität ab und stellt die vorherigen Farben wieder her.
 
 ## Gekürzte Strips (Manual Mode)
 
-Physisch gekürzte oder defekte Segmente brauchen eine **manuelle Liste** der tatsächlich vorhandenen Indices. Der Wizard schreibt das wenn du irgendwo in der Mitte "Nein" antwortest:
+Physisch gekürzte oder defekte Segmente brauchen eine **manuelle Liste** der tatsächlich vorhandenen Indices. Der Assistent schreibt das wenn du irgendwo in der Mitte "Nein" antwortest:
 
 - `segments.manual_mode` = `true`
 - `segments.manual_list` = z.B. `"0-8,10-14"` (Segment 9 ist weg)
 
-Du kannst diese States auch von Hand setzen ohne Wizard. Formate für `manual_list`:
+Du kannst diese States auch von Hand setzen ohne Assistent. Formate für `manual_list`:
 
 | Wert | Bedeutung |
 |---|---|
