@@ -8,7 +8,7 @@
 
 Das Dropdown `scenes.light_scene` listet alle Szenen die für *dieses Gerätemodell* verfügbar sind. Die Liste kommt aus der **Govee Cloud API** — dafür brauchst du einen **API-Key**. Einmal geladen, wird die Liste lokal gecached — keine Cloud-Calls bei späteren Starts.
 
-Die Aktivierung ist **lokal** — der Adapter schickt die Szene per LAN, nicht über die Cloud. Schnell und funktioniert nach dem ersten Laden auch offline.
+Bei Geräten mit Segmenten (die meisten LED-Strips) läuft die Aktivierung **lokal** per LAN — schnell und nach dem ersten Laden auch offline. Bei Birnen und Curtain Lights (ohne Segmente) laufen komplexe animierte Szenen über die Cloud zurück — gleiches Ergebnis, nur mit 2–5 s Verzögerung bei der ersten Aktivierung.
 
 ### Warum das Dropdown leer sein kann
 
@@ -47,6 +47,7 @@ Eine Lampe kann immer nur in **einem Modus** gleichzeitig sein. Ein Moduswechsel
 - Eine **Szene** auswählen setzt Musik und beide Snapshot-Dropdowns zurück
 - Einen **Music Mode** auswählen setzt Szenen und Snapshots zurück
 - **Farbe oder Farbtemperatur** ändern setzt alle Modi-Dropdowns zurück
+- **Gerät ausschalten** (über ioBroker oder die Govee Home App) setzt alle Modus-Dropdowns zurück — ein ausgeschaltetes Gerät spielt keine Aurora-A
 
 `"---"` im Dropdown heißt: "dieser Modus ist gerade nicht aktiv". Das ist Status, kein Fehler.
 
@@ -66,6 +67,7 @@ Diese "aktuellen Zustand speichern"-Buttons in der Govee Home App? Genau die lan
 - **Braucht:** API-Key (die Liste kommt aus der Cloud)
 - **Aktivierung:** Lokal über LAN wenn möglich, Cloud als Fallback
 - **Cloud-Snapshots kannst du in ioBroker nicht erstellen oder löschen** — das geht nur in der App
+- **Neuen Snapshot in der Govee Home App angelegt?** Schreib `true` auf `info.refresh_cloud_data` — der Adapter lädt Szenen- und Snapshot-Listen ohne Neustart nach, der neue Eintrag taucht im Dropdown auf
 
 ### Lokale Snapshots
 

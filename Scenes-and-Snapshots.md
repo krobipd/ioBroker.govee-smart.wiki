@@ -8,7 +8,7 @@
 
 The `scenes.light_scene` dropdown lists every scene available for *this specific device model*. The list comes from the **Govee Cloud API**, so you need an **API key** for it to populate. Once loaded, the list is cached locally — zero Cloud calls on later starts.
 
-Activation is **local** — the adapter sends the scene over LAN, not via Cloud. Fast, and works offline after the first load.
+For devices with segments (most LED strips) activation is **local** over LAN — fast and offline-capable after the first load. For bulbs and Curtain Lights (no segments), complex animated scenes fall back to the Cloud — same result, just a 2–5 s delay on the first activation.
 
 ### Why the dropdown can be empty
 
@@ -47,6 +47,7 @@ A light can only be in **one mode at a time**. Switching modes snaps the other d
 - Selecting a **scene** resets music and both snapshot dropdowns
 - Selecting a **music mode** resets scenes and snapshots
 - Changing **color or color temperature** resets all mode dropdowns
+- **Turning the device off** (via ioBroker or the Govee Home app) resets every mode dropdown — a device that's off isn't playing Aurora-A
 
 `"---"` in a dropdown means "that mode is not currently active". It's status, not a bug.
 
@@ -66,6 +67,7 @@ Those "save current state" buttons in the Govee Home app? Those are what end up 
 - **Requires:** API key (the list comes from Cloud)
 - **Activation:** Locally over LAN when possible, Cloud fallback otherwise
 - **You cannot create or delete Cloud snapshots from ioBroker** — that is app-only
+- **New snapshot in the Govee Home app?** Write `true` to `info.refresh_cloud_data` — the adapter re-fetches scene and snapshot lists without a restart, and the new entry shows up in the dropdown
 
 ### Local snapshots
 
