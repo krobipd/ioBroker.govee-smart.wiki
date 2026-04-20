@@ -56,12 +56,12 @@ There are **two different** snapshot systems in the state tree, and they are **n
 
 | Type | Datapoint | Created where | Captures |
 |---|---|---|---|
-| **Cloud snapshot** | `snapshots.snapshot` | In the Govee Home app | Full state incl. scenes, effects, segments |
+| **Cloud snapshot** | `snapshots.snapshot_cloud` | In the Govee Home app | Full state incl. scenes, effects, segments |
 | **Local snapshot** | `snapshots.snapshot_local` | By this adapter | Visible state (power, brightness, color, per-segment colors) |
 
 ### Cloud snapshots
 
-Those "save current state" buttons in the Govee Home app? Those are what end up in `snapshots.snapshot`. You create them in the app, this adapter lists them, selecting one replays that state on the device.
+Those "save current state" buttons in the Govee Home app? Those are what end up in `snapshots.snapshot_cloud`. You create them in the app, this adapter lists them, selecting one replays that state on the device.
 
 - **Requires:** API key (the list comes from Cloud)
 - **Activation:** Locally over LAN when possible, Cloud fallback otherwise
@@ -78,7 +78,7 @@ Local snapshots are created and managed by *this adapter*. They live on your ioB
 | `snapshots.snapshot_save` | String, e.g., `"Evening Warm"` | Adapter grabs the current state and saves it under that name |
 | `snapshots.snapshot_local` | Dropdown | Selecting a name restores that state |
 | `snapshots.snapshot_delete` | String with the name | Adapter removes that local snapshot |
-| `snapshots.snapshot` | Dropdown | Unrelated — that's the **Cloud** dropdown |
+| `snapshots.snapshot_cloud` | Dropdown | Unrelated — that's the **Cloud** dropdown |
 
 **Workflow example — save a look you like:**
 

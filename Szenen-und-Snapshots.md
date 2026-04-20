@@ -56,12 +56,12 @@ Es gibt **zwei verschiedene** Snapshot-Systeme im State-Tree, und sie sind **nic
 
 | Art | Datenpunkt | Wird erstellt | Speichert |
 |---|---|---|---|
-| **Cloud-Snapshot** | `snapshots.snapshot` | In der Govee Home App | Kompletter Zustand inkl. Szenen, Effekten, Segmenten |
+| **Cloud-Snapshot** | `snapshots.snapshot_cloud` | In der Govee Home App | Kompletter Zustand inkl. Szenen, Effekten, Segmenten |
 | **Lokaler Snapshot** | `snapshots.snapshot_local` | Von diesem Adapter | Sichtbarer Zustand (Power, Helligkeit, Farbe, Segment-Farben) |
 
 ### Cloud-Snapshots
 
-Diese "aktuellen Zustand speichern"-Buttons in der Govee Home App? Genau die landen in `snapshots.snapshot`. Du erstellst sie in der App, der Adapter zeigt sie als Liste an, und mit der Auswahl spielst du den Zustand wieder auf dem Gerät ab.
+Diese "aktuellen Zustand speichern"-Buttons in der Govee Home App? Genau die landen in `snapshots.snapshot_cloud`. Du erstellst sie in der App, der Adapter zeigt sie als Liste an, und mit der Auswahl spielst du den Zustand wieder auf dem Gerät ab.
 
 - **Braucht:** API-Key (die Liste kommt aus der Cloud)
 - **Aktivierung:** Lokal über LAN wenn möglich, Cloud als Fallback
@@ -78,7 +78,7 @@ Lokale Snapshots werden von *diesem Adapter* erstellt und verwaltet. Sie liegen 
 | `snapshots.snapshot_save` | String, z.B. `"Abend Warm"` | Adapter nimmt den aktuellen Zustand und speichert ihn unter diesem Namen |
 | `snapshots.snapshot_local` | Dropdown | Namen auswählen = Zustand wiederherstellen |
 | `snapshots.snapshot_delete` | String mit dem Namen | Adapter löscht diesen lokalen Snapshot |
-| `snapshots.snapshot` | Dropdown | Nicht verwandt — das ist das **Cloud**-Dropdown |
+| `snapshots.snapshot_cloud` | Dropdown | Nicht verwandt — das ist das **Cloud**-Dropdown |
 
 **Ablauf-Beispiel — einen Look speichern der dir gefällt:**
 
