@@ -23,18 +23,18 @@ Problems or missing functions are possible.
 
 | SKU | Govee name | Status | Since | Notes |
 | --- | --- | --- | --- | --- |
-| `H6003` | LED Bulb | ⚪ | — | Platform-API broken. Übernommen aus Pre-v2 BUILTIN_QUIRKS |
+| `H6003` | LED Bulb | ⚪ | — | Platform-API broken |
 | `H6022` | LED Bulb (RGBWW) | ⚪ | — | Color-Temp 2700–6500K. API claims 2000-9000K, real range narrower |
-| `H6053` | LED Glide | ⚪ | — | Platform-API broken. Übernommen aus Pre-v2 BUILTIN_QUIRKS |
+| `H6053` | LED Glide | ⚪ | — | Platform-API broken |
 | `H60A1` | LED Bulb | ⚪ | — | Color-Temp 2200–6500K. API claims 2000-9000K, real range narrower |
-| `H6102` | LED Strip | ⚪ | — | Platform-API broken. Übernommen aus Pre-v2 BUILTIN_QUIRKS |
-| `H6119` | LED Strip | ⚪ | — | Platform-API broken. Übernommen aus Pre-v2 BUILTIN_QUIRKS |
+| `H6102` | LED Strip | ⚪ | — | Platform-API broken |
+| `H6119` | LED Strip | ⚪ | — | Platform-API broken |
 | `H612F` | RGBIC LED Strip | ✅ | v1.0.0 | — |
-| `H6141` | LED Strip | ⚪ | — | Platform-API broken. Übernommen aus Pre-v2 BUILTIN_QUIRKS |
-| `H6159` | LED Strip | ⚪ | — | Platform-API broken. Übernommen aus Pre-v2 BUILTIN_QUIRKS |
-| `H617C` | LED Strip | ⚪ | — | Platform-API broken. Übernommen aus Pre-v2 BUILTIN_QUIRKS |
-| `H617E` | LED Strip | ⚪ | — | Platform-API broken. Übernommen aus Pre-v2 BUILTIN_QUIRKS |
-| `H617F` | LED Strip | ⚪ | — | Platform-API broken. Übernommen aus Pre-v2 BUILTIN_QUIRKS |
+| `H6141` | LED Strip | ⚪ | — | Platform-API broken |
+| `H6159` | LED Strip | ⚪ | — | Platform-API broken |
+| `H617C` | LED Strip | ⚪ | — | Platform-API broken |
+| `H617E` | LED Strip | ⚪ | — | Platform-API broken |
+| `H617F` | LED Strip | ⚪ | — | Platform-API broken |
 | `H618A` | RGBIC Strip Lights | ✅ | v1.0.0 | — |
 | `H61BA` | Glide Wall Light | ✅ | v1.0.0 | — |
 | `H61BC` | Glide Hexa Light Panels | ✅ | v1.0.0 | — |
