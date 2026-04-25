@@ -22,64 +22,64 @@ einzelne Funktionen fehlen.
 
 ### Lights (19)
 
-| SKU | Govee-Name | Status | Seit | Hinweis |
-| --- | --- | --- | --- | --- |
-| `H6003` | LED Bulb | ⚪ | — | Platform-API broken |
-| `H6022` | LED Bulb (RGBWW) | ⚪ | — | Color-Temp 2700–6500K. API claims 2000-9000K, real range narrower |
-| `H6053` | LED Glide | ⚪ | — | Platform-API broken, No LAN |
-| `H60A1` | LED Bulb | ⚪ | — | Color-Temp 2200–6500K. API claims 2000-9000K, real range narrower |
-| `H6102` | LED Strip | ⚪ | — | Platform-API broken, No LAN |
-| `H6119` | LED Strip | ⚪ | — | Platform-API broken, No LAN |
-| `H612F` | RGBIC LED Strip | ✅ | v1.0.0 | — |
-| `H6141` | LED Strip | ⚪ | — | Platform-API broken |
-| `H6159` | LED Strip | ⚪ | — | Platform-API broken |
-| `H617C` | LED Strip | ⚪ | — | Platform-API broken, No LAN |
-| `H617E` | LED Strip | ⚪ | — | Platform-API broken, No LAN |
-| `H617F` | LED Strip | ⚪ | — | Platform-API broken, No LAN |
-| `H618A` | RGBIC Strip Lights | ✅ | v1.0.0 | — |
-| `H61BA` | Glide Wall Light | ✅ | v1.0.0 | — |
-| `H61BC` | Glide Hexa Light Panels | ✅ | v1.0.0 | — |
-| `H61BE` | Glide Wall Light Wide | ✅ | v1.0.0 | Cloud meldet weniger Segmente als real vorhanden — MQTT AA A5 lernt korrekten Wert über Cache (resolveSegmentCount, ab v1.7.0) |
-| `H70B3` | Curtain Lights | ✅ | v1.0.0 | Keine Segmente — Scenes mit scenceParam laufen über Cloud-Fallback (ab v1.10.0) |
-| `H70C5` | Christmas String Lights | ✅ | v1.0.0 | — |
-| `H70D1` | Icicle Lights | ✅ | v1.0.0 | Cloud-API liefert widersprüchliche Segment-Counts pro Capability (segmentedBrightness=10, segmentedColorRgb=15) — resolveSegmentCount nimmt min (10, korrekt) |
+| SKU | Govee-Name | Status | Seit |
+| --- | --- | --- | --- |
+| `H6003` | LED Bulb | ⚪ | — |
+| `H6022` | LED Bulb (RGBWW) | ⚪ | — |
+| `H6053` | LED Glide | ⚪ | — |
+| `H60A1` | LED Bulb | ⚪ | — |
+| `H6102` | LED Strip | ⚪ | — |
+| `H6119` | LED Strip | ⚪ | — |
+| `H612F` | RGBIC LED Strip | ✅ | v1.0.0 |
+| `H6141` | LED Strip | ⚪ | — |
+| `H6159` | LED Strip | ⚪ | — |
+| `H617C` | LED Strip | ⚪ | — |
+| `H617E` | LED Strip | ⚪ | — |
+| `H617F` | LED Strip | ⚪ | — |
+| `H618A` | RGBIC Strip Lights | ✅ | v1.0.0 |
+| `H61BA` | Glide Wall Light | ✅ | v1.0.0 |
+| `H61BC` | Glide Hexa Light Panels | ✅ | v1.0.0 |
+| `H61BE` | Glide Wall Light Wide | ✅ | v1.0.0 |
+| `H70B3` | Curtain Lights | ✅ | v1.0.0 |
+| `H70C5` | Christmas String Lights | ✅ | v1.0.0 |
+| `H70D1` | Icicle Lights | ✅ | v1.0.0 |
 
 ### Thermometer / Hygrometer (4)
 
-| SKU | Govee-Name | Status | Seit | Hinweis |
-| --- | --- | --- | --- | --- |
-| `H5051` | Thermo-Hygrometer | ⚪ | — | App-API only. Quirk aus govee2mqtt — Platform-API liefert °F-Werte, App-API ist sauberer |
-| `H5100` | Thermo-Hygrometer | ⚪ | — | App-API only. Quirk aus govee2mqtt — Platform-API liefert °F-Werte, App-API ist sauberer |
-| `H5103` | Thermo-Hygrometer | ⚪ | — | App-API only. Quirk aus govee2mqtt — Platform-API liefert °F-Werte, App-API ist sauberer |
-| `H5179` | Wifi Thermometer | ✅ | v2.0.0 | App-API only. OpenAPI v2 /device/state liefert leer; Werte kommen über App-API |
+| SKU | Govee-Name | Status | Seit |
+| --- | --- | --- | --- |
+| `H5051` | Thermo-Hygrometer | ⚪ | — |
+| `H5100` | Thermo-Hygrometer | ⚪ | — |
+| `H5103` | Thermo-Hygrometer | ⚪ | — |
+| `H5179` | Wifi Thermometer | ✅ | v2.0.0 |
 
 ### Heizgeräte (9)
 
-| SKU | Govee-Name | Status | Seit | Hinweis |
-| --- | --- | --- | --- | --- |
-| `H7130` | Smart Space Heater | ⚪ | — | MQTT events. Quirk aus govee2mqtt + homebridge-govee |
-| `H7131` | Smart Space Heater (mit Nachtlicht) | ⚪ | — | MQTT events. Quirk aus govee2mqtt + homebridge-govee — Gerät hat zusätzlich RGB-Nachtlicht |
-| `H7132` | Smart Space Heater | ⚪ | — | MQTT events. Quirk aus govee2mqtt + homebridge-govee |
-| `H7133` | Smart Space Heater (mit Nachtlicht) | ⚪ | — | MQTT events. Quirk aus govee2mqtt + homebridge-govee — Gerät hat zusätzlich RGB-Nachtlicht |
-| `H7134` | Smart Space Heater (mit Nachtlicht) | ⚪ | — | MQTT events. Quirk aus govee2mqtt + homebridge-govee — Gerät hat zusätzlich Color-Temp-Nachtlicht |
-| `H7135` | Smart Space Heater | ⚪ | — | MQTT events. Quirk aus govee2mqtt + homebridge-govee |
-| `H713A` | Smart Space Heater | ⚪ | — | MQTT events. Quirk aus govee2mqtt + homebridge-govee |
-| `H713B` | Smart Space Heater | ⚪ | — | MQTT events. Quirk aus govee2mqtt + homebridge-govee |
-| `H7160` | Smart Space Heater | ⚪ | — | Forum-Hinweis ohne Diagnostics — vermuteter brokenPlatformApi |
+| SKU | Govee-Name | Status | Seit |
+| --- | --- | --- | --- |
+| `H7130` | Smart Space Heater | ⚪ | — |
+| `H7131` | Smart Space Heater (mit Nachtlicht) | ⚪ | — |
+| `H7132` | Smart Space Heater | ⚪ | — |
+| `H7133` | Smart Space Heater (mit Nachtlicht) | ⚪ | — |
+| `H7134` | Smart Space Heater (mit Nachtlicht) | ⚪ | — |
+| `H7135` | Smart Space Heater | ⚪ | — |
+| `H713A` | Smart Space Heater | ⚪ | — |
+| `H713B` | Smart Space Heater | ⚪ | — |
+| `H7160` | Smart Space Heater | ⚪ | — |
 
 ### Wasserkocher (3)
 
-| SKU | Govee-Name | Status | Seit | Hinweis |
-| --- | --- | --- | --- | --- |
-| `H7170` | Smart Kettle | ⚪ | — | MQTT events. Quirk aus govee2mqtt + homebridge-govee |
-| `H7171` | Smart Kettle (M1-M4) | ⚪ | — | MQTT events. Quirk aus govee2mqtt + homebridge-govee — Presets M1-M4 |
-| `H7173` | Smart Kettle (Tea/Coffee/DIY) | ⚪ | — | MQTT events. Quirk aus govee2mqtt + homebridge-govee — Presets Tea/Coffee/DIY |
+| SKU | Govee-Name | Status | Seit |
+| --- | --- | --- | --- |
+| `H7170` | Smart Kettle | ⚪ | — |
+| `H7171` | Smart Kettle (M1-M4) | ⚪ | — |
+| `H7173` | Smart Kettle (Tea/Coffee/DIY) | ⚪ | — |
 
 ### Eiswürfelbereiter (1)
 
-| SKU | Govee-Name | Status | Seit | Hinweis |
-| --- | --- | --- | --- | --- |
-| `H7172` | Smart Ice Maker | ⚪ | — | Quelle govee2mqtt — keine OpenAPI-MQTT-Events, Status nur per Cloud-Poll (Issue #343) |
+| SKU | Govee-Name | Status | Seit |
+| --- | --- | --- | --- |
+| `H7172` | Smart Ice Maker | ⚪ | — |
 
 ## Dein Gerät steht auf ⚪? So hilfst du uns
 
