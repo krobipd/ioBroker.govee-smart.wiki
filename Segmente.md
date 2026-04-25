@@ -2,6 +2,8 @@
 
 # Segmente
 
+> *Diese Seite ist für **Govee Lights** mit Segment-Unterstützung (LED-Strips, Panels, Glide-Lights). Für Sensoren und Appliances siehe [Sensoren und Appliances](Sensoren-und-Appliances).*
+
 LED-Strips bestehen aus **Segmenten** — einzeln ansteuerbare Farbzonen. Ein 3-Meter-Strip hat vielleicht 15 davon; längere Strips entsprechend mehr.
 
 ## Warum die Anzahl manchmal falsch ist

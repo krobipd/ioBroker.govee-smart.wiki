@@ -4,29 +4,40 @@
 
 ## What this adapter does
 
-Controls **Govee smart lights**:
+Controls all **Govee WiFi products**:
 
-- LED strips
-- Bulbs
-- Light panels
+- Lights — strips, bulbs, panels, curtain lights, …
+- Sensors — Govee thermometers and hygrometers (e.g. H5179)
+- Appliances — heaters, humidifiers, kettles, ice makers, fans, purifiers, …
+
+The Wiki page **[Devices](Devices)** lists every model the adapter knows about and its test status (verified ✅, user-confirmed 🟢, experimental ⚪).
 
 ## What it does not
 
-No heaters, humidifiers, fans, air purifiers, sensors, plugs, ice-makers, kettles or thermometers. A separate adapter for those devices is in early development at **[ioBroker.govee-appliances](https://github.com/krobipd/ioBroker.govee-appliances)** — currently installable from source only, not yet in the ioBroker repository.
+- **Bluetooth-only Govee devices** — they don't speak WiFi. The adapter has no BLE stack and there is no plan to add one.
+- Govee features that don't exist over WiFi (e.g. button shortcuts on a Govee remote)
 
-## LAN in the Govee Home app
+## Channels
 
-The adapter finds lights via UDP multicast on your LAN. For that to work, each device needs LAN control enabled in the Govee Home app. Not every model supports it — check the [official device list](https://app-h5.govee.com/user-manual/wlan-guide).
+The adapter uses every channel Govee offers and picks the fastest available one for each device.
+
+| Channel | Used for | Needs |
+|---|---|---|
+| **LAN** (UDP) | Lights with LAN mode enabled | nothing |
+| **AWS IoT MQTT** | Real-time status push for lights | Govee email + password |
+| **OpenAPI MQTT** | Push events for sensors and appliances (lackWater, iceFull, bodyAppeared, …) | API key |
+| **Cloud REST v2** | Capabilities, scenes, control fallback for everything | API key |
+| **App API** | Sensor readings (temperature/humidity) — Govee's official API returns empty for thermometers, the App API doesn't | Govee email + password |
+
+Sensors and appliances always need at least the API key — they have no LAN protocol.
 
 ## Credential levels
 
-The adapter works at three levels. More credentials = more features, but the lower tiers already cover everyday use.
-
 | You give it | You get |
 |---|---|
-| Nothing | Discovery, power, brightness, color, color temperature, local snapshots — all over LAN |
-| + API Key | + Device names from the Cloud, scenes, segments, Cloud snapshots, basic groups |
-| + Email and password | + Real-time status push (MQTT), full group control (scenes, music across members) |
+| nothing | Discovery, power, brightness, color, color temperature, local snapshots — for lights with LAN mode |
+| + API key | + device names, scenes, segments, Cloud snapshots, basic groups, **sensor and appliance support** |
+| + email and password | + real-time status push for lights, full group control, **app-api sensor readings** |
 
 ## Getting a Govee API key
 
@@ -43,3 +54,7 @@ The adapter uses the same login as the Govee Home app. If you signed up with Goo
 ## Network interface
 
 If you have multiple network interfaces (Wi-Fi *and* Ethernet, or multiple VLANs), the adapter may listen on the wrong one and not find devices. Pick the right interface in the adapter settings under **Network Interface**.
+
+## Experimental device support
+
+Many Govee SKUs are documented in `devices.json` but no tester has confirmed them yet — they show ⚪ on the [Devices](Devices) page. Flip the **"Enable experimental device support"** checkbox in the adapter config to activate their per-SKU quirk corrections (e.g. color-temperature range overrides). The devices themselves are always exposed, regardless of the toggle — the toggle only controls whether known quirk corrections kick in.

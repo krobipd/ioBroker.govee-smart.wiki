@@ -30,8 +30,13 @@ The adapter always picks the fastest available channel. If a command takes a mom
 
 ## Status updates
 
-- **With email and password:** real-time push via MQTT, instant reflection in ioBroker
+For **lights:**
+- **With email and password:** real-time push via AWS IoT MQTT, instant reflection in ioBroker
 - **Without MQTT:** you only see the values the adapter *writes* — if you change something via the Govee app or a physical remote, ioBroker won't notice until the next LAN poll
+
+For **sensors and appliances** (no LAN protocol):
+- **App API poll** runs every 2 minutes for thermometer-style readings (temperature, humidity, battery)
+- **OpenAPI MQTT** delivers events (lackWater, iceFull, bodyAppeared, …) instantly when the adapter is connected — see `info.openapiMqttConnected`
 
 ## When something looks wrong
 
@@ -53,4 +58,6 @@ Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), p
 
 ### Wrong color temperature range or broken metadata
 
-Some device models return wrong metadata via the Cloud. The adapter has built-in corrections for known cases, and you can add your own for a new case without waiting for a release. See **[Device Quirks](Device-Quirks)** for the list of built-in corrections, the file format, and how to report a new case.
+Some device models return wrong metadata via the Cloud. The adapter has built-in corrections for known cases. The Wiki page **[Devices](Devices)** lists every SKU and what corrections (if any) are applied.
+
+If your device shows the wrong color-temperature slider range, behaves oddly, or your model isn't in the list at all: press `info.diagnostics_export`, paste the JSON into a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), and the next release can include a fix.

@@ -2,6 +2,8 @@
 
 # Segments
 
+> *This page is for **Govee lights** with segment support (LED strips, panels, glide lights). Sensors and appliances see [Sensors and Appliances](Sensors-and-Appliances).*
+
 LED strips are split into **segments** — individually addressable color zones. A 3 m strip might have 15 of them; longer strips have more.
 
 ## Why the count is sometimes wrong

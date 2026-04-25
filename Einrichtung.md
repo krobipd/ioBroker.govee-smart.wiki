@@ -2,44 +2,59 @@
 
 # Einrichtung
 
-## Was der Adapter kann
+## Was dieser Adapter kann
 
-Steuert **Govee Smart Lights**:
+Steuert alle **Govee WiFi-Geräte**:
 
-- LED-Strips
-- Glühbirnen
-- Leuchtpanels
+- Lights — Strips, Glühbirnen, Panels, Curtain Lights, …
+- Sensoren — Govee Thermometer und Hygrometer (z.B. H5179)
+- Appliances — Heizgeräte, Luftbefeuchter, Wasserkocher, Eiswürfelbereiter, Lüfter, Luftreiniger, …
 
-## Was er nicht kann
+Die Wiki-Seite **[Geräte](Geraete)** listet jedes vom Adapter bekannte Modell und seinen Test-Status (verifiziert ✅, User-bestätigt 🟢, experimentell ⚪).
 
-Keine Heizer, Luftbefeuchter, Ventilatoren, Luftreiniger, Sensoren, Steckdosen, Eiswürfelmaschinen, Wasserkocher oder Thermometer. Für diese Geräte gibt es einen eigenen Adapter in früher Entwicklung: **[ioBroker.govee-appliances](https://github.com/krobipd/ioBroker.govee-appliances)** — aktuell nur direkt von GitHub installierbar, noch nicht im ioBroker-Repository.
+## Was nicht
 
-## LAN in der Govee-App aktivieren
+- **Govee-Geräte ohne WiFi** — Bluetooth-only-Geräte sprechen kein WiFi. Der Adapter hat keinen BLE-Stack, und ein BLE-Stack ist nicht geplant.
+- Govee-Funktionen, die es über WiFi nicht gibt (z.B. Knopf-Shortcuts auf einer Govee-Fernbedienung)
 
-Der Adapter findet Lampen per UDP-Multicast im LAN. Damit das funktioniert, muss in der **Govee Home App** pro Gerät LAN-Steuerung aktiviert werden. Nicht jedes Modell unterstützt das — in der [offiziellen Geräteliste](https://app-h5.govee.com/user-manual/wlan-guide) nachschauen.
+## Kanäle
 
-## Stufen
+Der Adapter nutzt jeden verfügbaren Govee-Kanal und wählt pro Gerät den schnellsten.
 
-Der Adapter funktioniert in drei Stufen. Mehr Zugangsdaten = mehr Funktionen. Die untere Stufe deckt den Alltag schon ab.
+| Kanal | Wofür | Voraussetzung |
+|---|---|---|
+| **LAN** (UDP) | Lights mit aktivierter LAN-Funktion | nichts |
+| **AWS IoT MQTT** | Echtzeit-Status-Push für Lights | Govee E-Mail + Passwort |
+| **OpenAPI MQTT** | Push-Events für Sensoren und Appliances (lackWater, iceFull, bodyAppeared, …) | API-Key |
+| **Cloud REST v2** | Capabilities, Szenen, Steuer-Fallback für alle Geräte | API-Key |
+| **App API** | Sensor-Werte (Temperatur/Luftfeuchtigkeit) — Govees offizielle API liefert für Thermometer leer, die App-API nicht | Govee E-Mail + Passwort |
 
-| Was du eingibst | Was du bekommst |
+Sensoren und Appliances brauchen immer mindestens den API-Key — sie haben kein LAN-Protokoll.
+
+## Credential-Stufen
+
+| Du gibst ein | Du bekommst |
 |---|---|
-| Nichts | Geräte finden, Power, Helligkeit, Farbe, Farbtemperatur, lokale Snapshots — alles per LAN |
-| + API-Key | + Gerätenamen aus der Cloud, Szenen, Segmente, Cloud-Snapshots, Gruppen-Basis |
-| + E-Mail und Passwort | + Echtzeit-Status per MQTT, vollständige Gruppensteuerung (Szenen, Musik über Mitglieder) |
+| nichts | Discovery, Power, Helligkeit, Farbe, Farbtemperatur, lokale Snapshots — für Lights mit LAN-Funktion |
+| + API-Key | + Gerätenamen, Szenen, Segmente, Cloud-Snapshots, einfache Gruppen, **Sensor- und Appliance-Support** |
+| + E-Mail und Passwort | + Echtzeit-Status-Push für Lights, volle Gruppensteuerung, **App-API-Sensor-Werte** |
 
-## Govee API-Key holen
+## Govee API-Key bekommen
 
-1. **Govee Home App** auf dem Handy öffnen
-2. Profil → Einstellungen → Über uns → **API-Key beantragen**
-3. Grund eintragen, absenden — der Key kommt innerhalb weniger Minuten per E-Mail
+1. Govee Home App auf dem Handy öffnen
+2. Profil → Einstellungen → Über uns → **Apply for API Key**
+3. Grund eingeben, abschicken — der Key kommt per E-Mail innerhalb weniger Minuten
 
-Der Key ist kostenlos, läuft nicht ab und hängt an deinem Govee-Konto. Behandle ihn wie ein Passwort.
+Der Key ist kostenlos, läuft nicht ab und gehört zu deinem Govee-Konto. Wie ein Passwort behandeln.
 
 ## E-Mail und Passwort
 
-Der Adapter nutzt den gleichen Login wie die Govee-App. Bei Anmeldung über Google oder Apple vorher in der App ein Passwort setzen (Profil → Einstellungen → Konto → Passwort).
+Der Adapter nutzt das gleiche Login wie die Govee Home App. Wenn du dich mit Google oder Apple angemeldet hast, setze in der App zuerst ein Passwort (Profil → Einstellungen → Konto → Passwort).
 
 ## Netzwerk-Interface
 
-Wenn du mehrere Netzwerk-Interfaces hast (WLAN *und* Ethernet, oder mehrere VLANs), lauscht der Adapter eventuell auf dem falschen und findet keine Geräte. In den Adapter-Einstellungen unter **Netzwerk-Interface** das richtige auswählen.
+Bei mehreren Netzwerk-Interfaces (WLAN *und* LAN, oder mehrere VLANs) lauscht der Adapter eventuell auf dem falschen und findet keine Geräte. In den Adapter-Einstellungen unter **Network Interface** das richtige wählen.
+
+## Experimentelle Geräte-Unterstützung
+
+Viele Govee-SKUs sind in `devices.json` eingetragen, aber kein Tester hat sie bisher bestätigt — sie zeigen ⚪ auf der [Geräte](Geraete)-Seite. Mit der Checkbox **"Experimentelle Geräte-Unterstützung aktivieren"** in den Adapter-Einstellungen werden für diese Geräte die SKU-spezifischen Quirk-Korrekturen scharf geschaltet (z.B. Farbtemperatur-Bereiche). Die Geräte selbst tauchen unabhängig vom Schalter im State-Tree auf — der Schalter steuert nur, ob bekannte Korrekturen greifen.

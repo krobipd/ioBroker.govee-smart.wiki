@@ -2,6 +2,8 @@
 
 # Scenes and Snapshots
 
+> *This page is for **Govee lights**. Sensors and appliances don't have scenes — see [Sensors and Appliances](Sensors-and-Appliances).*
+
 ## Scenes
 
 ### Where scenes come from

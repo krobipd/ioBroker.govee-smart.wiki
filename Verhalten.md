@@ -30,8 +30,13 @@ Der Adapter nimmt immer den schnellsten verfügbaren Kanal. Dauert ein Befehl ma
 
 ## Status-Updates
 
-- **Mit E-Mail und Passwort:** Echtzeit-Push per MQTT, ioBroker zeigt Änderungen sofort
+Bei **Lights:**
+- **Mit E-Mail und Passwort:** Echtzeit-Push per AWS IoT MQTT, ioBroker zeigt Änderungen sofort
 - **Ohne MQTT:** du siehst nur Werte die der Adapter *selbst schreibt* — wenn du etwas über die Govee-App oder eine Fernbedienung änderst, merkt das ioBroker erst beim nächsten LAN-Poll
+
+Bei **Sensoren und Appliances** (kein LAN-Protokoll):
+- **App-API-Poll** läuft alle 2 Minuten für Thermometer-Werte (Temperatur, Luftfeuchtigkeit, Batterie)
+- **OpenAPI MQTT** liefert Events (lackWater, iceFull, bodyAppeared, …) sofort wenn der Adapter verbunden ist — siehe `info.openapiMqttConnected`
 
 ## Wenn etwas nicht stimmt
 
@@ -53,4 +58,6 @@ Ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) aufma
 
 ### Falsche Farbtemperatur-Bereiche oder kaputte Metadaten
 
-Manche Gerätemodelle liefern falsche Metadaten über die Cloud. Der Adapter hat eingebaute Korrekturen für bekannte Fälle, und du kannst für neue Fälle selbst nachtragen ohne auf ein Release zu warten. Siehe **[Geräte-Korrekturen](Geraete-Korrekturen)** für die Liste der eingebauten Korrekturen, das Dateiformat und wie du einen neuen Fall meldest.
+Manche Gerätemodelle liefern falsche Metadaten über die Cloud. Der Adapter hat eingebaute Korrekturen für bekannte Fälle. Die Wiki-Seite **[Geräte](Geraete)** listet jeden SKU und welche Korrekturen (falls vorhanden) angewandt werden.
+
+Wenn dein Gerät einen falschen Farbtemperatur-Slider zeigt, sich seltsam verhält oder gar nicht in der Liste steht: drücke `info.diagnostics_export`, das JSON in ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) einfügen — das nächste Release kann den Fix einbauen.

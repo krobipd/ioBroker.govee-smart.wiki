@@ -2,6 +2,8 @@
 
 # Groups
 
+> *This page is for **Govee lights**. Sensors and appliances are not group-able in the Govee app and have no group state tree.*
+
 Groups are **Govee device groups** — the ones you create in the Govee Home app ("All Living Room Lights", etc.). They show up under `govee-smart.0.groups/`.
 
 ## What you need for which level
