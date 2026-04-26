@@ -16,7 +16,7 @@
 - [Einrichtung](Einrichtung)
 - [Geräte](Geraete)
 - [Sensoren und Appliances](Sensoren-und-Appliances)
-- Lights
+- Beleuchtung
   - [Segmente](Segmente)
   - [Szenen und Snapshots](Szenen-und-Snapshots)
   - [Gruppen](Gruppen)
