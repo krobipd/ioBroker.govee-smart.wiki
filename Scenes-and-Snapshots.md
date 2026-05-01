@@ -18,6 +18,8 @@ For devices with segments (most LED strips) activation is **local** over LAN —
 - **First Cloud load failed** (rate limit, network hiccup) — restart the adapter, it retries
 - **Device genuinely has no scenes** — some models don't
 
+The dropdown itself is created from the device's Cloud capabilities, so it appears from the first start with `"---"` while the scene list loads in the background — no need to restart the adapter to make it show up.
+
 ### Scene variants (A, B, C, D)
 
 Many scenes come in multiple visual versions. The adapter lists each variant separately: `"Aurora-A"`, `"Aurora-B"` and so on. Pick the one you like.
@@ -69,7 +71,7 @@ Those "save current state" buttons in the Govee Home app? Those are what end up 
 - **Requires:** API key (the list comes from Cloud)
 - **Activation:** Locally over LAN when possible, Cloud fallback otherwise
 - **You cannot create or delete Cloud snapshots from ioBroker** — that is app-only
-- **New snapshot in the Govee Home app?** Write `true` to `info.refresh_cloud_data` — the adapter re-fetches scene and snapshot lists without a restart, and the new entry shows up in the dropdown
+- **New snapshot in the Govee Home app?** Write `true` to `info.refresh_cloud_data` — the adapter re-fetches scene and snapshot lists *plus* the scene/music/DIY libraries (since v2.1.0), so newly rolled-out Govee scenes show up too without a restart
 
 ### Local snapshots
 

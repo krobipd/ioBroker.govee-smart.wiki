@@ -18,13 +18,16 @@ Ein typischer Sensor oder eine Appliance landet unter `devices.<sku>_<id>` mit d
 
 ```
 devices.h5179_aabb.
-├── info.name / .model / .serial / .online / .diagnostics_export / .diagnostics_result
+├── info.name / .model / .serial / .online
+├── info.diagnostics_export / .diagnostics_result / .diagnostics_tier
 ├── control.power / .targetTemperature / .workMode / …  (nur was das Gerät wirklich bietet)
 ├── sensor.temperature / .humidity / .battery   (nur wenn das Gerät sie meldet)
 └── events.lackWater / .iceFull / .bodyAppeared / …  (nur wenn das Gerät Events sendet)
 ```
 
-Channels die für ein Gerät nicht gelten, werden nicht angelegt — kein leerer `events/`-Channel bei einem Thermometer.
+Channels die für ein Gerät nicht gelten, werden nicht angelegt — kein leerer `events/`-Channel bei einem Thermometer. Den vollständigen Layout-Überblick für alle Gerätetypen findest du auf der [Datenpunkte](Datenpunkte)-Seite.
+
+`info.online` spiegelt, was App-API und OpenAPI-MQTT zum Gerät melden. Seit v2.1.0 trackt der State beide Kanäle — Werte werden nur weiterhin aktualisiert solange `info.online = true`.
 
 ## Wie Updates ankommen
 

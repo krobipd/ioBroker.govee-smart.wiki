@@ -58,6 +58,6 @@ Ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) aufma
 
 ### Falsche Farbtemperatur-Bereiche oder kaputte Metadaten
 
-Manche Gerätemodelle liefern falsche Metadaten über die Cloud. Der Adapter hat eingebaute Korrekturen für bekannte Fälle. Die Wiki-Seite **[Geräte](Geraete)** listet jeden SKU und welche Korrekturen (falls vorhanden) angewandt werden.
+Manche Gerätemodelle liefern falsche Metadaten über die Cloud. Der Adapter hat eingebaute Korrekturen für bekannte Fälle. Die Wiki-Seite **[Geräte](Geraete)** listet jeden SKU und welche Korrekturen (falls vorhanden) angewandt werden. Jedes Gerät hat einen `info.diagnostics_tier`-State der zeigt wo das Gerät im Katalog steht (`verified` / `reported` / `seed` / `unknown`) — komplette Übersicht auf der [Datenpunkte](Datenpunkte)-Seite.
 
 Wenn dein Gerät einen falschen Farbtemperatur-Slider zeigt, sich seltsam verhält oder gar nicht in der Liste steht: drücke `info.diagnostics_export`, das JSON in ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) einfügen — das nächste Release kann den Fix einbauen.

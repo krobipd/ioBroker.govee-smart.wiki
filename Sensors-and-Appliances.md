@@ -18,13 +18,16 @@ A typical sensor or appliance lands under `devices.<sku>_<id>` with these channe
 
 ```
 devices.h5179_aabb.
-├── info.name / .model / .serial / .online / .diagnostics_export / .diagnostics_result
+├── info.name / .model / .serial / .online
+├── info.diagnostics_export / .diagnostics_result / .diagnostics_tier
 ├── control.power / .targetTemperature / .workMode / …  (only what the device actually exposes)
 ├── sensor.temperature / .humidity / .battery   (only when the device reports them)
 └── events.lackWater / .iceFull / .bodyAppeared / …  (only when the device sends them)
 ```
 
-Channels that don't apply to a given device are simply not created — no empty `events/` channel on a thermometer.
+Channels that don't apply to a given device are simply not created — no empty `events/` channel on a thermometer. The full layout for every device type lives on the [State tree](State-Tree) page.
+
+`info.online` reflects what App-API and OpenAPI-MQTT report about the device. From v2.1.0 it tracks both channels — readings keep updating only while `info.online` is `true`.
 
 ## How updates arrive
 

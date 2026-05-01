@@ -18,6 +18,8 @@ Bei Geräten mit Segmenten (die meisten LED-Strips) läuft die Aktivierung **lok
 - **Erster Cloud-Load fehlgeschlagen** (Rate-Limit, Netzwerkstörung) — Adapter neu starten, er probiert's nochmal
 - **Gerät hat tatsächlich keine Szenen** — manche Modelle nicht
 
+Das Dropdown selbst wird aus den Cloud-Capabilities des Geräts angelegt — es taucht also schon beim ersten Start mit `"---"` auf während die Szenen-Liste im Hintergrund geladen wird, kein Adapter-Neustart nötig.
+
 ### Szenen-Varianten (A, B, C, D)
 
 Viele Szenen kommen in mehreren visuellen Versionen. Der Adapter listet jede Variante einzeln: `"Aurora-A"`, `"Aurora-B"` und so weiter. Nimm die, die dir gefällt.
@@ -69,7 +71,7 @@ Diese "aktuellen Zustand speichern"-Buttons in der Govee Home App? Genau die lan
 - **Braucht:** API-Key (die Liste kommt aus der Cloud)
 - **Aktivierung:** Lokal über LAN wenn möglich, Cloud als Fallback
 - **Cloud-Snapshots kannst du in ioBroker nicht erstellen oder löschen** — das geht nur in der App
-- **Neuen Snapshot in der Govee Home App angelegt?** Schreib `true` auf `info.refresh_cloud_data` — der Adapter lädt Szenen- und Snapshot-Listen ohne Neustart nach, der neue Eintrag taucht im Dropdown auf
+- **Neuen Snapshot in der Govee Home App angelegt?** Schreib `true` auf `info.refresh_cloud_data` — der Adapter lädt Szenen- und Snapshot-Listen *plus* Szenen-/Music-/DIY-Bibliotheken neu (seit v2.1.0), neue Govee-Szenen tauchen also auch ohne Neustart auf
 
 ### Lokale Snapshots
 

@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Setup](Setup)
 - [Devices](Devices)
+- [State tree](State-Tree)
 - [Sensors and Appliances](Sensors-and-Appliances)
 - Lights
   - [Segments](Segments)
@@ -15,6 +16,7 @@
 - [Startseite](Startseite)
 - [Einrichtung](Einrichtung)
 - [Geräte](Geraete)
+- [Datenpunkte](Datenpunkte)
 - [Sensoren und Appliances](Sensoren-und-Appliances)
 - Beleuchtung
   - [Segmente](Segmente)

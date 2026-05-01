@@ -51,6 +51,16 @@ Der Key ist kostenlos, läuft nicht ab und gehört zu deinem Govee-Konto. Wie ei
 
 Der Adapter nutzt das gleiche Login wie die Govee Home App. Wenn du dich mit Google oder Apple angemeldet hast, setze in der App zuerst ein Passwort (Profil → Einstellungen → Konto → Passwort).
 
+### Zwei-Faktor-Verifizierung
+
+Wenn Govee bei der Anmeldung einen E-Mail-Code anfordert (manche Konten und Regionen kriegen das beim ersten MQTT-Login von einem neuen Client), pausiert der Adapter dort statt in eine Endlosschleife zu rennen. Zum Entsperren:
+
+1. **Test-Login** in den Adapter-Einstellungen drücken — der Adapter ruft Govee, Govee schickt dir einen 6-stelligen Code per Mail.
+2. Das Feld **Verifizierungs-Code** öffnen, den Code einfügen, speichern.
+3. Beim nächsten Reconnect verwendet der Adapter den Code, Govee akzeptiert ihn, und das Feld wird automatisch geleert.
+
+Die MQTT-Credentials werden danach über Restarts hinweg persistiert, sodass die Verifizierungsmail nicht bei jedem Neustart neu kommt — nur wenn Govee den gecachten Token verwirft.
+
 ## Netzwerk-Interface
 
 Bei mehreren Netzwerk-Interfaces (WLAN *und* LAN, oder mehrere VLANs) lauscht der Adapter eventuell auf dem falschen und findet keine Geräte. In den Adapter-Einstellungen unter **Network Interface** das richtige wählen.
