@@ -80,13 +80,13 @@ Jedes Gerät hat einen eigenen `diag/`-Unterbaum:
 
 | Datenpunkt          | Typ      | Was er tut                                                                                          |
 |---------------------|----------|-----------------------------------------------------------------------------------------------------|
-| `diag.export`       | Button   | `true` schreiben → Adapter dumpt alles was er über das Gerät weiß in `diag.result`.                  |
-| `diag.result`       | JSON     | Letztes Export-Ergebnis — kopieren und in ein GitHub-Issue einfügen wenn etwas nicht stimmt.          |
-| `diag.tier`         | String   | Vertrauensstufe: `verified` / `reported` / `seed` / `unknown` (siehe Tabelle unten).                  |
+| `diag.export`       | Button   | `true` schreiben → Adapter sammelt alles was er über das Gerät weiß in `diag.result`.                |
+| `diag.result`       | JSON     | Der gesammelte Snapshot — bei Problemen einfach in ein GitHub-Issue einfügen.                        |
+| `diag.tier`         | String   | Ob dein Modell `verified` / `reported` / `seed` / `unknown` ist (Tabelle unten).                     |
 
-Der Export enthält Capability-Liste, aktuellen State, letzte Log-Zeilen, MQTT-Pakete und 3-Eintrag-Response-History pro Cloud-/App-API-Endpoint (Erfolg + Fehler mit HTTP-Status). So gebaut, dass ein einzelner JSON-Dump die ganze Geschichte zu einem Gerät erzählt — kein Live-Zugriff nötig.
+Der Snapshot enthält die Geräte-Funktionen, aktuelle Werte, kürzliche Aktivität für dieses Gerät und die letzten Antworten die Govee tatsächlich geschickt hat (auch Fehler). So gebaut, dass ein einzelner Paste in ein GitHub-Issue reicht um nachzuvollziehen was schief gelaufen ist — kein Live-Zugriff auf dein ioBroker nötig.
 
-> *Umbenannt in v2.1.1.* Frühere Installs hatten `info.diagnostics_export` / `info.diagnostics_result` / `info.diagnostics_tier`. Der Adapter migriert die alten Objekte beim ersten Start automatisch.
+> *Umbenannt in v2.1.1.* Frühere Installs hatten `info.diagnostics_export` / `info.diagnostics_result` / `info.diagnostics_tier`. Der Adapter räumt die alten Datenpunkte beim ersten Start automatisch auf.
 
 ### Tier-Labels (diag.tier)
 

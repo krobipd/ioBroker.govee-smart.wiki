@@ -80,13 +80,13 @@ Each device has its own `diag/` subtree:
 
 | Datapoint           | Type     | What it does                                                                                          |
 |---------------------|----------|-------------------------------------------------------------------------------------------------------|
-| `diag.export`       | button   | Write `true` to dump everything we know about this device into `diag.result`.                          |
-| `diag.result`       | JSON     | Last export result — paste this into a GitHub issue when something looks wrong.                       |
-| `diag.tier`         | string   | Trust tier: `verified` / `reported` / `seed` / `unknown` (see table below).                            |
+| `diag.export`       | button   | Write `true` to collect everything the adapter knows about this device into `diag.result`.            |
+| `diag.result`       | JSON     | The collected snapshot — paste this into a GitHub issue when something looks wrong.                   |
+| `diag.tier`         | string   | Whether your model is `verified` / `reported` / `seed` / `unknown` (see table below).                  |
 
-The export contains capability list, current state, recent log lines, MQTT packets and a 3-entry response history per Cloud / App-API endpoint (success and failure with HTTP status). Designed so that one JSON dump tells the full story for a device — no need to share live access.
+The snapshot contains the device's features, current values, recent activity for that device, and the last few responses Govee actually sent (including any errors). Designed so that a single paste in a GitHub issue is enough to track down what went wrong — no need to share live access to your ioBroker.
 
-> *Renamed in v2.1.1.* Earlier installs had `info.diagnostics_export` / `info.diagnostics_result` / `info.diagnostics_tier`. The adapter migrates the old objects away on first start.
+> *Renamed in v2.1.1.* Earlier installs had `info.diagnostics_export` / `info.diagnostics_result` / `info.diagnostics_tier`. The adapter cleans up the old datapoints on first start.
 
 ### Tier labels (diag.tier)
 
