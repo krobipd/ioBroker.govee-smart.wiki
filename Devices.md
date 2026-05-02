@@ -23,23 +23,23 @@ Problems or missing functions are possible.
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
-| `H6003` | LED Bulb | ⚪ | — |
-| `H6022` | LED Bulb (RGBWW) | ⚪ | — |
-| `H6053` | LED Glide | ⚪ | — |
-| `H60A1` | LED Bulb | ⚪ | — |
-| `H6102` | LED Strip | ⚪ | — |
-| `H6119` | LED Strip | ⚪ | — |
+| `H6003` | LED Bulb | ⚪ | v2.0.0 |
+| `H6022` | LED Bulb (RGBWW) | ⚪ | v2.0.0 |
+| `H6053` | LED Glide | ⚪ | v2.0.0 |
+| `H60A1` | LED Bulb | ⚪ | v2.0.0 |
+| `H6102` | LED Strip | ⚪ | v2.0.0 |
+| `H6119` | LED Strip | ⚪ | v2.0.0 |
 | `H612F` | RGBIC LED Strip | ✅ | v1.0.0 |
-| `H6141` | LED Strip | ⚪ | — |
-| `H6159` | LED Strip | ⚪ | — |
-| `H617C` | LED Strip | ⚪ | — |
-| `H617E` | LED Strip | ⚪ | — |
-| `H617F` | LED Strip | ⚪ | — |
+| `H6141` | LED Strip | ⚪ | v2.0.0 |
+| `H6159` | LED Strip | ⚪ | v2.0.0 |
+| `H617C` | LED Strip | ⚪ | v2.0.0 |
+| `H617E` | LED Strip | ⚪ | v2.0.0 |
+| `H617F` | LED Strip | ⚪ | v2.0.0 |
 | `H618A` | RGBIC Strip Lights | ✅ | v1.0.0 |
 | `H61BA` | Glide Wall Light | ✅ | v1.0.0 |
 | `H61BC` | Glide Hexa Light Panels | ✅ | v1.0.0 |
 | `H61BE` | Glide Wall Light Wide | ✅ | v1.0.0 |
-| `H61D5` | LED Strip | ✅ | — |
+| `H61D5` | LED Strip | ✅ | v2.1.2 |
 | `H70B3` | Curtain Lights | ✅ | v1.0.0 |
 | `H70C5` | Christmas String Lights | ✅ | v1.0.0 |
 | `H70D1` | Icicle Lights | ✅ | v1.0.0 |
@@ -48,38 +48,38 @@ Problems or missing functions are possible.
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
-| `H5051` | Thermo-Hygrometer | ⚪ | — |
-| `H5100` | Thermo-Hygrometer | ⚪ | — |
-| `H5103` | Thermo-Hygrometer | ⚪ | — |
+| `H5051` | Thermo-Hygrometer | ⚪ | v2.0.0 |
+| `H5100` | Thermo-Hygrometer | ⚪ | v2.0.0 |
+| `H5103` | Thermo-Hygrometer | ⚪ | v2.0.0 |
 | `H5179` | Wifi Thermometer | ✅ | v2.0.0 |
 
 ### Heaters (9)
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
-| `H7130` | Smart Space Heater | ⚪ | — |
-| `H7131` | Smart Space Heater (mit Nachtlicht) | ⚪ | — |
-| `H7132` | Smart Space Heater | ⚪ | — |
-| `H7133` | Smart Space Heater (mit Nachtlicht) | ⚪ | — |
-| `H7134` | Smart Space Heater (mit Nachtlicht) | ⚪ | — |
-| `H7135` | Smart Space Heater | ⚪ | — |
-| `H713A` | Smart Space Heater | ⚪ | — |
-| `H713B` | Smart Space Heater | ⚪ | — |
-| `H7160` | Smart Space Heater | ⚪ | — |
+| `H7130` | Smart Space Heater | ⚪ | v2.0.0 |
+| `H7131` | Smart Space Heater (mit Nachtlicht) | ⚪ | v2.0.0 |
+| `H7132` | Smart Space Heater | ⚪ | v2.0.0 |
+| `H7133` | Smart Space Heater (mit Nachtlicht) | ⚪ | v2.0.0 |
+| `H7134` | Smart Space Heater (mit Nachtlicht) | ⚪ | v2.0.0 |
+| `H7135` | Smart Space Heater | ⚪ | v2.0.0 |
+| `H713A` | Smart Space Heater | ⚪ | v2.0.0 |
+| `H713B` | Smart Space Heater | ⚪ | v2.0.0 |
+| `H7160` | Smart Space Heater | ⚪ | v2.0.0 |
 
 ### Kettles (3)
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
-| `H7170` | Smart Kettle | ⚪ | — |
-| `H7171` | Smart Kettle (M1-M4) | ⚪ | — |
-| `H7173` | Smart Kettle (Tea/Coffee/DIY) | ⚪ | — |
+| `H7170` | Smart Kettle | ⚪ | v2.0.0 |
+| `H7171` | Smart Kettle (M1-M4) | ⚪ | v2.0.0 |
+| `H7173` | Smart Kettle (Tea/Coffee/DIY) | ⚪ | v2.0.0 |
 
 ### Ice makers (1)
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
-| `H7172` | Smart Ice Maker | ⚪ | — |
+| `H7172` | Smart Ice Maker | ⚪ | v2.0.0 |
 
 ## Your device shows ⚪? Here's how to help
 
