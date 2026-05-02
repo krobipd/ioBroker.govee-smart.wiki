@@ -51,15 +51,17 @@ The key is free, has no expiry, and is tied to your Govee account. Treat it like
 
 The adapter uses the same login as the Govee Home app. If you signed up with Google or Apple, set a password in the app first (Profile → Settings → Account → Password).
 
-### Two-factor verification
+### Govee asks for a verification code
 
-If Govee asks for an email verification code on login (some accounts and regions get this on the first MQTT login from a new client), the adapter pauses there instead of looping. To unblock it:
+The first time a new client (this adapter, a particular install) tries to log in, Govee sends a 6-digit code by email and waits for it before issuing the MQTT credentials. This is **not** account-level 2FA — your account doesn't have to have 2FA enabled. It's a one-time check per client; once Govee has seen this adapter once, it stops asking.
 
-1. Press **Test login** in the adapter settings — the adapter calls Govee, which mails you a 6-digit code.
-2. Open the **Verification code** field, paste the code, save.
-3. The next reconnect uses the code, Govee accepts it, and the field is cleared automatically.
+When you see the warning in the log (`Govee asked for one-time client verification`):
 
-The MQTT credentials are then persisted across restarts so the verification email is not re-sent on every reboot — only when Govee invalidates the cached token.
+1. Press **Test login** in the adapter settings — the adapter calls Govee, which mails you the code.
+2. Paste the code into the **Verification code** field, save.
+3. The next reconnect uses the code, Govee accepts the client, and the field is cleared automatically.
+
+The MQTT credentials are saved (encrypted) across restarts, so this dance is one-off per client.
 
 ## Network interface
 

@@ -51,15 +51,17 @@ Der Key ist kostenlos, läuft nicht ab und gehört zu deinem Govee-Konto. Wie ei
 
 Der Adapter nutzt das gleiche Login wie die Govee Home App. Wenn du dich mit Google oder Apple angemeldet hast, setze in der App zuerst ein Passwort (Profil → Einstellungen → Konto → Passwort).
 
-### Zwei-Faktor-Verifizierung
+### Govee fordert einen Verifizierungscode an
 
-Wenn Govee bei der Anmeldung einen E-Mail-Code anfordert (manche Konten und Regionen kriegen das beim ersten MQTT-Login von einem neuen Client), pausiert der Adapter dort statt in eine Endlosschleife zu rennen. Zum Entsperren:
+Beim ersten Login eines neuen Clients (dieser Adapter, eine bestimmte Installation) schickt Govee einen 6-stelligen Code per E-Mail und wartet darauf bevor MQTT-Zugangsdaten ausgegeben werden. Das hat **nichts** mit Account-level 2FA zu tun — dein Konto braucht keine 2FA. Es ist eine einmalige Prüfung pro Client; sobald Govee diesen Adapter einmal gesehen hat, fragt es nicht mehr.
 
-1. **Test-Login** in den Adapter-Einstellungen drücken — der Adapter ruft Govee, Govee schickt dir einen 6-stelligen Code per Mail.
-2. Das Feld **Verifizierungs-Code** öffnen, den Code einfügen, speichern.
-3. Beim nächsten Reconnect verwendet der Adapter den Code, Govee akzeptiert ihn, und das Feld wird automatisch geleert.
+Wenn die Warnung im Log auftaucht (`Govee asked for one-time client verification`):
 
-Die MQTT-Credentials werden danach über Restarts hinweg persistiert, sodass die Verifizierungsmail nicht bei jedem Neustart neu kommt — nur wenn Govee den gecachten Token verwirft.
+1. **Test-Login** in den Adapter-Einstellungen drücken — der Adapter ruft Govee, Govee schickt dir den Code per Mail.
+2. Den Code in das Feld **Verifizierungs-Code** einfügen, speichern.
+3. Beim nächsten Reconnect verwendet der Adapter den Code, Govee akzeptiert den Client, das Feld wird automatisch geleert.
+
+Die MQTT-Credentials werden danach (verschlüsselt) über Restarts hinweg gespeichert — die Prozedur ist also einmalig pro Client.
 
 ## Netzwerk-Interface
 
