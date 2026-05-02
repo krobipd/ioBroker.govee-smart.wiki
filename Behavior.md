@@ -28,6 +28,10 @@ Restarts after that are fast because everything is cached locally.
 
 The adapter always picks the fastest available channel. If a command takes a moment, it usually means LAN was unreachable and Cloud kicked in.
 
+### Activating a scene while the device is off
+
+Selecting a scene from the dropdown turns the LEDs on and starts the effect immediately. The `control.power` state can lag behind by a couple of seconds though — the device pushes its new power state via MQTT after the scene runs, not before. So the LEDs are already alive when the dropdown returned, but `control.power = true` may flip slightly later. Not a bug — that's the order Govee sends the events in.
+
 ## Status updates
 
 For **lights:**

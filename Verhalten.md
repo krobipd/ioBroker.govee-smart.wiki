@@ -28,6 +28,10 @@ Neustarts danach sind schnell, weil alles lokal gecached ist.
 
 Der Adapter nimmt immer den schnellsten verfügbaren Kanal. Dauert ein Befehl mal länger, ist meist LAN nicht erreichbar und Cloud ist eingesprungen.
 
+### Szene aktivieren bei ausgeschaltetem Gerät
+
+Eine Szene über das Dropdown auswählen schaltet die LEDs ein und startet den Effekt sofort. Der `control.power`-State kann allerdings ein paar Sekunden hinterherhinken — das Gerät pusht den neuen Power-Zustand via MQTT erst nachdem die Szene läuft, nicht davor. Die LEDs sind also bereits an wenn das Dropdown zurückkommt, `control.power = true` flippt eventuell etwas später. Kein Bug — so schickt Govee die Events.
+
 ## Status-Updates
 
 Bei **Lights:**
