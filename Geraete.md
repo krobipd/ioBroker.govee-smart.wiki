@@ -20,7 +20,7 @@ einzelne Funktionen fehlen.
 
 ## Geräte-Liste
 
-### Lights (19)
+### Lights (20)
 
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
@@ -40,6 +40,7 @@ einzelne Funktionen fehlen.
 | `H61BA` | Glide Wall Light | ✅ | v1.0.0 |
 | `H61BC` | Glide Hexa Light Panels | ✅ | v1.0.0 |
 | `H61BE` | Glide Wall Light Wide | ✅ | v1.0.0 |
+| `H61D5` | LED Strip | ✅ | — |
 | `H70B3` | Curtain Lights | ✅ | v1.0.0 |
 | `H70C5` | Christmas String Lights | ✅ | v1.0.0 |
 | `H70D1` | Icicle Lights | ✅ | v1.0.0 |
@@ -119,4 +120,4 @@ direkt nutzbar.
 
 ---
 
-*Diese Seite ist automatisch generiert. 36 entries · 2026-04-25*
+*Diese Seite ist automatisch generiert. 37 entries · 2026-05-02*
