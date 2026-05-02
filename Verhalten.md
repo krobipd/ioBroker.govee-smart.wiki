@@ -46,7 +46,7 @@ Bei **Sensoren und Appliances** (kein LAN-Protokoll):
 
 ### Irgendwas läuft schief
 
-Jedes Gerät hat einen **`info.diagnostics_export`**-Button. Drücken schreibt ein strukturiertes JSON in `info.diagnostics_result` mit allem was man zur Diagnose braucht: Capabilities, Szenen, State, angewendete Quirks.
+Jedes Gerät hat einen **`diag.export`**-Button. Drücken schreibt ein strukturiertes JSON in `diag.result` mit allem was man zur Diagnose braucht: Capabilities, aktuellen State, letzte Log-Zeilen, MQTT-Pakete und 3-Eintrag-Response-History pro Cloud-/App-API-Endpoint (Erfolg + Fehler).
 
 Ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) aufmachen, JSON einfügen, Problem beschreiben. Das löst es meistens.
 
@@ -62,6 +62,6 @@ Ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) aufma
 
 ### Falsche Farbtemperatur-Bereiche oder kaputte Metadaten
 
-Manche Gerätemodelle liefern falsche Metadaten über die Cloud. Der Adapter hat eingebaute Korrekturen für bekannte Fälle. Die Wiki-Seite **[Geräte](Geraete)** listet jeden SKU und welche Korrekturen (falls vorhanden) angewandt werden. Jedes Gerät hat einen `info.diagnostics_tier`-State der zeigt wo das Gerät im Katalog steht (`verified` / `reported` / `seed` / `unknown`) — komplette Übersicht auf der [Datenpunkte](Datenpunkte)-Seite.
+Manche Gerätemodelle liefern falsche Metadaten über die Cloud. Der Adapter hat eingebaute Korrekturen für bekannte Fälle. Die Wiki-Seite **[Geräte](Geraete)** listet jeden SKU und welche Korrekturen (falls vorhanden) angewandt werden. Jedes Gerät hat einen `diag.tier`-State der zeigt wo das Gerät im Katalog steht (`verified` / `reported` / `seed` / `unknown`) — komplette Übersicht auf der [Datenpunkte](Datenpunkte)-Seite.
 
-Wenn dein Gerät einen falschen Farbtemperatur-Slider zeigt, sich seltsam verhält oder gar nicht in der Liste steht: drücke `info.diagnostics_export`, das JSON in ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) einfügen — das nächste Release kann den Fix einbauen.
+Wenn dein Gerät einen falschen Farbtemperatur-Slider zeigt, sich seltsam verhält oder gar nicht in der Liste steht: drücke `diag.export`, das JSON in ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) einfügen — das nächste Release kann den Fix einbauen.

@@ -19,10 +19,10 @@ A typical sensor or appliance lands under `devices.<sku>_<id>` with these channe
 ```
 devices.h5179_aabb.
 ├── info.name / .model / .serial / .online
-├── info.diagnostics_export / .diagnostics_result / .diagnostics_tier
 ├── control.power / .targetTemperature / .workMode / …  (only what the device actually exposes)
 ├── sensor.temperature / .humidity / .battery   (only when the device reports them)
-└── events.lackWater / .iceFull / .bodyAppeared / …  (only when the device sends them)
+├── events.lackWater / .iceFull / .bodyAppeared / …  (only when the device sends them)
+└── diag.export / .result / .tier   (self-service diagnostics — paste diag.result in a GitHub issue)
 ```
 
 Channels that don't apply to a given device are simply not created — no empty `events/` channel on a thermometer. The full layout for every device type lives on the [State tree](State-Tree) page.
@@ -48,7 +48,7 @@ Two info states tell you what is currently working:
 
 ## My device shows up but the values look wrong
 
-1. Press `info.diagnostics_export` on the device. The result lands in `info.diagnostics_result` as JSON.
+1. Press `diag.export` on the device. The result lands in `diag.result` as JSON.
 2. Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), paste the JSON, describe the symptom.
 3. If a quirk fix lands in `devices.json`, the next adapter release activates it for everyone.
 

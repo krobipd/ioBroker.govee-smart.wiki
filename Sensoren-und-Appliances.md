@@ -19,10 +19,10 @@ Ein typischer Sensor oder eine Appliance landet unter `devices.<sku>_<id>` mit d
 ```
 devices.h5179_aabb.
 ├── info.name / .model / .serial / .online
-├── info.diagnostics_export / .diagnostics_result / .diagnostics_tier
 ├── control.power / .targetTemperature / .workMode / …  (nur was das Gerät wirklich bietet)
 ├── sensor.temperature / .humidity / .battery   (nur wenn das Gerät sie meldet)
-└── events.lackWater / .iceFull / .bodyAppeared / …  (nur wenn das Gerät Events sendet)
+├── events.lackWater / .iceFull / .bodyAppeared / …  (nur wenn das Gerät Events sendet)
+└── diag.export / .result / .tier   (Self-Service-Diagnostik — diag.result in ein GitHub-Issue posten)
 ```
 
 Channels die für ein Gerät nicht gelten, werden nicht angelegt — kein leerer `events/`-Channel bei einem Thermometer. Den vollständigen Layout-Überblick für alle Gerätetypen findest du auf der [Datenpunkte](Datenpunkte)-Seite.
@@ -48,7 +48,7 @@ Zwei Info-States zeigen was gerade läuft:
 
 ## Mein Gerät erscheint, aber die Werte sehen falsch aus
 
-1. `info.diagnostics_export` am Gerät drücken. Das Ergebnis landet in `info.diagnostics_result` als JSON.
+1. `diag.export` am Gerät drücken. Das Ergebnis landet in `diag.result` als JSON.
 2. [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) öffnen, JSON einfügen, Symptom beschreiben.
 3. Falls ein Quirk-Fix in `devices.json` landet, schaltet das nächste Adapter-Release ihn für alle scharf.
 

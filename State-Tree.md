@@ -25,9 +25,6 @@ govee-smart.0.
 devices.h61be_1d6f.
 ├── info.name / .model / .serial / .ip
 ├── info.online / .type
-├── info.diagnostics_export          (button — write `true` to dump diagnostics)
-├── info.diagnostics_result          (JSON output of the export)
-├── info.diagnostics_tier             (verified / reported / seed / unknown — see Devices page)
 ├── control.power / .brightness / .colorRgb / .colorTemperature
 ├── control.gradient_toggle          (only for devices that support it)
 ├── scenes.light_scene               (Govee preset scenes — dropdown)
@@ -38,8 +35,9 @@ devices.h61be_1d6f.
 ├── snapshots.snapshot_cloud         (Govee Home app snapshots)
 ├── snapshots.snapshot_local         (snapshots saved by this adapter)
 ├── snapshots.snapshot_save / .snapshot_delete   (write a name to save/delete a local snapshot)
-└── segments.count / .command        (per-segment color and brightness, see Segments page)
-    └── segments.0 / .1 / …          (one channel per segment, with .color and .brightness)
+├── segments.count / .command        (per-segment color and brightness, see Segments page)
+│   └── segments.0 / .1 / …          (one channel per segment, with .color and .brightness)
+└── diag.export / .result / .tier    (self-service diagnostics — see "Diagnostics channel" below)
 ```
 
 ## Sensors and appliances
@@ -47,10 +45,10 @@ devices.h61be_1d6f.
 ```
 devices.h5179_3c1b.
 ├── info.name / .model / .serial / .online
-├── info.diagnostics_export / .diagnostics_result / .diagnostics_tier
 ├── control.power / .targetTemperature / .workMode / …    (only what the device exposes)
 ├── sensor.temperature / .humidity / .battery             (only when the device reports them)
-└── events.lackWater / .iceFull / .bodyAppeared / …       (only for devices that emit these)
+├── events.lackWater / .iceFull / .bodyAppeared / …       (only for devices that emit these)
+└── diag.export / .result / .tier                          (same diagnostics channel as lights)
 ```
 
 Sensors and appliances have no LAN protocol — readings come from the App API every 2 minutes, events from the OpenAPI MQTT broker (instant when connected).
@@ -76,11 +74,25 @@ groups.
 - **Sensor and event** datapoints are read-only — writes are ignored.
 - **Empty channels** are pruned automatically. If you don't see `scenes/`, your device doesn't expose scene capabilities to the Cloud.
 
-## Tier labels (info.diagnostics_tier)
+## Diagnostics channel (diag/)
+
+Each device has its own `diag/` subtree:
+
+| Datapoint           | Type     | What it does                                                                                          |
+|---------------------|----------|-------------------------------------------------------------------------------------------------------|
+| `diag.export`       | button   | Write `true` to dump everything we know about this device into `diag.result`.                          |
+| `diag.result`       | JSON     | Last export result — paste this into a GitHub issue when something looks wrong.                       |
+| `diag.tier`         | string   | Trust tier: `verified` / `reported` / `seed` / `unknown` (see table below).                            |
+
+The export contains capability list, current state, recent log lines, MQTT packets and a 3-entry response history per Cloud / App-API endpoint (success and failure with HTTP status). Designed so that one JSON dump tells the full story for a device — no need to share live access.
+
+> *Renamed in v2.1.1.* Earlier installs had `info.diagnostics_export` / `info.diagnostics_result` / `info.diagnostics_tier`. The adapter migrates the old objects away on first start.
+
+### Tier labels (diag.tier)
 
 | Tier         | Meaning                                                                 |
 |--------------|-------------------------------------------------------------------------|
 | **verified** | Confirmed on real hardware — full per-SKU corrections active.           |
 | **reported** | Community-reported, treated as verified.                                |
 | **seed**     | Beta. Per-SKU corrections only apply when **Enable experimental device support** is on in adapter settings. |
-| **unknown**  | The SKU isn't in the catalogue yet. Press `info.diagnostics_export` and post the JSON in a GitHub issue.   |
+| **unknown**  | The SKU isn't in the catalogue yet. Press `diag.export` and post the JSON in a GitHub issue.   |

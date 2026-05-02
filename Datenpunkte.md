@@ -25,9 +25,6 @@ govee-smart.0.
 devices.h61be_1d6f.
 ├── info.name / .model / .serial / .ip
 ├── info.online / .type
-├── info.diagnostics_export          (Button — `true` schreiben für Diagnostik-Dump)
-├── info.diagnostics_result          (JSON-Output des Exports)
-├── info.diagnostics_tier             (verified / reported / seed / unknown — siehe Geräte-Seite)
 ├── control.power / .brightness / .colorRgb / .colorTemperature
 ├── control.gradient_toggle          (nur wenn das Gerät es kann)
 ├── scenes.light_scene               (Govee-Preset-Szenen — Dropdown)
@@ -38,8 +35,9 @@ devices.h61be_1d6f.
 ├── snapshots.snapshot_cloud         (Govee-App-Snapshots)
 ├── snapshots.snapshot_local         (vom Adapter gespeicherte Snapshots)
 ├── snapshots.snapshot_save / .snapshot_delete   (Name schreiben zum Speichern/Löschen lokaler Snapshots)
-└── segments.count / .command        (Per-Segment Farbe und Helligkeit, siehe Segmente-Seite)
-    └── segments.0 / .1 / …          (ein Kanal pro Segment, mit .color und .brightness)
+├── segments.count / .command        (Per-Segment Farbe und Helligkeit, siehe Segmente-Seite)
+│   └── segments.0 / .1 / …          (ein Kanal pro Segment, mit .color und .brightness)
+└── diag.export / .result / .tier    (Self-Service-Diagnostik — siehe "Diagnostik-Kanal" unten)
 ```
 
 ## Sensoren und Appliances
@@ -47,10 +45,10 @@ devices.h61be_1d6f.
 ```
 devices.h5179_3c1b.
 ├── info.name / .model / .serial / .online
-├── info.diagnostics_export / .diagnostics_result / .diagnostics_tier
 ├── control.power / .targetTemperature / .workMode / …    (nur was das Gerät freigibt)
 ├── sensor.temperature / .humidity / .battery             (nur wenn das Gerät sie meldet)
-└── events.lackWater / .iceFull / .bodyAppeared / …       (nur wenn das Gerät solche sendet)
+├── events.lackWater / .iceFull / .bodyAppeared / …       (nur wenn das Gerät solche sendet)
+└── diag.export / .result / .tier                          (gleicher Diagnostik-Kanal wie bei Lights)
 ```
 
 Sensoren und Appliances haben kein LAN-Protokoll — Werte kommen alle 2 Minuten aus der App-API, Events sofort über den OpenAPI-MQTT-Broker (wenn verbunden).
@@ -76,11 +74,25 @@ groups.
 - **Sensor- und Event**-Datenpunkte sind read-only — Schreiben wird ignoriert.
 - **Leere Kanäle** werden automatisch entfernt. Wenn du `scenes/` nicht siehst, exponiert dein Gerät keine Szenen-Capabilities zur Cloud.
 
-## Tier-Labels (info.diagnostics_tier)
+## Diagnostik-Kanal (diag/)
+
+Jedes Gerät hat einen eigenen `diag/`-Unterbaum:
+
+| Datenpunkt          | Typ      | Was er tut                                                                                          |
+|---------------------|----------|-----------------------------------------------------------------------------------------------------|
+| `diag.export`       | Button   | `true` schreiben → Adapter dumpt alles was er über das Gerät weiß in `diag.result`.                  |
+| `diag.result`       | JSON     | Letztes Export-Ergebnis — kopieren und in ein GitHub-Issue einfügen wenn etwas nicht stimmt.          |
+| `diag.tier`         | String   | Vertrauensstufe: `verified` / `reported` / `seed` / `unknown` (siehe Tabelle unten).                  |
+
+Der Export enthält Capability-Liste, aktuellen State, letzte Log-Zeilen, MQTT-Pakete und 3-Eintrag-Response-History pro Cloud-/App-API-Endpoint (Erfolg + Fehler mit HTTP-Status). So gebaut, dass ein einzelner JSON-Dump die ganze Geschichte zu einem Gerät erzählt — kein Live-Zugriff nötig.
+
+> *Umbenannt in v2.1.1.* Frühere Installs hatten `info.diagnostics_export` / `info.diagnostics_result` / `info.diagnostics_tier`. Der Adapter migriert die alten Objekte beim ersten Start automatisch.
+
+### Tier-Labels (diag.tier)
 
 | Tier         | Bedeutung                                                                |
 |--------------|--------------------------------------------------------------------------|
 | **verified** | Auf echter Hardware bestätigt — volle SKU-spezifische Korrekturen aktiv. |
 | **reported** | Community-Report, wird wie verified behandelt.                           |
 | **seed**     | Beta. SKU-Korrekturen greifen nur, wenn **Experimentelle Geräte-Unterstützung aktivieren** in den Adapter-Einstellungen aktiv ist. |
-| **unknown**  | SKU steht noch nicht im Katalog. `info.diagnostics_export` drücken und JSON in ein GitHub-Issue posten.    |
+| **unknown**  | SKU steht noch nicht im Katalog. `diag.export` drücken und JSON in ein GitHub-Issue posten.    |
