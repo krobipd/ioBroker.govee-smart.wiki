@@ -102,7 +102,7 @@ hast du echte Daten — und unser Adapter wird mit jedem Bericht besser.
 
 Egal ob es funktioniert oder nicht — bitte einen Bericht.
 
-1. In ioBroker-Objekte den State `diag.export` deines Geräts öffnen → Bearbeiten → Wert auf `true` setzen → Speichern
+1. `diag.export` deines Geräts auf `true` setzen
 2. Inhalt von `diag.result` kopieren (JSON-Datei)
 3. Auf GitHub ein Issue eröffnen:
    [Issue erstellen](https://github.com/krobipd/ioBroker.govee-smart/issues/new)

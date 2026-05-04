@@ -46,7 +46,7 @@ For **sensors and appliances** (no LAN protocol):
 
 ### Something unexpected is happening
 
-Each device has a **`diag.export`** state. Set it to `true` (open the state in ioBroker Objects → Edit → toggle the value to `true` → save) — the adapter writes a structured JSON snapshot into `diag.result` with everything needed to diagnose problems: capabilities, current state, recent log lines, MQTT packets, and a 3-entry response history per Cloud / App-API endpoint (success and failure). The button on the same row in the object browser does not trigger the action — you have to write the value.
+Each device has a **`diag.export`** state. Set it to `true` — the adapter writes a structured JSON snapshot into `diag.result` with capabilities, current state, recent log lines, MQTT packets, and the last few Cloud / App-API responses per endpoint (success + failure).
 
 Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), paste the JSON, describe the problem. That usually solves it.
 
