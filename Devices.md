@@ -19,7 +19,7 @@ Problems or missing functions are possible.
 
 ## Device list
 
-### Lights (20)
+### Lights (21)
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
@@ -36,6 +36,7 @@ Problems or missing functions are possible.
 | `H617E` | LED Strip | ⚪ | v2.0.0 |
 | `H617F` | LED Strip | ⚪ | v2.0.0 |
 | `H618A` | RGBIC Strip Lights | ✅ | v1.0.0 |
+| `H61A8` | Outdoor Neon LED Strip 10m | ✅ | v2.5.2 |
 | `H61BA` | Glide Wall Light | ✅ | v1.0.0 |
 | `H61BC` | Glide Hexa Light Panels | ✅ | v1.0.0 |
 | `H61BE` | Glide Wall Light Wide | ✅ | v1.0.0 |
