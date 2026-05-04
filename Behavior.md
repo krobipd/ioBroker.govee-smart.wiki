@@ -60,6 +60,24 @@ Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), p
 | Group only toggles power | Email and password set (needed for full group control) |
 | Status doesn't update | Email and password set for MQTT, or accept that without MQTT only adapter-initiated changes are reflected |
 
+### Cloud rate-limit ("rate-limited by Govee")
+
+Govee limits the Cloud API to **10 calls/minute/device** and **10 000/day**. If the adapter trips the daily cap, the Cloud channel goes red and `info.cloudConnected` flips to `false` until the next UTC midnight; the adapter still works on LAN. The ready-summary then shows the concrete reason (`rate-limited by Govee — will retry`), not a generic Cloud error.
+
+Pressing `info.refresh_cloud_data` repeatedly is the most common trigger — the button re-pulls the device list and a couple of libraries, that costs ~5–7 calls per device. Hold off until the next day.
+
+### App-version drift (`info.appVersionDrift`)
+
+The adapter's undocumented App-API endpoints (scene/music/DIY libraries) need a current `GOVEE_APP_VERSION` header — Govee occasionally rolls out a new app and starts rejecting older headers a few weeks later. The adapter polls the iOS App Store once a day and writes one of three values into `info.appVersionDrift`:
+
+| Value | Meaning |
+|---|---|
+| `current (live=X, local=X)` | Adapter constant matches the latest released app — nothing to do. |
+| `minor drift (live=X, local=Y)` | App-Store is one or two minor versions ahead — endpoints still work for now. |
+| `STALE (live=X, local=Y) — bump GOVEE_APP_VERSION` | App-Store is more than two minor versions ahead — open a GitHub issue or release a new adapter version. |
+
+If you're not the adapter author, this state is information-only: open an issue with the `STALE` value and the bump goes into the next release.
+
 ### Wrong color temperature range or broken metadata
 
 Some device models return wrong metadata via the Cloud. The adapter has built-in corrections for known cases. The Wiki page **[Devices](Devices)** lists every SKU and what corrections (if any) are applied. Each device's `diag.tier` state shows where it sits in that catalogue (`verified` / `reported` / `seed` / `unknown`) — see [State tree](State-Tree) for the full breakdown.

@@ -8,14 +8,18 @@
 
 ```
 govee-smart.0.
-├── info.connection                  (Adapter-Gesamtstatus)
+├── info.connection                  (Adapter-Gesamtstatus — true sobald alle konfigurierten Kanäle stehen)
 ├── info.mqttConnected               (AWS IoT MQTT — Statuspush für Lights)
 ├── info.cloudConnected              (Cloud REST API — Capabilities, Szenen, Fallback)
 ├── info.openapiMqttConnected        (OpenAPI MQTT — Events für Sensoren/Appliances)
 ├── info.refresh_cloud_data          (`true` schreiben, um Geräteliste + Szenen-Bibliotheken neu zu laden)
+├── info.wizardStatus                (Text-Status des Segment-Erkennungs-Wizard während er läuft)
+├── info.appVersionDrift             (Live-Govee-App-Version vs. Adapter-Konstante: „current" / „minor drift" / „STALE")
 ├── devices.<sku_shortid>.…          (ein Ordner pro Gerät, siehe unten)
 └── groups.…                         (Gruppen aus der Govee Home App, nur mit MQTT-Credentials)
 ```
+
+> Interne States (`info.mqttCredentials`, `info.legacyMqttCleaned`) sind nicht User-facing — sie halten verschlüsselte MQTT-Bundles und einen einmaligen Migration-Marker.
 
 `<sku_shortid>` ist der Govee-Produktcode plus die letzten vier Hex-Zeichen der Geräte-ID, z.B. `h61be_1d6f`. Ordner-IDs sind stabil; Umbenennungen in der Govee-App ändern nur `info.name`.
 

@@ -102,8 +102,8 @@ real data — and the adapter improves with every report.
 
 Whether it works or not, please share a report.
 
-1. Click `info.diagnostics_export` of your device in the object browser
-2. Copy the contents of `info.diagnostics_result` (JSON)
+1. Click `diag.export` of your device in the object browser
+2. Copy the contents of `diag.result` (JSON)
 3. Open a GitHub issue:
    [New issue](https://github.com/krobipd/ioBroker.govee-smart/issues/new)
 4. Describe briefly what you tried, what worked, what didn't. Attach
@@ -121,4 +121,4 @@ experimental toggle.
 
 ---
 
-*This page is auto-generated. 37 entries · 2026-05-02*
+*38 entries · last update 2026-05-05*

@@ -8,14 +8,18 @@ Quick map of which datapoints land where. The adapter creates only the channels 
 
 ```
 govee-smart.0.
-├── info.connection                  (overall adapter health)
+├── info.connection                  (overall adapter health — true once all configured channels are up)
 ├── info.mqttConnected               (AWS IoT MQTT — status push for lights)
 ├── info.cloudConnected              (Cloud REST API — capabilities, scenes, fallback control)
 ├── info.openapiMqttConnected        (OpenAPI MQTT — push events for sensors/appliances)
 ├── info.refresh_cloud_data          (write `true` to refetch device list + scene/library data)
+├── info.wizardStatus                (text status of the segment-detection wizard while it runs)
+├── info.appVersionDrift             (live Govee-app version vs. adapter constant: "current" / "minor drift" / "STALE")
 ├── devices.<sku_shortid>.…          (one folder per device, see below)
 └── groups.…                         (Govee Home app groups, only when MQTT credentials are present)
 ```
+
+> Internal-only states (`info.mqttCredentials`, `info.legacyMqttCleaned`) are not user-facing — they hold encrypted MQTT bundles and a one-time migration marker.
 
 `<sku_shortid>` is the Govee product code plus the last four hex characters of the device id, e.g. `h61be_1d6f`. Folder ids are stable; renames in the Govee Home app only update `info.name`.
 

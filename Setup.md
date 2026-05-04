@@ -55,11 +55,12 @@ The adapter uses the same login as the Govee Home app. If you signed up with Goo
 
 The first time a new client (this adapter, a particular install) tries to log in, Govee sends a 6-digit code by email and waits for it before issuing the MQTT credentials. This is **not** account-level 2FA — your account doesn't have to have 2FA enabled. It's a one-time check per client; once Govee has seen this adapter once, it stops asking.
 
-When you see the warning in the log (`Govee asked for one-time client verification`):
+When you see the warning in the log (`Govee asked for verification — request a code in adapter settings`):
 
-1. Press **Test login** in the adapter settings — the adapter calls Govee, which mails you the code.
+1. Press **Request code** in the adapter settings — Govee mails the 6-digit code.
 2. Paste the code into the **Verification code** field, save.
-3. The next reconnect uses the code, Govee accepts the client, and the field is cleared automatically.
+3. The adapter restarts, sends the code with the next login, Govee accepts the client, and the field is cleared automatically.
+4. Optional: press **Test login** to verify the credentials before saving — it returns one of: `Login successful`, `2FA pending — request a code`, `code rejected`, `password rejected`, `account temporarily locked`, etc.
 
 The MQTT credentials are saved (encrypted) across restarts, so this dance is one-off per client.
 

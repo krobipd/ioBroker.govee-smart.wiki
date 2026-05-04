@@ -38,6 +38,8 @@ Wenn du die Länge *jetzt sofort* messen willst, oder einen **gekürzten Strip m
 4. Pro Segment wiederholen. Der Assistent misst die echte Länge und erkennt Lücken automatisch.
 5. Fertig — alles wird in den State-Tree geschrieben und dauerhaft gespeichert.
 
+`info.wizardStatus` zeigt den aktuellen Text der laufenden Session („Segment 7 — sichtbar? / dunkel? / Ende des Strips?"). Leer wenn kein Wizard läuft.
+
 Die Session bricht nach 5 Minuten Inaktivität ab und stellt die vorherigen Farben wieder her.
 
 ## Gekürzte Strips (Manual Mode)

@@ -25,7 +25,7 @@ Consequences:
 
 - Group commands are fast (LAN), but not perfectly simultaneous — members update within milliseconds of each other
 - If one member is offline, the others still react
-- The offline members show up in `info.membersUnreachable`
+- The offline members are listed in `info.membersUnreachable` (comma-separated `sku_shortid`s). The state stays present with an **empty string** when everything is reachable — no datapoint flicker, no "has no existing object" WARN.
 
 ## Capability intersection
 

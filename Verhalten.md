@@ -60,6 +60,24 @@ Ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) aufma
 | Gruppe schaltet nur Strom um | E-Mail und Passwort eingetragen (für volle Gruppensteuerung nötig) |
 | Status aktualisiert sich nicht | E-Mail und Passwort für MQTT eingetragen, oder akzeptieren dass ohne MQTT nur Adapter-initiierte Änderungen sichtbar sind |
 
+### Cloud-Rate-Limit („rate-limited by Govee")
+
+Govee limitiert die Cloud-API auf **10 Calls/Minute/Gerät** und **10 000/Tag**. Wenn der Adapter das Tageslimit reißt, geht der Cloud-Kanal rot und `info.cloudConnected` flippt auf `false` bis zur nächsten UTC-Mitternacht; der Adapter läuft weiter über LAN. Die Ready-Zusammenfassung zeigt dann den konkreten Grund (`rate-limited by Govee — will retry`) statt einer generischen Cloud-Fehlermeldung.
+
+Häufigster Auslöser: `info.refresh_cloud_data` mehrfach drücken — der Button holt die Geräteliste plus ein paar Bibliotheken neu, das kostet ~5–7 Calls pro Gerät. Bis zum nächsten Tag warten.
+
+### App-Version-Drift (`info.appVersionDrift`)
+
+Die undokumentierten App-API-Endpoints des Adapters (Szenen-/Musik-/DIY-Bibliotheken) brauchen einen aktuellen `GOVEE_APP_VERSION`-Header — Govee rollt gelegentlich eine neue App aus und beginnt einige Wochen später ältere Header abzulehnen. Der Adapter prüft täglich den iOS App Store und schreibt einen von drei Werten in `info.appVersionDrift`:
+
+| Wert | Bedeutung |
+|---|---|
+| `current (live=X, local=X)` | Adapter-Konstante stimmt mit der aktuellen App überein — nichts zu tun. |
+| `minor drift (live=X, local=Y)` | App-Store ist 1-2 Minor-Versionen voraus — Endpoints funktionieren noch. |
+| `STALE (live=X, local=Y) — bump GOVEE_APP_VERSION` | App-Store ist mehr als 2 Minor-Versionen voraus — GitHub-Issue aufmachen oder neues Adapter-Release. |
+
+Wenn du nicht der Adapter-Autor bist: dieser State ist nur Information — bei `STALE` ein Issue aufmachen, der Bump kommt im nächsten Release mit.
+
 ### Falsche Farbtemperatur-Bereiche oder kaputte Metadaten
 
 Manche Gerätemodelle liefern falsche Metadaten über die Cloud. Der Adapter hat eingebaute Korrekturen für bekannte Fälle. Die Wiki-Seite **[Geräte](Geraete)** listet jeden SKU und welche Korrekturen (falls vorhanden) angewandt werden. Jedes Gerät hat einen `diag.tier`-State der zeigt wo das Gerät im Katalog steht (`verified` / `reported` / `seed` / `unknown`) — komplette Übersicht auf der [Datenpunkte](Datenpunkte)-Seite.
