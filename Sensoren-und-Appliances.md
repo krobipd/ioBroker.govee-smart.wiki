@@ -48,7 +48,7 @@ Zwei Info-States zeigen was gerade läuft:
 
 ## Mein Gerät erscheint, aber die Werte sehen falsch aus
 
-1. `diag.export` am Gerät drücken. Das Ergebnis landet in `diag.result` als JSON.
+1. Am Gerät `diag.export` auf `true` setzen (in ioBroker-Objekte → Bearbeiten → Wert `true` → Speichern). Das Ergebnis landet in `diag.result` als JSON.
 2. [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) öffnen, JSON einfügen, Symptom beschreiben.
 3. Falls ein Quirk-Fix in `devices.json` landet, schaltet das nächste Adapter-Release ihn für alle scharf.
 

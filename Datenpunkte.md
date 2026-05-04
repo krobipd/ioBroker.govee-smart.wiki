@@ -99,4 +99,4 @@ Der Snapshot enthält die Geräte-Funktionen, aktuelle Werte, kürzliche Aktivit
 | **verified** | Auf echter Hardware bestätigt — volle SKU-spezifische Korrekturen aktiv. |
 | **reported** | Community-Report, wird wie verified behandelt.                           |
 | **seed**     | Beta. SKU-Korrekturen greifen nur, wenn **Experimentelle Geräte-Unterstützung aktivieren** in den Adapter-Einstellungen aktiv ist. |
-| **unknown**  | SKU steht noch nicht im Katalog. `diag.export` drücken und JSON in ein GitHub-Issue posten.    |
+| **unknown**  | SKU steht noch nicht im Katalog. `diag.export` auf `true` setzen und `diag.result` in ein GitHub-Issue posten.    |

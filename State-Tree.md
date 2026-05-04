@@ -99,4 +99,4 @@ The snapshot contains the device's features, current values, recent activity for
 | **verified** | Confirmed on real hardware — full per-SKU corrections active.           |
 | **reported** | Community-reported, treated as verified.                                |
 | **seed**     | Beta. Per-SKU corrections only apply when **Enable experimental device support** is on in adapter settings. |
-| **unknown**  | The SKU isn't in the catalogue yet. Press `diag.export` and post the JSON in a GitHub issue.   |
+| **unknown**  | The SKU isn't in the catalogue yet. Set `diag.export` to `true` and post `diag.result` in a GitHub issue.   |

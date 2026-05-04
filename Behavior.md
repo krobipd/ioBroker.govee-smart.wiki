@@ -46,7 +46,7 @@ For **sensors and appliances** (no LAN protocol):
 
 ### Something unexpected is happening
 
-Each device has a **`diag.export`** button. Pressing it writes a structured JSON snapshot into `diag.result` with everything needed to diagnose problems: capabilities, current state, recent log lines, MQTT packets, and a 3-entry response history per Cloud / App-API endpoint (success and failure).
+Each device has a **`diag.export`** state. Set it to `true` (open the state in ioBroker Objects → Edit → toggle the value to `true` → save) — the adapter writes a structured JSON snapshot into `diag.result` with everything needed to diagnose problems: capabilities, current state, recent log lines, MQTT packets, and a 3-entry response history per Cloud / App-API endpoint (success and failure). The button on the same row in the object browser does not trigger the action — you have to write the value.
 
 Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), paste the JSON, describe the problem. That usually solves it.
 
@@ -64,7 +64,7 @@ Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), p
 
 Govee limits the Cloud API to **10 calls/minute/device** and **10 000/day**. If the adapter trips the daily cap, the Cloud channel goes red and `info.cloudConnected` flips to `false` until the next UTC midnight; the adapter still works on LAN. The ready-summary then shows the concrete reason (`rate-limited by Govee — will retry`), not a generic Cloud error.
 
-Pressing `info.refresh_cloud_data` repeatedly is the most common trigger — the button re-pulls the device list and a couple of libraries, that costs ~5–7 calls per device. Hold off until the next day.
+Writing `true` to `info.refresh_cloud_data` repeatedly is the most common trigger — that re-pulls the device list and a couple of libraries, ~5–7 Cloud calls per device per click. Hold off until the next day.
 
 ### App-version drift (`info.appVersionDrift`)
 
@@ -82,4 +82,4 @@ If you're not the adapter author, this state is information-only: open an issue 
 
 Some device models return wrong metadata via the Cloud. The adapter has built-in corrections for known cases. The Wiki page **[Devices](Devices)** lists every SKU and what corrections (if any) are applied. Each device's `diag.tier` state shows where it sits in that catalogue (`verified` / `reported` / `seed` / `unknown`) — see [State tree](State-Tree) for the full breakdown.
 
-If your device shows the wrong color-temperature slider range, behaves oddly, or your model isn't in the list at all: press `diag.export`, paste the JSON into a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), and the next release can include a fix.
+If your device shows the wrong color-temperature slider range, behaves oddly, or your model isn't in the list at all: set `diag.export` to `true`, copy `diag.result` into a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), and the next release can include a fix.

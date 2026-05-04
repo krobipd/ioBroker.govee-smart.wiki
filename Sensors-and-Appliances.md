@@ -48,7 +48,7 @@ Two info states tell you what is currently working:
 
 ## My device shows up but the values look wrong
 
-1. Press `diag.export` on the device. The result lands in `diag.result` as JSON.
+1. Set `diag.export` to `true` on the device (in ioBroker Objects → Edit → value `true` → save). The result lands in `diag.result` as JSON.
 2. Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), paste the JSON, describe the symptom.
 3. If a quirk fix lands in `devices.json`, the next adapter release activates it for everyone.
 

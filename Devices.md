@@ -102,7 +102,7 @@ real data — and the adapter improves with every report.
 
 Whether it works or not, please share a report.
 
-1. Click `diag.export` of your device in the object browser
+1. Open `diag.export` of your device in ioBroker Objects → Edit → set the value to `true` → save
 2. Copy the contents of `diag.result` (JSON)
 3. Open a GitHub issue:
    [New issue](https://github.com/krobipd/ioBroker.govee-smart/issues/new)
