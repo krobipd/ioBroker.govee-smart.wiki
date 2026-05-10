@@ -42,6 +42,27 @@ Bei **Sensoren und Appliances** (kein LAN-Protokoll):
 - **App-API-Poll** läuft alle 2 Minuten für Thermometer-Werte (Temperatur, Luftfeuchtigkeit, Batterie)
 - **OpenAPI MQTT** liefert Events (lackWater, iceFull, bodyAppeared, …) sofort wenn der Adapter verbunden ist — siehe `info.openapiMqttConnected`
 
+## Govee-Cloud — Grenzen die wir nicht beheben können
+
+Der Adapter holt Snapshots, Szenen, Geräte-Capabilities und Sensorwerte von Govees Servern und reagiert auf Status-Pushes über AWS IoT MQTT. Govees Cloud-Infrastruktur hat ein paar Eigenheiten die du kennen solltest:
+
+### Verzögerung bei neuen Daten
+
+Eine Änderung in der Govee Home App (neuer Snapshot, umbenannte Szene, neue Capability nach Firmware-Update) ist über die API manchmal sofort sichtbar, manchmal erst nach ein paar Sekunden bis wenigen Minuten. Wenn etwas Erwartetes nicht auftaucht: kurz warten und einen Refresh triggern (`devices.<sku_shortid>.snapshots.refresh_cloud` auf `true` schreiben). Sobald Govee die Daten ausliefert, übernimmt der Adapter sie automatisch.
+
+### Kein Rückkanal für App- und Fernbedienungs-Aktionen
+
+Wenn du in der Govee Home App eine Szene aktivierst, einen Snapshot wiederherstellst, eine Musikfunktion einschaltest oder eine DIY-Szene auswählst, geht dieser Befehl direkt vom Handy ans Gerät — Govee sendet keinen Hinweis "Szene XYZ ist jetzt aktiv" an die Cloud-API oder über MQTT zurück. Der Adapter sieht nur die Folgen (Helligkeit, Farbe, Power, Segmentdaten ändern sich via MQTT-Push), aber NICHT welche Szene oder welcher Snapshot in ioBroker als „aktiv" angezeigt werden müsste.
+
+Das heißt konkret:
+
+- **`control.power`, `control.brightness`, `control.colorRgb`, Segment-States stimmen** — die kommen über MQTT.
+- **`scenes.light_scene`, `scenes.diy_scene`, `snapshots.snapshot_cloud`, `music.music_mode` zeigen den letzten Wert den ioBroker selbst gesetzt hat** — sie spiegeln App-/Fernbedienungs-Auswahlen nicht wider.
+
+### Rate-Limit
+
+Govee deckelt API-Aufrufe (10 pro Minute pro Gerät). Bei mehreren schnellen Aktionen pausiert der Adapter kurz, im Log erscheint `rate-limited by Govee`, danach geht's selbständig weiter.
+
 ## Wenn etwas nicht stimmt
 
 ### Irgendwas läuft schief

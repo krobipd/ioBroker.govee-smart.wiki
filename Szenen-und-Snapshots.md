@@ -71,7 +71,7 @@ Diese "aktuellen Zustand speichern"-Buttons in der Govee Home App? Genau die lan
 - **Braucht:** API-Key (die Liste kommt aus der Cloud)
 - **Aktivierung:** Lokal über LAN wenn möglich, Cloud als Fallback
 - **Cloud-Snapshots kannst du in ioBroker nicht erstellen oder löschen** — das geht nur in der App
-- **Neuen Snapshot in der Govee Home App angelegt?** Schreib `true` auf `info.refresh_cloud_data` — der Adapter lädt Szenen- und Snapshot-Listen *plus* Szenen-/Music-/DIY-Bibliotheken neu (seit v2.1.0), neue Govee-Szenen tauchen also auch ohne Neustart auf
+- **Neuen Snapshot in der Govee Home App angelegt?** Schreib `true` auf `devices.<sku_shortid>.snapshots.refresh_cloud` — der Adapter lädt Szenen- und Snapshot-Listen *plus* Szenen-/Music-/DIY-Bibliotheken für genau dieses Gerät neu, neue Govee-Szenen und Snapshots tauchen also auch ohne Neustart auf
 
 ### Lokale Snapshots
 

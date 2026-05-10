@@ -42,6 +42,27 @@ For **sensors and appliances** (no LAN protocol):
 - **App API poll** runs every 2 minutes for thermometer-style readings (temperature, humidity, battery)
 - **OpenAPI MQTT** delivers events (lackWater, iceFull, bodyAppeared, …) instantly when the adapter is connected — see `info.openapiMqttConnected`
 
+## Govee Cloud — limits we cannot work around
+
+The adapter pulls snapshots, scenes, device capabilities and sensor readings from Govee's servers and reacts to status pushes over AWS IoT MQTT. Govee's cloud infrastructure has a few quirks worth knowing about:
+
+### Delay for new data
+
+A change made in the Govee Home app (new snapshot, renamed scene, new capability after a firmware update) is sometimes visible through the API immediately, sometimes only after a few seconds to a few minutes. If something you expect doesn't show up: wait briefly and trigger a refresh (write `true` to `devices.<sku_shortid>.snapshots.refresh_cloud`). Once Govee delivers the data, the adapter picks it up automatically.
+
+### No reverse channel for app and remote actions
+
+When you activate a scene in the Govee Home app, restore a snapshot, switch on a music mode or pick a DIY scene, that command goes straight from your phone to the device — Govee does NOT send a notice "scene XYZ is now active" back to the cloud API or via MQTT. The adapter only sees the consequences (brightness, color, power, segment data change via MQTT push), but NOT which scene or snapshot should now show as "active" in ioBroker.
+
+Concretely:
+
+- **`control.power`, `control.brightness`, `control.colorRgb` and segment states are correct** — they come via MQTT.
+- **`scenes.light_scene`, `scenes.diy_scene`, `snapshots.snapshot_cloud`, `music.music_mode` show the last value ioBroker itself set** — they do not reflect app or remote selections.
+
+### Rate limit
+
+Govee caps API calls (10 per minute per device). With several rapid actions in a row the adapter pauses briefly, the log shows `rate-limited by Govee`, then it continues on its own.
+
 ## When something looks wrong
 
 ### Something unexpected is happening

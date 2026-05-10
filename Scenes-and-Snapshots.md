@@ -71,7 +71,7 @@ Those "save current state" buttons in the Govee Home app? Those are what end up 
 - **Requires:** API key (the list comes from Cloud)
 - **Activation:** Locally over LAN when possible, Cloud fallback otherwise
 - **You cannot create or delete Cloud snapshots from ioBroker** — that is app-only
-- **New snapshot in the Govee Home app?** Write `true` to `info.refresh_cloud_data` — the adapter re-fetches scene and snapshot lists *plus* the scene/music/DIY libraries (since v2.1.0), so newly rolled-out Govee scenes show up too without a restart
+- **New snapshot in the Govee Home app?** Write `true` to `devices.<sku_shortid>.snapshots.refresh_cloud` — the adapter re-fetches scene and snapshot lists *plus* the scene/music/DIY libraries for that specific device, so newly rolled-out Govee scenes and snapshots show up too without a restart
 
 ### Local snapshots
 
