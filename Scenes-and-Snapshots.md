@@ -10,7 +10,7 @@
 
 The `scenes.light_scene` dropdown lists every scene available for *this specific device model*. The list comes from the **Govee Cloud API**, so you need an **API key** for it to populate. Once loaded, the list is cached locally — zero Cloud calls on later starts.
 
-For devices with segments (most LED strips) activation is **local** over LAN — fast and offline-capable after the first load. For bulbs and Curtain Lights (no segments), complex animated scenes fall back to the Cloud — same result, just a 2–5 s delay on the first activation.
+For devices with segments (most LED strips) activation is **local** over LAN — fast and offline-capable after the first load. For bulbs, Curtain Lights, Christmas Strings and other pixel-matrix devices, complex animated scenes fall back to the Cloud — same result, just a 2–5 s delay on the first activation. Govee's LAN bridge silently drops the BLE frames these models need, so since v2.10.0 the adapter routes them through the Cloud directly (configured per-SKU in `devices.json`).
 
 ### Why the dropdown can be empty
 

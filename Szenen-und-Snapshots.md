@@ -10,7 +10,7 @@
 
 Das Dropdown `scenes.light_scene` listet alle Szenen die für *dieses Gerätemodell* verfügbar sind. Die Liste kommt aus der **Govee Cloud API** — dafür brauchst du einen **API-Key**. Einmal geladen, wird die Liste lokal gecached — keine Cloud-Calls bei späteren Starts.
 
-Bei Geräten mit Segmenten (die meisten LED-Strips) läuft die Aktivierung **lokal** per LAN — schnell und nach dem ersten Laden auch offline. Bei Birnen und Curtain Lights (ohne Segmente) laufen komplexe animierte Szenen über die Cloud zurück — gleiches Ergebnis, nur mit 2–5 s Verzögerung bei der ersten Aktivierung.
+Bei Geräten mit Segmenten (die meisten LED-Strips) läuft die Aktivierung **lokal** per LAN — schnell und nach dem ersten Laden auch offline. Bei Birnen, Curtain Lights, Christmas Strings und anderen Pixel-Matrix-Geräten laufen komplexe Szenen über die Cloud — gleiches Ergebnis, nur 2–5 s Verzögerung bei der ersten Aktivierung. Die Govee-LAN-Bridge verwirft die BLE-Frames, die diese Modelle bräuchten, stumm — seit v2.10.0 routet der Adapter sie deshalb direkt über die Cloud (eingestellt per-SKU in `devices.json`).
 
 ### Warum das Dropdown leer sein kann
 

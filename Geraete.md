@@ -22,29 +22,29 @@ einzelne Funktionen fehlen.
 
 ### Lights (21)
 
-| SKU | Govee-Name | Status | Seit |
-| --- | --- | --- | --- |
-| `H6003` | LED Bulb | ⚪ | v2.0.0 |
-| `H6022` | LED Bulb (RGBWW) | ⚪ | v2.0.0 |
-| `H6053` | LED Glide | ⚪ | v2.0.0 |
-| `H60A1` | LED Bulb | ⚪ | v2.0.0 |
-| `H6102` | LED Strip | ⚪ | v2.0.0 |
-| `H6119` | LED Strip | ⚪ | v2.0.0 |
-| `H612F` | RGBIC LED Strip | ✅ | v1.0.0 |
-| `H6141` | LED Strip | ⚪ | v2.0.0 |
-| `H6159` | LED Strip | ⚪ | v2.0.0 |
-| `H617C` | LED Strip | ⚪ | v2.0.0 |
-| `H617E` | LED Strip | ⚪ | v2.0.0 |
-| `H617F` | LED Strip | ⚪ | v2.0.0 |
-| `H618A` | RGBIC Strip Lights | ✅ | v1.0.0 |
-| `H61A8` | Outdoor Neon LED Strip 10m | ✅ | v2.5.2 |
-| `H61BA` | Glide Wall Light | ✅ | v1.0.0 |
-| `H61BC` | Glide Hexa Light Panels | ✅ | v1.0.0 |
-| `H61BE` | Glide Wall Light Wide | ✅ | v1.0.0 |
-| `H61D5` | LED Strip | ✅ | v2.1.2 |
-| `H70B3` | Curtain Lights | ✅ | v1.0.0 |
-| `H70C5` | Christmas String Lights | ✅ | v1.0.0 |
-| `H70D1` | Icicle Lights | ✅ | v1.0.0 |
+| SKU | Govee-Name | Status | Seit | Hinweis |
+| --- | --- | --- | --- | --- |
+| `H6003` | LED Bulb | ⚪ | v2.0.0 | |
+| `H6022` | LED Bulb (RGBWW) | ⚪ | v2.0.0 | |
+| `H6053` | LED Glide | ⚪ | v2.0.0 | |
+| `H60A1` | LED Bulb | ⚪ | v2.0.0 | |
+| `H6102` | LED Strip | ⚪ | v2.0.0 | |
+| `H6119` | LED Strip | ⚪ | v2.0.0 | |
+| `H612F` | RGBIC LED Strip | ✅ | v1.0.0 | |
+| `H6141` | LED Strip | ⚪ | v2.0.0 | |
+| `H6159` | LED Strip | ⚪ | v2.0.0 | |
+| `H617C` | LED Strip | ⚪ | v2.0.0 | |
+| `H617E` | LED Strip | ⚪ | v2.0.0 | |
+| `H617F` | LED Strip | ⚪ | v2.0.0 | |
+| `H618A` | RGBIC Strip Lights | ✅ | v1.0.0 | |
+| `H61A8` | Outdoor Neon LED Strip 10m | ✅ | v2.5.2 | Snapshots laufen über Cloud (v2.10.0) |
+| `H61BA` | Glide Wall Light | ✅ | v1.0.0 | |
+| `H61BC` | Glide Hexa Light Panels | ✅ | v1.0.0 | |
+| `H61BE` | Glide Wall Light Wide | ✅ | v1.0.0 | |
+| `H61D5` | LED Strip | ✅ | v2.1.2 | |
+| `H70B3` | Curtain Lights | ✅ | v1.0.0 | Pixel-Matrix — Snapshots + Szenen über Cloud (v2.10.0) |
+| `H70C5` | Christmas String Lights | ✅ | v1.0.0 | Pixel-Matrix — Snapshots + Szenen über Cloud (v2.10.0) |
+| `H70D1` | Icicle Lights | ✅ | v1.0.0 | |
 
 ### Thermometer / Hygrometer (4)
 
@@ -119,6 +119,18 @@ Sobald wir Diagnostics von deinem Gerät haben, wandert es im nächsten Release
 auf 🟢 **User-bestätigt** — dann ist es für alle ohne Sonder-Aktivierung
 direkt nutzbar.
 
+## Warum „Snapshots über Cloud" bei manchen SKUs
+
+Einige Govee-Modelle haben Firmware, die die nötigen LAN-Bridge-Frames für
+Snapshot- und Szenen-Aktivierung stumm verwirft — der Befehl verlässt den
+Adapter, das Gerät ignoriert ihn einfach. Für diese SKUs routet der Adapter
+die Operation über die Cloud-REST-API, die zwar 2–5 s braucht, aber
+funktioniert.
+
+Eingestellt wird das per SKU in `devices.json` (Feld `transportOverrides`,
+seit v2.10.0). Wenn dein Gerät auf der Liste fehlen sollte — Issue
+aufmachen, der Fix ist ein einzeiliger Katalog-Eintrag.
+
 ---
 
-*38 Einträge · Stand 2026-05-05*
+*38 Einträge · Stand 2026-05-14*
