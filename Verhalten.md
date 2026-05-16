@@ -42,6 +42,25 @@ Bei **Sensoren und Appliances** (kein LAN-Protokoll):
 - **App-API-Poll** läuft alle 2 Minuten für Thermometer-Werte (Temperatur, Luftfeuchtigkeit, Batterie)
 - **OpenAPI MQTT** liefert Events (lackWater, iceFull, bodyAppeared, …) sofort wenn der Adapter verbunden ist — siehe `info.openapiMqttConnected`
 
+### Wann `info.online` für eine Lampe umspringt (seit v2.9.0)
+
+`info.online` bei **Lights** richtet sich ausschließlich nach LAN-Erreichbarkeit mit einem **90-Sekunden-Frische-Fenster**: jede LAN-Discovery- oder LAN-Status-Antwort auf das Gerät setzt den Timer zurück; vergehen 90 s ohne Antwort, flippt `info.online` auf `false`. Cloud- und MQTT-Pushes markieren eine Lampe nicht mehr als online, auch wenn sie gerade was schicken — ältere Versionen taten das und meldeten während echter Outages falsch-positive `online = true`.
+
+Praktische Folgen:
+- Lampe per Fernbedienung / App ausgeschaltet: ~90 s bis `info.online` auf `false` springt (das Gerät antwortet nicht mehr auf LAN). Der LED-Zustand selbst (`control.power`) flippt sofort via MQTT.
+- Recovery nach WLAN-Aussetzer: `info.online` springt ~1 s nach der ersten frischen LAN-Antwort zurück auf `true`.
+- Sensoren und Appliances behalten ihr altes Verhalten — sie haben kein LAN, ihre `info.online` richtet sich nach App-API + OpenAPI-MQTT.
+
+## Was im Startup-Log steht (seit v2.10.1)
+
+Wenn der Adapter Discovery + Login + Cloud-Refresh durch hat, listet die Ready-Zeile die konfigurierten Kanäle mit Status:
+
+```
+LAN ✓  Cloud REST ✓  Lights Push ✓  Sensor Push ✓
+```
+
+Nicht konfigurierte Kanäle (kein API-Key, kein Account-Login) werden gar nicht erst aufgelistet — kein `Cloud REST ✗` bei jemandem, der bewusst nur LAN benutzt. Netzwerk- oder Cloud-Fehler erscheinen als lesbare Meldungen („timeout reaching Govee Cloud after 5 s", „rate-limited by Govee — will retry") statt roher Node.js-Fehler.
+
 ## Govee-Cloud — Grenzen die wir nicht beheben können
 
 Der Adapter holt Snapshots, Szenen, Geräte-Capabilities und Sensorwerte von Govees Servern und reagiert auf Status-Pushes über AWS IoT MQTT. Govees Cloud-Infrastruktur hat ein paar Eigenheiten die du kennen solltest:
@@ -85,7 +104,7 @@ Ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) aufma
 
 Govee limitiert die Cloud-API auf **10 Calls/Minute/Gerät** und **10 000/Tag**. Wenn der Adapter das Tageslimit reißt, geht der Cloud-Kanal rot und `info.cloudConnected` flippt auf `false` bis zur nächsten UTC-Mitternacht; der Adapter läuft weiter über LAN. Die Ready-Zusammenfassung zeigt dann den konkreten Grund (`rate-limited by Govee — will retry`) statt einer generischen Cloud-Fehlermeldung.
 
-Häufigster Auslöser: `info.refresh_cloud_data` mehrfach auf `true` setzen — das holt Geräteliste plus ein paar Bibliotheken neu, ~5–7 Cloud-Calls pro Gerät pro Klick. Bis zum nächsten Tag warten.
+Häufigster Auslöser: `devices.<sku_shortid>.snapshots.refresh_cloud` mehrfach auf `true` setzen — das holt Geräteliste plus ein paar Bibliotheken neu, ~5–7 Cloud-Calls pro Klick. Seit v2.7.0 hängt der Refresh-Button *pro Gerät* unter dessen `snapshots/`-Channel — den alten globalen `info.refresh_cloud_data` gibt es nicht mehr. Bei erreichtem Tageslimit bis zum nächsten Tag warten.
 
 ### App-Version-Drift (`info.appVersionDrift`)
 

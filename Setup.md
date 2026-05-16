@@ -64,6 +64,14 @@ When you see the warning in the log (`Govee asked for verification — request a
 
 The MQTT credentials are saved (encrypted) across restarts, so this dance is one-off per client.
 
+## How credentials are stored
+
+Since v2.11.0 the adapter encrypts **API key, Govee password and the 6-digit verification code** at rest. js-controller does the encryption transparently — you enter the values in the adapter settings as usual, the on-disk representation is encrypted.
+
+**One-time upgrade note:** If you came from an older version where these fields were stored in plain text, you may see garbled values in the adapter settings after upgrading to v2.11.0 — re-enter the API key and Govee password once in the adapter config, save, and you are done. New installs are unaffected.
+
+The encrypted MQTT bundle, derived after the first successful login, is included in the encryption from day one — nothing to do there.
+
 ## Network interface
 
 If you have multiple network interfaces (Wi-Fi *and* Ethernet, or multiple VLANs), the adapter may listen on the wrong one and not find devices. Pick the right interface in the adapter settings under **Network Interface**.
