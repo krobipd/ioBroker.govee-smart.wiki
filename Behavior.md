@@ -100,6 +100,21 @@ Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), p
 | Group only toggles power | Email and password set (needed for full group control) |
 | Status doesn't update | Email and password set for MQTT, or accept that without MQTT only adapter-initiated changes are reflected |
 
+### LAN ✗ — lights not reachable on local network
+
+If the adapter log shows **LAN ✗** at startup, none of your lights responded to the LAN discovery scan. The adapter falls back to Cloud control, which works but is **~100× slower** (5–10 s per command vs ~50 ms on LAN) and rate-limited to 10 commands/minute.
+
+**How to fix — enable the local API in the Govee Home app:**
+
+1. Open the **Govee Home** app on your phone
+2. Tap the device → gear icon (top right) → scroll down
+3. Enable **LAN Control** (sometimes called "Local API")
+4. Restart the adapter — the device should appear on LAN within 30 seconds
+
+Not every Govee model supports the local API. See Govee's [LAN-supported device list](https://app-h5.govee.com/user-manual/wlan-guide) for supported models.
+
+If the device IS in the supported list but still shows no LAN: make sure your ioBroker server and the Govee device are on the **same network/subnet** and that UDP multicast traffic (port 4001/4002/4003) is not blocked by your router or firewall.
+
 ### Cloud rate-limit ("rate-limited by Govee")
 
 Govee limits the Cloud API to **10 calls/minute/device** and **10 000/day**. If the adapter trips the daily cap, the Cloud channel goes red and `info.cloudConnected` flips to `false` until the next UTC midnight; the adapter still works on LAN. The ready-summary then shows the concrete reason (`rate-limited by Govee — will retry`), not a generic Cloud error.
