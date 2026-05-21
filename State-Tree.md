@@ -18,7 +18,7 @@ govee-smart.0.
 └── groups.…                         (Govee Home app groups, only when MQTT credentials are present)
 ```
 
-> Internal-only states (`info.mqttCredentials`, `info.legacyMqttCleaned`) are not user-facing — they hold encrypted MQTT bundles and a one-time migration marker.
+> Internal-only state `info.mqttCredentials` is not user-facing — it holds the encrypted MQTT bundle.
 
 `<sku_shortid>` is the Govee product code plus the last four hex characters of the device id, e.g. `h61be_1d6f`. Folder ids are stable; renames in the Govee Home app only update `info.name`.
 

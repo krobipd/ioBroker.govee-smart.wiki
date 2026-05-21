@@ -6,6 +6,12 @@
 
 LED-Strips bestehen aus **Segmenten** — einzeln ansteuerbare Farbzonen. Ein 3-Meter-Strip hat vielleicht 15 davon; längere Strips entsprechend mehr.
 
+## Was du brauchst
+
+- Einen **API-Key** — die Segment-Definitionen kommen aus der Govee Cloud
+- Das Gerät muss per **LAN** erreichbar sein (`info.online` prüfen)
+- Segment-Farben setzen im Scene-, Gradient- oder Music-Modus funktioniert — der Adapter schaltet automatisch vorher in den Farbmodus, praktisch ohne Verzögerung
+
 ## Warum die Anzahl manchmal falsch ist
 
 Govee Cloud liefert oft falsche Werte:
@@ -74,9 +80,3 @@ Du kannst diese States auch von Hand setzen ohne Assistent. Formate für `manual
 | `2-4:ff8800` | `#` ist optional |
 
 Indices starten bei 0. Werte über der echten Anzahl werden geklemmt. Mindestens Farbe *oder* Helligkeit muss angegeben sein.
-
-## Grenzen
-
-- Segment-Steuerung braucht einen **API-Key** (die Definitionen kommen aus der Cloud)
-- Das Gerät muss per LAN erreichbar sein (`info.online` prüfen)
-- Segment-Farben setzen im Scene-, Gradient- oder Music-Modus funktioniert — der Adapter schaltet automatisch vorher in den Farbmodus, praktisch ohne Verzögerung

@@ -2,7 +2,7 @@
 
 # Sensoren und Appliances
 
-Diese Seite behandelt alles **außer Lights** — Govee-Thermometer, Heizgeräte, Wasserkocher, Eiswürfelbereiter, Lüfter, Luftbefeuchter und der Rest. Für Lights siehe [Segmente](Segmente), [Szenen und Snapshots](Szenen-und-Snapshots) und [Gruppen](Gruppen).
+Diese Seite behandelt alles **außer Lampen** — Govee-Thermometer, Heizgeräte, Wasserkocher, Eiswürfelbereiter, Lüfter, Luftbefeuchter und der Rest. Für Lights siehe [Segmente](Segmente), [Szenen und Snapshots](Szenen-und-Snapshots) und [Gruppen](Gruppen).
 
 ## Was du brauchst
 

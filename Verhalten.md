@@ -20,11 +20,21 @@ Der erste Start nach frischer Installation dauert bis zu einer Minute. Der Adapt
 
 Neustarts danach sind schnell, weil alles lokal gecached ist.
 
+## Was im Startup-Log steht
+
+Wenn der Adapter Discovery + Login + Cloud-Refresh durch hat, listet die Ready-Zeile die konfigurierten Kanäle mit Status:
+
+```
+LAN ✓  Cloud REST ✓  Lights Push ✓  Sensor Push ✓
+```
+
+Nicht konfigurierte Kanäle (kein API-Key, kein Account-Login) werden gar nicht erst aufgelistet — kein `Cloud REST ✗` bei jemandem, der bewusst nur LAN benutzt. Netzwerk- oder Cloud-Fehler erscheinen als lesbare Meldungen („timeout reaching Govee Cloud after 5 s", „rate-limited by Govee — will retry") statt roher Node.js-Fehler.
+
 ## Warum manche Aktionen schnell sind, andere langsam
 
 - **LAN-Befehle** (Power, Helligkeit, Farbe, lokaler Snapshot-Restore, Segmente): praktisch sofort
 - **Szenen, Musik, Cloud-Snapshots**: lokal über LAN aktiviert, fast genauso schnell
-- **Cloud als Fallback** (nur wenn LAN ausfällt): 5–10 Sekunden pro Befehl, 10/min Rate-Limit — siehe [Cloud vs LAN](#cloud-vs-lan--warum-geschwindigkeit-wichtig-ist) weiter unten
+- **Cloud als Fallback** (nur wenn LAN ausfällt): deutlich langsamer und limitiert — siehe [Cloud vs LAN](#cloud-vs-lan--warum-geschwindigkeit-wichtig-ist) weiter unten für die Zahlen
 
 Der Adapter nimmt immer den schnellsten verfügbaren Kanal. Dauert ein Befehl mal länger, ist meist LAN nicht erreichbar und Cloud ist eingesprungen.
 
@@ -42,7 +52,7 @@ Bei **Sensoren und Appliances** (kein LAN-Protokoll):
 - **App-API-Poll** läuft alle 2 Minuten für Thermometer-Werte (Temperatur, Luftfeuchtigkeit, Batterie)
 - **OpenAPI MQTT** liefert Events (lackWater, iceFull, bodyAppeared, …) sofort wenn der Adapter verbunden ist — siehe `info.openapiMqttConnected`
 
-### Wann `info.online` für eine Lampe umspringt (seit v2.9.0)
+### Wann `info.online` für eine Lampe umspringt
 
 `info.online` bei **Lights** richtet sich ausschließlich nach LAN-Erreichbarkeit mit einem **90-Sekunden-Frische-Fenster**: jede LAN-Discovery- oder LAN-Status-Antwort auf das Gerät setzt den Timer zurück; vergehen 90 s ohne Antwort, flippt `info.online` auf `false`. Cloud- und MQTT-Pushes markieren eine Lampe nicht mehr als online, auch wenn sie gerade was schicken — ältere Versionen taten das und meldeten während echter Outages falsch-positive `online = true`.
 
@@ -50,16 +60,6 @@ Praktische Folgen:
 - Lampe per Fernbedienung / App ausgeschaltet: ~90 s bis `info.online` auf `false` springt (das Gerät antwortet nicht mehr auf LAN). Der LED-Zustand selbst (`control.power`) flippt sofort via MQTT.
 - Recovery nach WLAN-Aussetzer: `info.online` springt ~1 s nach der ersten frischen LAN-Antwort zurück auf `true`.
 - Sensoren und Appliances behalten ihr altes Verhalten — sie haben kein LAN, ihre `info.online` richtet sich nach App-API + OpenAPI-MQTT.
-
-## Was im Startup-Log steht (seit v2.10.1)
-
-Wenn der Adapter Discovery + Login + Cloud-Refresh durch hat, listet die Ready-Zeile die konfigurierten Kanäle mit Status:
-
-```
-LAN ✓  Cloud REST ✓  Lights Push ✓  Sensor Push ✓
-```
-
-Nicht konfigurierte Kanäle (kein API-Key, kein Account-Login) werden gar nicht erst aufgelistet — kein `Cloud REST ✗` bei jemandem, der bewusst nur LAN benutzt. Netzwerk- oder Cloud-Fehler erscheinen als lesbare Meldungen („timeout reaching Govee Cloud after 5 s", „rate-limited by Govee — will retry") statt roher Node.js-Fehler.
 
 ## Cloud vs LAN — warum Geschwindigkeit wichtig ist
 

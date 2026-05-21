@@ -6,6 +6,12 @@
 
 LED strips are split into **segments** — individually addressable color zones. A 3 m strip might have 15 of them; longer strips have more.
 
+## What you need
+
+- An **API key** — segment definitions come from the Govee Cloud
+- The device must be reachable on **LAN** (check `info.online`)
+- Setting segment colors while the strip is in Scene, Gradient or Music mode works — the adapter switches to color mode first, with no perceptible delay
+
 ## Why the count is sometimes wrong
 
 Govee Cloud often reports incorrect numbers:
@@ -74,9 +80,3 @@ Setting 20 segments one by one means 20 state writes. Instead, write one string 
 | `2-4:ff8800` | `#` is optional |
 
 Indices start at 0. Values above the real count are clamped. At least color *or* brightness must be given.
-
-## Limits
-
-- Segment control needs an **API key** (the definitions come from the Cloud)
-- The device must be reachable on LAN (check `info.online`)
-- Setting segment colors while the strip is in Scene, Gradient or Music mode works — the adapter switches to color mode first, with no perceptible delay

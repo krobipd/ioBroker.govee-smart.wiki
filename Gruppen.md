@@ -4,7 +4,7 @@
 
 > *Diese Seite ist für **Govee Lights**. Sensoren und Appliances sind in der Govee-App nicht gruppierbar und haben keinen Gruppen-State-Tree.*
 
-Gruppen sind **Govee-Gerätegruppen** — die du in der Govee Home App erstellst ("Alle Wohnzimmer-Lampen", etc.). Sie tauchen unter `govee-smart.0.groups/` auf.
+Gruppen sind **Govee-Gerätegruppen** — die du in der Govee Home App erstellst ("Alle Wohnzimmer-Lampen" usw.). Gruppen in der Govee Home App anlegen und verwalten — der Adapter spiegelt sie automatisch unter `govee-smart.0.groups/`.
 
 ## Was du für welche Stufe brauchst
 

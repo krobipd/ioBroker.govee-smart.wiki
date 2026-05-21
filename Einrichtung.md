@@ -66,7 +66,7 @@ Die MQTT-Credentials werden danach (verschlüsselt) über Restarts hinweg gespei
 
 ## Wie Credentials gespeichert werden
 
-Seit v2.11.0 verschlüsselt der Adapter **API-Key, Govee-Passwort und den 6-stelligen Verifizierungscode** at rest. Der js-controller übernimmt das transparent — du gibst die Werte wie gewohnt in den Adapter-Einstellungen ein, die On-Disk-Darstellung ist verschlüsselt.
+Seit v2.11.0 verschlüsselt der Adapter **API-Key, Govee-Passwort und den 6-stelligen Verifizierungscode** bei der Speicherung. Der js-controller übernimmt das transparent — du gibst die Werte wie gewohnt in den Adapter-Einstellungen ein, die On-Disk-Darstellung ist verschlüsselt.
 
 **Einmaliger Upgrade-Hinweis:** Wer von einer älteren Version kommt, in der diese Felder noch Klartext waren, sieht nach dem Update auf v2.11.0 in den Adapter-Einstellungen eventuell Müll-Zeichen — API-Key und Govee-Passwort einmal neu eingeben, speichern, fertig. Frische Installationen sind nicht betroffen.
 
