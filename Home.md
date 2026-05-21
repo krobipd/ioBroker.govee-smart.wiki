@@ -2,7 +2,7 @@
 
 # ioBroker.govee-smart Wiki
 
-This wiki is written for **users of the adapter**, not developers. It explains the parts that aren't obvious from the state tree.
+Welcome to the **govee-smart** wiki. Here you'll find everything you need to get started, understand your devices, and troubleshoot if something doesn't work as expected.
 
 ## Topics
 
