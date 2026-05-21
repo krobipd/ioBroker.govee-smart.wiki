@@ -76,6 +76,16 @@ Das verschlüsselte MQTT-Bundle (aus dem ersten erfolgreichen Login abgeleitet) 
 
 Bei mehreren Netzwerk-Interfaces (WLAN *und* LAN, oder mehrere VLANs) lauscht der Adapter eventuell auf dem falschen und findet keine Geräte. In den Adapter-Einstellungen unter **Network Interface** das richtige wählen.
 
+## Ports
+
+| Port | Protokoll | Richtung | Zweck |
+|---|---|---|---|
+| 4001 | UDP | Ausgehend (Multicast 239.255.255.250) | LAN-Geräte-Discovery |
+| 4002 | UDP | Eingehend | LAN-Geräte-Antworten |
+| 4003 | UDP | Ausgehend | LAN-Geräte-Befehle |
+
+Alle Ports sind vom Govee-LAN-Protokoll vorgegeben und können nicht geändert werden. Wenn dein ioBroker-Server hinter einer Firewall oder in einem separaten VLAN steht, muss UDP-Traffic auf diesen Ports deine Govee-Geräte erreichen können.
+
 ## Experimentelle Geräte-Unterstützung
 
 Viele Govee-SKUs sind in `devices.json` eingetragen, aber kein Tester hat sie bisher bestätigt — sie zeigen ⚪ auf der [Geräte](Geraete)-Seite. Mit der Checkbox **"Experimentelle Geräte-Unterstützung aktivieren"** in den Adapter-Einstellungen werden für diese Geräte die SKU-spezifischen Quirk-Korrekturen scharf geschaltet (z.B. Farbtemperatur-Bereiche). Die Geräte selbst tauchen unabhängig vom Schalter im State-Tree auf — der Schalter steuert nur, ob bekannte Korrekturen greifen.

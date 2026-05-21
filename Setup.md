@@ -76,6 +76,16 @@ The encrypted MQTT bundle, derived after the first successful login, is included
 
 If you have multiple network interfaces (Wi-Fi *and* Ethernet, or multiple VLANs), the adapter may listen on the wrong one and not find devices. Pick the right interface in the adapter settings under **Network Interface**.
 
+## Ports
+
+| Port | Protocol | Direction | Purpose |
+|---|---|---|---|
+| 4001 | UDP | Outbound (multicast 239.255.255.250) | LAN device discovery |
+| 4002 | UDP | Inbound | LAN device responses |
+| 4003 | UDP | Outbound | LAN device commands |
+
+All ports are fixed by the Govee LAN protocol and cannot be changed. If your ioBroker server sits behind a firewall or in a separate VLAN, make sure UDP traffic on these ports can reach your Govee devices.
+
 ## Experimental device support
 
 Many Govee SKUs are documented in `devices.json` but no tester has confirmed them yet — they show ⚪ on the [Devices](Devices) page. Flip the **"Enable experimental device support"** checkbox in the adapter config to activate their per-SKU quirk corrections (e.g. color-temperature range overrides). The devices themselves are always exposed, regardless of the toggle — the toggle only controls whether known quirk corrections kick in.

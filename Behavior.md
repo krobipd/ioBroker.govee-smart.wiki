@@ -24,7 +24,7 @@ Restarts after that are fast because everything is cached locally.
 
 - **LAN commands** (power, brightness, color, local snapshot restore, segments): effectively instant
 - **Scenes, music, Cloud snapshots**: activated locally over LAN, almost as fast
-- **Cloud fallback** (only used when LAN fails): noticeably slower, may be rate-limited
+- **Cloud fallback** (only used when LAN fails): 5–10 seconds per command, rate-limited to 10/min — see [Cloud vs LAN](#cloud-vs-lan--why-speed-matters) below
 
 The adapter always picks the fastest available channel. If a command takes a moment, it usually means LAN was unreachable and Cloud kicked in.
 
@@ -60,6 +60,19 @@ LAN ✓  Cloud REST ✓  Lights Push ✓  Sensor Push ✓
 ```
 
 Channels that aren't configured (no API key, no account login) are simply omitted — no `Cloud REST ✗` for someone running LAN-only on purpose. Network or Cloud failures show up as readable messages ("timeout reaching Govee Cloud after 5 s", "rate-limited by Govee — will retry") instead of raw Node.js errors.
+
+## Cloud vs LAN — why speed matters
+
+| | LAN (UDP) | Cloud REST |
+|---|---|---|
+| Latency per command | ~50 ms | 5–10 seconds |
+| Rate limit | none | 10 per minute per device |
+| Daily limit | none | 10 000 calls |
+| Status feedback | instant (MQTT push) | fire-and-forget |
+
+The adapter picks LAN whenever available. Cloud REST is the fallback when a device has no local API enabled or when a specific command (like gradient toggle) only exists in the Cloud.
+
+If you notice commands taking several seconds, check the adapter log for "LAN ✗" — it means your lights are running on Cloud-only mode. Enable the local API in the Govee Home app to get sub-50 ms response times: see [LAN ✗ troubleshooting](#lan-%E2%9C%97--lights-not-reachable-on-local-network) below.
 
 ## Govee Cloud — limits we cannot work around
 
