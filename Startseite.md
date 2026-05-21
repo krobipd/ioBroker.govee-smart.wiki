@@ -16,4 +16,4 @@ Willkommen im **govee-smart** Wiki. Hier findest du alles was du brauchst um los
   - **[Gruppen](Gruppen)** — wie Govee-Gruppen hier funktionieren, was du für volle Gruppensteuerung brauchst
 - **[Verhalten](Verhalten)** — Ordnernamen, Startdauer, was tun wenn etwas nicht stimmt
 
-Allgemeine Fragen im [ioBroker-Forum](https://forum.iobroker.net/), Bugs und Wünsche als [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues).
+Bugs und Wünsche als [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues).

@@ -16,4 +16,4 @@ Welcome to the **govee-smart** wiki. Here you'll find everything you need to get
   - **[Groups](Groups)** — how Govee groups work here, what you need for full group control
 - **[Behavior](Behavior)** — folder naming, startup time, what to do if something looks wrong
 
-General questions on the [ioBroker Forum](https://forum.iobroker.net/), bug reports and feature requests as a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues).
+Bug reports and feature requests as a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues).
