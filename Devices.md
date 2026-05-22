@@ -19,31 +19,32 @@ Problems or missing functions are possible.
 
 ## Device list
 
-### Lights (21)
+### Lights (22)
 
-| SKU | Govee name | Status | Since | Notes |
-| --- | --- | --- | --- | --- |
-| `H6003` | LED Bulb | ⚪ | v2.0.0 | |
-| `H6022` | LED Bulb (RGBWW) | ⚪ | v2.0.0 | |
-| `H6053` | LED Glide | ⚪ | v2.0.0 | |
-| `H60A1` | LED Bulb | ⚪ | v2.0.0 | |
-| `H6102` | LED Strip | ⚪ | v2.0.0 | |
-| `H6119` | LED Strip | ⚪ | v2.0.0 | |
-| `H612F` | RGBIC LED Strip | ✅ | v1.0.0 | |
-| `H6141` | LED Strip | ⚪ | v2.0.0 | |
-| `H6159` | LED Strip | ⚪ | v2.0.0 | |
-| `H617C` | LED Strip | ⚪ | v2.0.0 | |
-| `H617E` | LED Strip | ⚪ | v2.0.0 | |
-| `H617F` | LED Strip | ⚪ | v2.0.0 | |
-| `H618A` | RGBIC Strip Lights | ✅ | v1.0.0 | |
-| `H61A8` | Outdoor Neon LED Strip 10m | ✅ | v2.5.2 | Snapshots use Cloud (v2.10.0) |
-| `H61BA` | Glide Wall Light | ✅ | v1.0.0 | |
-| `H61BC` | Glide Hexa Light Panels | ✅ | v1.0.0 | |
-| `H61BE` | Glide Wall Light Wide | ✅ | v1.0.0 | |
-| `H61D5` | LED Strip | ✅ | v2.1.2 | |
-| `H70B3` | Curtain Lights | ✅ | v1.0.0 | Pixel matrix — snapshots + scenes use Cloud (v2.10.0) |
-| `H70C5` | Christmas String Lights | ✅ | v1.0.0 | Pixel matrix — snapshots + scenes use Cloud (v2.10.0) |
-| `H70D1` | Icicle Lights | ✅ | v1.0.0 | |
+| SKU | Govee name | Status | Since |
+| --- | --- | --- | --- |
+| `H6003` | LED Bulb | ⚪ | v2.0.0 |
+| `H6022` | LED Bulb (RGBWW) | ⚪ | v2.0.0 |
+| `H6053` | LED Glide | ⚪ | v2.0.0 |
+| `H607C` | Floor Lamp 2 | 🟢 | v2.13.1 |
+| `H60A1` | LED Bulb | ⚪ | v2.0.0 |
+| `H6102` | LED Strip | ⚪ | v2.0.0 |
+| `H6119` | LED Strip | ⚪ | v2.0.0 |
+| `H612F` | RGBIC LED Strip | ✅ | v1.0.0 |
+| `H6141` | LED Strip | ⚪ | v2.0.0 |
+| `H6159` | LED Strip | ⚪ | v2.0.0 |
+| `H617C` | LED Strip | ⚪ | v2.0.0 |
+| `H617E` | LED Strip | ⚪ | v2.0.0 |
+| `H617F` | LED Strip | ⚪ | v2.0.0 |
+| `H618A` | RGBIC Strip Lights | ✅ | v1.0.0 |
+| `H61A8` | Outdoor Neon LED Strip 10m | ✅ | v2.5.2 |
+| `H61BA` | Glide Wall Light | ✅ | v1.0.0 |
+| `H61BC` | Glide Hexa Light Panels | ✅ | v1.0.0 |
+| `H61BE` | Glide Wall Light Wide | ✅ | v1.0.0 |
+| `H61D5` | LED Strip | ✅ | v2.1.2 |
+| `H70B3` | Curtain Lights | ✅ | v1.0.0 |
+| `H70C5` | Christmas String Lights | ✅ | v1.0.0 |
+| `H70D1` | Icicle Lights | ✅ | v1.0.0 |
 
 ### Thermometers / Hygrometers (4)
 
@@ -102,8 +103,8 @@ real data — and the adapter improves with every report.
 
 Whether it works or not, please share a report.
 
-1. Set `diag.export` of your device to `true`
-2. Copy the contents of `diag.result` (JSON)
+1. Click `info.diagnostics_export` of your device in the object browser
+2. Copy the contents of `info.diagnostics_result` (JSON)
 3. Open a GitHub issue:
    [New issue](https://github.com/krobipd/ioBroker.govee-smart/issues/new)
 4. Describe briefly what you tried, what worked, what didn't. Attach
@@ -119,18 +120,6 @@ Once we have diagnostics from your device, it moves to 🟢 **User-confirmed**
 in the next release — then it's directly usable for everyone without the
 experimental toggle.
 
-## Why "snapshots use Cloud" for some SKUs
-
-A few Govee models have firmware that silently drops the LAN-bridge
-frames the adapter would normally use for snapshot/scene activation —
-the command leaves the wire, the device just ignores it. For those
-SKUs the adapter routes the operation through the Cloud REST API
-instead, which takes 2–5 s but actually works.
-
-This is configured per-SKU in `devices.json` (the `transportOverrides`
-field, since v2.10.0). If you have a device that should be on the
-list but isn't — open an issue, the fix is a one-line catalog entry.
-
 ---
 
-*38 entries · last update 2026-05-14*
+*This page is auto-generated. 39 entries · 2026-05-22*
