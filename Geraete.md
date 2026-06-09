@@ -20,7 +20,7 @@ einzelne Funktionen fehlen.
 
 ## Geräte-Liste
 
-### Lights (33)
+### Lights (36)
 
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
@@ -30,6 +30,7 @@ einzelne Funktionen fehlen.
 | `H6058` | StarPal Pro Portable Table Lamp | 🟢 | v2.16.0 |
 | `H605C` | Envisual TV Backlight T2 | 🟢 | v2.16.0 |
 | `H6072` | Lyra Floor Lamp | 🟢 | v2.16.0 |
+| `H6076` | RGBICW Smart Corner Floor Lamp | 🟢 | v2.16.0 |
 | `H607C` | Floor Lamp 2 | 🟢 | v2.13.1 |
 | `H6093` | Star Light Projector | 🟢 | v2.16.0 |
 | `H60A1` | LED Bulb | ⚪ | v2.0.0 |
@@ -42,16 +43,18 @@ einzelne Funktionen fehlen.
 | `H617E` | LED Strip | ⚪ | v2.0.0 |
 | `H617F` | LED Strip | ⚪ | v2.0.0 |
 | `H618A` | RGBIC Strip Lights | ✅ | v1.0.0 |
+| `H6199` | DreamView T1 TV Backlight | 🟢 | v2.16.0 |
 | `H619A` | RGBIC LED Strip | ⚪ | v2.16.0 |
 | `H61A8` | Outdoor Neon LED Strip 10m | ✅ | v2.5.2 |
 | `H61BA` | Glide Wall Light | ✅ | v1.0.0 |
 | `H61BC` | Glide Hexa Light Panels | ✅ | v1.0.0 |
 | `H61BE` | Glide Wall Light Wide | ✅ | v1.0.0 |
 | `H61D5` | LED Strip | ✅ | v2.1.2 |
-| `H70B1` | Curtain Lights | ⚪ | v2.16.0 |
+| `H66A1` | TV Backlight 3 Pro | 🟢 | v2.16.0 |
+| `H70B1` | Curtain Lights | 🟢 | v2.16.0 |
 | `H70B3` | Curtain Lights | ✅ | v1.0.0 |
-| `H70B4` | Curtain Lights 2 (3x2m) | ⚪ | v2.16.0 |
-| `H70B5` | Curtain Lights 2 (4.5x2m) | ⚪ | v2.16.0 |
+| `H70B4` | Curtain Lights 2 (3x2m) | 🟢 | v2.16.0 |
+| `H70B5` | Curtain Lights 2 (4.5x2m) | 🟢 | v2.16.0 |
 | `H70C4` | Christmas String Lights 2 (20m) | ⚪ | v2.16.0 |
 | `H70C5` | Christmas String Lights | ✅ | v1.0.0 |
 | `H70C7` | Christmas String Lights 2 (50m) | ⚪ | v2.16.0 |
@@ -153,4 +156,4 @@ direkt nutzbar.
 
 ---
 
-*Diese Seite ist automatisch generiert. 55 entries · 2026-06-09*
+*Diese Seite ist automatisch generiert. 58 entries · 2026-06-09*
