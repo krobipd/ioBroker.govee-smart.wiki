@@ -113,6 +113,18 @@ Ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) aufma
 | Gruppe schaltet nur Strom um | E-Mail und Passwort eingetragen (für volle Gruppensteuerung nötig) |
 | Status aktualisiert sich nicht | E-Mail und Passwort für MQTT eingetragen, oder akzeptieren dass ohne MQTT nur Adapter-initiierte Änderungen sichtbar sind |
 
+### Konto, API-Key oder Passwort braucht deine Aufmerksamkeit
+
+Manche Probleme kannst nur du beheben — ein erneuter Versuch hilft nicht. Wenn der Adapter auf so eines stößt, sagt er es **einmal**: eine klare Log-Zeile plus eine ioBroker-Benachrichtigung (Glocken-Symbol oben im Admin), statt denselben Fehler alle paar Sekunden zu wiederholen.
+
+| Benachrichtigung | Bedeutung | Was tun |
+|---|---|---|
+| Konto-Verifizierung ausstehend | Govee verlangt einen (per E-Mail zugesandten) Bestätigungscode, bevor der App-Login funktioniert | Code in den Adapter-Einstellungen eintragen |
+| Cloud-API-Key abgelehnt | der API-Key ist falsch oder abgelaufen | In der Govee Home App einen neuen Key erzeugen und in die Adapter-Einstellungen einfügen |
+| Govee-Passwort abgelehnt | der E-Mail/Passwort-Login ist fehlgeschlagen | Passwort in den Adapter-Einstellungen prüfen |
+
+Sobald du die Einstellung korrigierst und der Adapter sich wieder verbindet, löst sich die Benachrichtigung von selbst auf. Vorübergehende Probleme (Timeout, Rate-Limit, WLAN-Aussetzer) werden **nicht** so gemeldet — die werden still im Hintergrund wiederholt.
+
 ### LAN ✗ — Lights nicht im lokalen Netzwerk erreichbar
 
 Wenn der Adapter beim Start **LAN ✗** im Log zeigt, hat keines deiner Lights auf den LAN-Discovery-Scan geantwortet. Der Adapter fällt auf Cloud-Steuerung zurück — die funktioniert, ist aber **~100× langsamer** (5–10 s pro Befehl vs ~50 ms über LAN) und auf 10 Befehle/Minute begrenzt.

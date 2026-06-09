@@ -113,6 +113,18 @@ Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), p
 | Group only toggles power | Email and password set (needed for full group control) |
 | Status doesn't update | Email and password set for MQTT, or accept that without MQTT only adapter-initiated changes are reflected |
 
+### Account, API key or password needs your attention
+
+Some problems can only be fixed by you — a retry will not help. When the adapter hits one of these, it says so **once**: a single clear log line plus an ioBroker notification (the bell icon in the admin header), instead of repeating the same error every few seconds.
+
+| Notification | What it means | What to do |
+|---|---|---|
+| Account verification pending | Govee asks for a verification code (sent by e-mail) before the app login works | Enter the code in the adapter settings |
+| Cloud API key rejected | the API key is wrong or expired | Generate a fresh key in the Govee Home app and paste it into the adapter settings |
+| Govee password rejected | the e-mail/password login failed | Check the password in the adapter settings |
+
+Once you fix the setting and the adapter reconnects, the notification resolves on its own. Transient problems (a timeout, a rate-limit, a Wi-Fi blip) are **not** raised this way — they retry quietly in the background.
+
 ### LAN ✗ — lights not reachable on local network
 
 If the adapter log shows **LAN ✗** at startup, none of your lights responded to the LAN discovery scan. The adapter falls back to Cloud control, which works but is **~100× slower** (5–10 s per command vs ~50 ms on LAN) and rate-limited to 10 commands/minute.
