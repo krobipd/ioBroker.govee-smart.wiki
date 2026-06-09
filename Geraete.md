@@ -20,14 +20,18 @@ einzelne Funktionen fehlen.
 
 ## Geräte-Liste
 
-### Lights (22)
+### Lights (33)
 
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
 | `H6003` | LED Bulb | ⚪ | v2.0.0 |
 | `H6022` | LED Bulb (RGBWW) | ⚪ | v2.0.0 |
 | `H6053` | LED Glide | ⚪ | v2.0.0 |
+| `H6058` | StarPal Pro Portable Table Lamp | 🟢 | v2.16.0 |
+| `H605C` | Envisual TV Backlight T2 | 🟢 | v2.16.0 |
+| `H6072` | Lyra Floor Lamp | 🟢 | v2.16.0 |
 | `H607C` | Floor Lamp 2 | 🟢 | v2.13.1 |
+| `H6093` | Star Light Projector | 🟢 | v2.16.0 |
 | `H60A1` | LED Bulb | ⚪ | v2.0.0 |
 | `H6102` | LED Strip | ⚪ | v2.0.0 |
 | `H6119` | LED Strip | ⚪ | v2.0.0 |
@@ -38,25 +42,33 @@ einzelne Funktionen fehlen.
 | `H617E` | LED Strip | ⚪ | v2.0.0 |
 | `H617F` | LED Strip | ⚪ | v2.0.0 |
 | `H618A` | RGBIC Strip Lights | ✅ | v1.0.0 |
+| `H619A` | RGBIC LED Strip | ⚪ | v2.16.0 |
 | `H61A8` | Outdoor Neon LED Strip 10m | ✅ | v2.5.2 |
 | `H61BA` | Glide Wall Light | ✅ | v1.0.0 |
 | `H61BC` | Glide Hexa Light Panels | ✅ | v1.0.0 |
 | `H61BE` | Glide Wall Light Wide | ✅ | v1.0.0 |
 | `H61D5` | LED Strip | ✅ | v2.1.2 |
+| `H70B1` | Curtain Lights | ⚪ | v2.16.0 |
 | `H70B3` | Curtain Lights | ✅ | v1.0.0 |
+| `H70B4` | Curtain Lights 2 (3x2m) | ⚪ | v2.16.0 |
+| `H70B5` | Curtain Lights 2 (4.5x2m) | ⚪ | v2.16.0 |
+| `H70C4` | Christmas String Lights 2 (20m) | ⚪ | v2.16.0 |
 | `H70C5` | Christmas String Lights | ✅ | v1.0.0 |
+| `H70C7` | Christmas String Lights 2 (50m) | ⚪ | v2.16.0 |
+| `H70C9` | Christmas String Lights 2 (100m) | ⚪ | v2.16.0 |
 | `H70D1` | Icicle Lights | ✅ | v1.0.0 |
 
-### Thermometer / Hygrometer (4)
+### Thermometer / Hygrometer (5)
 
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
 | `H5051` | Thermo-Hygrometer | ⚪ | v2.0.0 |
+| `H5074` | Thermo-Hygrometer | 🟢 | v2.16.0 |
 | `H5100` | Thermo-Hygrometer | ⚪ | v2.0.0 |
 | `H5103` | Thermo-Hygrometer | ⚪ | v2.0.0 |
 | `H5179` | Wifi Thermometer | ✅ | v2.0.0 |
 
-### Heizgeräte (9)
+### Heizgeräte (8)
 
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
@@ -68,7 +80,26 @@ einzelne Funktionen fehlen.
 | `H7135` | Smart Space Heater | ⚪ | v2.0.0 |
 | `H713A` | Smart Space Heater | ⚪ | v2.0.0 |
 | `H713B` | Smart Space Heater | ⚪ | v2.0.0 |
-| `H7160` | Smart Space Heater | ⚪ | v2.0.0 |
+
+### Luftbefeuchter (1)
+
+| SKU | Govee-Name | Status | Seit |
+| --- | --- | --- | --- |
+| `H7160` | Smart Humidifier | ⚪ | v2.0.0 |
+
+### Lüfter (3)
+
+| SKU | Govee-Name | Status | Seit |
+| --- | --- | --- | --- |
+| `H7101` | Smart Tower Fan | ⚪ | v2.16.0 |
+| `H7102` | Smart Tower Fan | ⚪ | v2.16.0 |
+| `H7111` | Smart Air Circulator Fan | ⚪ | v2.16.0 |
+
+### Luftreiniger (1)
+
+| SKU | Govee-Name | Status | Seit |
+| --- | --- | --- | --- |
+| `H7121` | Smart Air Purifier | ⚪ | v2.16.0 |
 
 ### Wasserkocher (3)
 
@@ -122,4 +153,4 @@ direkt nutzbar.
 
 ---
 
-*Diese Seite ist automatisch generiert. 39 entries · 2026-05-22*
+*Diese Seite ist automatisch generiert. 55 entries · 2026-06-09*
