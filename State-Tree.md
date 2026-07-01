@@ -28,7 +28,7 @@ govee-smart.0.
 devices.h61be_1d6f.
 ├── info.name / .model / .serial / .ip
 ├── info.online / .type
-├── control.power / .brightness / .colorRgb / .colorTemperature
+├── control.power / .brightness / .color_rgb / .color_temperature
 ├── control.gradient_toggle          (only for devices that support it)
 ├── scenes.light_scene               (Govee preset scenes — dropdown)
 ├── scenes.diy_scene                 (your DIY scenes from the Govee Home app)
@@ -64,7 +64,7 @@ groups.
 ├── info.online                      (true while the Cloud channel is up)
 └── basegroup_1311.
     ├── info.name / .members / .membersUnreachable
-    ├── control.power / .brightness / .colorRgb / .colorTemperature   (fan-out to members)
+    ├── control.power / .brightness / .color_rgb / .color_temperature   (fan-out to members)
     ├── scenes.light_scene           (intersection across members)
     └── music.music_mode             (intersection across members)
 ```
@@ -73,7 +73,7 @@ groups.
 
 ## Conventions
 
-- **Hot path** (`power`, `brightness`, `colorRgb`, `colorTemperature`) goes via LAN whenever LAN is reachable.
+- **Hot path** (`power`, `brightness`, `color_rgb`, `color_temperature`) goes via LAN whenever LAN is reachable.
 - **Cloud-only** datapoints fall back to Cloud REST when LAN doesn't have the capability (scenes activated locally where possible, see [Scenes and Snapshots](Scenes-and-Snapshots)).
 - **Sensor and event** datapoints are read-only — writes are ignored.
 - **Empty channels** are pruned automatically. If you don't see `scenes/`, your device doesn't expose scene capabilities to the Cloud.

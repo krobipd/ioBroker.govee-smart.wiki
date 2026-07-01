@@ -88,7 +88,7 @@ Wenn du in der Govee Home App eine Szene aktivierst, einen Snapshot wiederherste
 
 Das heißt konkret:
 
-- **`control.power`, `control.brightness`, `control.colorRgb`, Segment-States stimmen** — die kommen über MQTT.
+- **`control.power`, `control.brightness`, `control.color_rgb`, Segment-States stimmen** — die kommen über MQTT.
 - **`scenes.light_scene`, `scenes.diy_scene`, `snapshots.snapshot_cloud`, `music.music_mode` zeigen den letzten Wert den ioBroker selbst gesetzt hat** — sie spiegeln App-/Fernbedienungs-Auswahlen nicht wider.
 
 ### Rate-Limit
