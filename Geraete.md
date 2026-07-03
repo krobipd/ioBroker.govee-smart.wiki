@@ -20,10 +20,14 @@ einzelne Funktionen fehlen.
 
 ## Geräte-Liste
 
-### Lights (36)
+### Lights (41)
 
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
+| `H1401` | Smart Bulb A21 | ⚪ | v2.18.1 |
+| `H16B0` | Floor Lamp | ⚪ | v2.18.1 |
+| `H1630` | Lantern Floor Lamp | 🟢 | v2.17.0 |
+| `H1741` | Table Lamp | ⚪ | v2.18.1 |
 | `H6003` | LED Bulb | ⚪ | v2.0.0 |
 | `H6022` | LED Bulb (RGBWW) | ⚪ | v2.0.0 |
 | `H6053` | LED Glide | ⚪ | v2.0.0 |
@@ -60,8 +64,9 @@ einzelne Funktionen fehlen.
 | `H70C7` | Christmas String Lights 2 (50m) | ⚪ | v2.16.0 |
 | `H70C9` | Christmas String Lights 2 (100m) | ⚪ | v2.16.0 |
 | `H70D1` | Icicle Lights | ✅ | v1.0.0 |
+| `H8025` | Smart Outdoor String Lights | ⚪ | v2.18.1 |
 
-### Thermometer / Hygrometer (5)
+### Thermometer / Hygrometer / Sensoren (9)
 
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
@@ -69,6 +74,10 @@ einzelne Funktionen fehlen.
 | `H5074` | Thermo-Hygrometer | 🟢 | v2.16.0 |
 | `H5100` | Thermo-Hygrometer | ⚪ | v2.0.0 |
 | `H5103` | Thermo-Hygrometer | ⚪ | v2.0.0 |
+| `H5107` | Thermo-Hygrometer | ⚪ | v2.18.1 |
+| `H5109` | Pool Thermometer | 🟢 | v2.17.0 |
+| `H5140` | Smart CO2 Monitor | ⚪ | v2.18.1 |
+| `H5171` | Thermo-Hygrometer | ⚪ | v2.18.1 |
 | `H5179` | Wifi Thermometer | ✅ | v2.0.0 |
 
 ### Heizgeräte (8)
