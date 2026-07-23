@@ -51,6 +51,10 @@ Der Key ist kostenlos, läuft nicht ab und gehört zu deinem Govee-Konto. Wie ei
 
 Der Adapter nutzt das gleiche Login wie die Govee Home App. Wenn du dich mit Google oder Apple angemeldet hast, setze in der App zuerst ein Passwort (Profil → Einstellungen → Konto → Passwort).
 
+Wichtig: Die Anmeldung über **„Mit Apple anmelden“** oder **„Über Google anmelden“** zählt dabei nicht — sie funktioniert nur innerhalb der App, der Adapter kann ausschließlich die Kombination aus E-Mail-Adresse und Passwort verwenden. Ob deine Zugangsdaten stimmen, testest du so: in der Govee Home App abmelden und bewusst über die Felder **E-Mail-Adresse** und **Passwort** wieder anmelden — nicht über einen der Apple-/Google-Anmelde-Buttons.
+
+Meldet der Adapter `Login failed: email not registered`, obwohl die App funktioniert, meldet sich die App über Apple oder Google an — oder die E-Mail-Adresse des Kontos wurde irgendwann geändert. In beiden Fällen: für die aktuelle Konto-E-Mail ein Passwort setzen (siehe oben), in der App mit genau dieser Kombination anmelden und prüfen, dass deine Geräte dort auftauchen — dann dieselbe Kombination im Adapter eintragen. App und Adapter müssen mit demselben Konto laufen. Erst wenn das sichergestellt ist und ein Gerät in genau diesem Konto trotzdem fehlt, bleibt als allerletzter Schritt, es neu anzulernen.
+
 ### Govee fordert einen Verifizierungscode an
 
 Beim ersten Login eines neuen Clients (dieser Adapter, eine bestimmte Installation) schickt Govee einen 6-stelligen Code per E-Mail und wartet darauf bevor MQTT-Zugangsdaten ausgegeben werden. Das hat **nichts** mit Account-level 2FA zu tun — dein Konto braucht keine 2FA. Es ist eine einmalige Prüfung pro Client; sobald Govee diesen Adapter einmal gesehen hat, fragt es nicht mehr.

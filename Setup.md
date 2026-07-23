@@ -51,6 +51,10 @@ The key is free, has no expiry, and is tied to your Govee account. Treat it like
 
 The adapter uses the same login as the Govee Home app. If you signed up with Google or Apple, set a password in the app first (Profile → Settings → Account → Password).
 
+Important: signing in via **"Sign in with Apple"** or **"Sign in with Google"** does not count here — it only works inside the app; the adapter can only use the e-mail address + password combination. To verify your credentials, sign out of the Govee Home app and deliberately sign back in using the **e-mail address** and **password** fields — not one of the Apple/Google sign-in buttons.
+
+If the adapter logs `Login failed: email not registered` although the app works, the app signs you in through Apple or Google — or the account's e-mail address was changed at some point. Either way: set a password for the current account e-mail (see above), sign in to the app with exactly that combination and check that your devices show up there — then enter the same combination in the adapter. App and adapter must run on the same account. Only once that is confirmed and a device is still missing from this very account, pairing it again is the last resort.
+
 ### Govee asks for a verification code
 
 The first time a new client (this adapter, a particular install) tries to log in, Govee sends a 6-digit code by email and waits for it before issuing the MQTT credentials. This is **not** account-level 2FA — your account doesn't have to have 2FA enabled. It's a one-time check per client; once Govee has seen this adapter once, it stops asking.
