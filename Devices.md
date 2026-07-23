@@ -19,13 +19,16 @@ Problems or missing functions are possible.
 
 ## Device list
 
-### Lights (41)
+### Lights (47)
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
+| `H1270` | Ceiling Light Ultra | ⚪ | v2.22.0 |
 | `H1401` | Smart Bulb A21 | ⚪ | v2.18.1 |
-| `H16B0` | Floor Lamp | ⚪ | v2.18.1 |
+| `H14C0` | Edison Bulb | ⚪ | v2.22.0 |
+| `H14C1` | G25 Edison Bulb | ⚪ | v2.22.0 |
 | `H1630` | Lantern Floor Lamp | 🟢 | v2.17.0 |
+| `H16B0` | Floor Lamp | ⚪ | v2.18.1 |
 | `H1741` | Table Lamp | ⚪ | v2.18.1 |
 | `H6003` | LED Bulb | ⚪ | v2.0.0 |
 | `H6022` | LED Bulb (RGBWW) | ⚪ | v2.0.0 |
@@ -36,6 +39,7 @@ Problems or missing functions are possible.
 | `H6076` | RGBICW Smart Corner Floor Lamp | 🟢 | v2.16.0 |
 | `H607C` | Floor Lamp 2 | 🟢 | v2.13.1 |
 | `H6093` | Star Light Projector | 🟢 | v2.16.0 |
+| `H609D` | Galaxy Light Projector 2 Pro | ⚪ | v2.22.0 |
 | `H60A1` | LED Bulb | ⚪ | v2.0.0 |
 | `H6102` | LED Strip | ⚪ | v2.0.0 |
 | `H6119` | LED Strip | ⚪ | v2.0.0 |
@@ -63,9 +67,11 @@ Problems or missing functions are possible.
 | `H70C7` | Christmas String Lights 2 (50m) | ⚪ | v2.16.0 |
 | `H70C9` | Christmas String Lights 2 (100m) | ⚪ | v2.16.0 |
 | `H70D1` | Icicle Lights | ✅ | v1.0.0 |
+| `H801D` | Recessed Downlight | ⚪ | v2.22.0 |
 | `H8025` | Smart Outdoor String Lights | ⚪ | v2.18.1 |
+| `R16D0` | Smart Floor Lamp | ⚪ | v2.22.0 |
 
-### Thermometers / Hygrometers / Sensors (9)
+### Thermometers / Hygrometers (8)
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
@@ -75,9 +81,14 @@ Problems or missing functions are possible.
 | `H5103` | Thermo-Hygrometer | ⚪ | v2.0.0 |
 | `H5107` | Thermo-Hygrometer | ⚪ | v2.18.1 |
 | `H5109` | Pool Thermometer | 🟢 | v2.17.0 |
-| `H5140` | Smart CO2 Monitor | ⚪ | v2.18.1 |
 | `H5171` | Thermo-Hygrometer | ⚪ | v2.18.1 |
 | `H5179` | Wifi Thermometer | ✅ | v2.0.0 |
+
+### Sensors (1)
+
+| SKU | Govee name | Status | Since |
+| --- | --- | --- | --- |
+| `H5140` | Smart CO2 Monitor | ⚪ | v2.18.1 |
 
 ### Heaters (8)
 
@@ -98,10 +109,11 @@ Problems or missing functions are possible.
 | --- | --- | --- | --- |
 | `H7160` | Smart Humidifier | ⚪ | v2.0.0 |
 
-### Fans (3)
+### Fans (4)
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
+| `H1370` | Ceiling Fan with Light | ⚪ | v2.22.0 |
 | `H7101` | Smart Tower Fan | ⚪ | v2.16.0 |
 | `H7102` | Smart Tower Fan | ⚪ | v2.16.0 |
 | `H7111` | Smart Air Circulator Fan | ⚪ | v2.16.0 |
@@ -165,4 +177,4 @@ experimental toggle.
 
 ---
 
-*This page is auto-generated. 58 entries · 2026-06-09*
+*This page is auto-generated. 74 entries · 2026-07-23*
