@@ -20,7 +20,7 @@ einzelne Funktionen fehlen.
 
 ## Geräte-Liste
 
-### Lights (47)
+### Lights (50)
 
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
@@ -36,6 +36,7 @@ einzelne Funktionen fehlen.
 | `H6053` | LED Glide | ⚪ | v2.0.0 |
 | `H6058` | StarPal Pro Portable Table Lamp | 🟢 | v2.16.0 |
 | `H605C` | Envisual TV Backlight T2 | 🟢 | v2.16.0 |
+| `H6062` | Glide Light Bar | 🟢 | v2.24.0 |
 | `H6072` | Lyra Floor Lamp | 🟢 | v2.16.0 |
 | `H6076` | RGBICW Smart Corner Floor Lamp | 🟢 | v2.16.0 |
 | `H607C` | Floor Lamp 2 | 🟢 | v2.13.1 |
@@ -58,7 +59,9 @@ einzelne Funktionen fehlen.
 | `H61BC` | Glide Hexa Light Panels | ✅ | v1.0.0 |
 | `H61BE` | Glide Wall Light Wide | ✅ | v1.0.0 |
 | `H61D5` | LED Strip | ✅ | v2.1.2 |
+| `H61E5` | COB Light Strip | 🟢 | v2.24.0 |
 | `H66A1` | TV Backlight 3 Pro | 🟢 | v2.16.0 |
+| `H7020` | Bulb String Lights | 🟢 | v2.24.0 |
 | `H70B1` | Curtain Lights | 🟢 | v2.16.0 |
 | `H70B3` | Curtain Lights | ✅ | v1.0.0 |
 | `H70B4` | Curtain Lights 2 (3x2m) | 🟢 | v2.16.0 |
@@ -110,10 +113,11 @@ einzelne Funktionen fehlen.
 | --- | --- | --- | --- |
 | `H7160` | Smart Humidifier | ⚪ | v2.0.0 |
 
-### Lüfter (4)
+### Lüfter (5)
 
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
+| `H1310` | Smart Ceiling Fan | 🟢 | v2.24.0 |
 | `H1370` | Ceiling Fan with Light | ⚪ | v2.22.0 |
 | `H7101` | Smart Tower Fan | ⚪ | v2.16.0 |
 | `H7102` | Smart Tower Fan | ⚪ | v2.16.0 |
@@ -177,4 +181,4 @@ direkt nutzbar.
 
 ---
 
-*Diese Seite ist automatisch generiert. 74 entries · 2026-07-23*
+*Diese Seite ist automatisch generiert. 78 entries · 2026-08-11*
