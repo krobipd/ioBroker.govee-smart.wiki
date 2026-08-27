@@ -27,7 +27,7 @@ devices.h5179_aabb.
 
 Channels that don't apply to a given device are simply not created — no empty `events/` channel on a thermometer. The full layout for every device type lives on the [State tree](State-Tree) page.
 
-`info.online` reflects what App-API and OpenAPI-MQTT report about the device. From v2.1.0 it tracks both channels — readings keep updating only while `info.online` is `true`.
+`info.online` reflects what App-API and OpenAPI-MQTT report about the device. From v2.1.0 it tracks both channels — readings keep updating only while `info.online` is `true`. While the adapter itself is stopped, every device is marked offline regardless — see [Behavior](Behavior#what-happens-when-the-adapter-is-stopped).
 
 ## How updates arrive
 
