@@ -61,6 +61,12 @@ Praktische Folgen:
 - Recovery nach WLAN-Aussetzer: `info.online` springt ~1 s nach der ersten frischen LAN-Antwort zurück auf `true`.
 - Sensoren und Appliances behalten ihr altes Verhalten — sie haben kein LAN, ihre `info.online` richtet sich nach App-API + OpenAPI-MQTT.
 
+### Was beim Stoppen des Adapters passiert
+
+Beim Stoppen oder Neustarten der Instanz gehen alle Geräte auf `info.online = false`, der Gruppen-Marker wird zurückgesetzt und `info.devicesOnline` auf `0` — der Objektbaum zeigt damit, was stimmt: gerade wird nichts gelesen. Derselbe Stempel läuft beim nächsten Start noch einmal, **vor** dem ersten Scan, und genau der zählt nach einem Absturz oder Stromausfall: ein Gerät, das beim Stromausfall online war, bleibt nicht mehr für immer grün. Sobald die ersten LAN-Antworten eintreffen, werden die erreichbaren Geräte von selbst wieder grün.
+
+*Behoben in v2.27.0.* Frühere Versionen setzten beim Beenden nur `info.connection` zurück; die Geräte-Marker behielten ihren letzten Wert, jedes Gerät blieb also grün, während der Adapter aus war.
+
 ## Cloud vs LAN — warum Geschwindigkeit wichtig ist
 
 | | LAN (UDP) | Cloud REST |
@@ -119,7 +125,7 @@ Manche Probleme kannst nur du beheben — ein erneuter Versuch hilft nicht. Wenn
 
 | Benachrichtigung | Bedeutung | Was tun |
 |---|---|---|
-| Konto-Verifizierung ausstehend | Govee verlangt einen (per E-Mail zugesandten) Bestätigungscode, bevor der App-Login funktioniert | Code in den Adapter-Einstellungen eintragen |
+| Konto-Verifizierung ausstehend | Govee verlangt einen (per E-Mail zugesandten) Bestätigungscode, bevor der App-Login funktioniert | Adapter-Einstellungen öffnen — in der Verbindungs-Karte steht das Code-Feld schon bereit (siehe [Einrichtung](Einrichtung)) |
 | Cloud-API-Key abgelehnt | der API-Key ist falsch oder abgelaufen | In der Govee Home App einen neuen Key erzeugen und in die Adapter-Einstellungen einfügen |
 | Govee-Passwort abgelehnt | der E-Mail/Passwort-Login ist fehlgeschlagen | Passwort in den Adapter-Einstellungen prüfen |
 

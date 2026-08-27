@@ -12,15 +12,27 @@ govee-smart.0.
 ├── info.mqttConnected               (AWS IoT MQTT — Statuspush für Lights)
 ├── info.cloudConnected              (Cloud REST API — Capabilities, Szenen, Fallback)
 ├── info.openapiMqttConnected        (OpenAPI MQTT — Events für Sensoren/Appliances)
+├── info.devicesTotal                (wie viele Geräte der Adapter kennt)
+├── info.devicesOnline               (wie viele davon gerade erreichbar sind)
+├── info.devicesAllOnline            (true nur, solange jedes bekannte Gerät erreichbar ist)
+├── info.verificationPending         (true, solange Govee auf einen Bestätigungscode wartet)
+├── info.manual_sync_devices         (Schalter — `true` schreiben holt die Geräteliste frisch von Govee)
 ├── info.wizardStatus                (Text-Status des Segment-Erkennungs-Wizard während er läuft)
 ├── info.appVersionDrift             (Live-Govee-App-Version vs. Adapter-Konstante: „current" / „minor drift" / „STALE")
 ├── devices.<sku_shortid>.…          (ein Ordner pro Gerät, siehe unten)
 └── groups.…                         (Gruppen aus der Govee Home App, nur mit MQTT-Credentials)
 ```
 
-> Der interne State `info.mqttCredentials` ist nicht User-facing — er hält das verschlüsselte MQTT-Bundle.
-
 `<sku_shortid>` ist der Govee-Produktcode plus die letzten vier Hex-Zeichen der Geräte-ID, z.B. `h61be_1d6f`. Ordner-IDs sind stabil; Umbenennungen in der Govee-App ändern nur `info.name`.
+
+### Die drei Summen-Datenpunkte
+
+`devicesTotal` / `devicesOnline` / `devicesAllOnline` ersparen dir, jeden Geräte-Ordner aufzuklappen, nur um zu sehen, ob etwas ausgefallen ist — und geben einer Automatisierung einen Datenpunkt zum Beobachten („melde mir, wenn nicht mehr alles erreichbar ist"). Sie werden in derselben 20-Sekunden-Runde neu berechnet, die auch das `info.online` jedes einzelnen Geräts neu bewertet; die Summe kann den Einzelwerten also nicht widersprechen.
+
+Zwei Details, die dazugehören:
+
+- Gezählt werden nur echte Geräte. **Gruppen** aus der Govee Home App tragen denselben `info.online`-Marker, sind aber keine physischen Geräte und bleiben deshalb draußen — sonst stünde dort eine höhere Zahl, als du tatsächlich besitzt.
+- Beim Stoppen des Adapters gehen `devicesOnline` auf `0` und `devicesAllOnline` auf `false`, **`devicesTotal` bleibt aber stehen**: wie viele Geräte es gibt, ändert sich nicht dadurch, dass gerade niemand hinsieht.
 
 ## Lights
 
@@ -49,6 +61,7 @@ devices.h61be_1d6f.
 ```
 devices.h5179_3c1b.
 ├── info.name / .model / .serial / .online
+├── info.gateway                                          (nur bei Sensoren über ein Govee-Gateway — zeigt das Gateway statt eines leeren IP-Feldes)
 ├── control.power / .targetTemperature / .workMode / …    (nur was das Gerät freigibt)
 ├── sensor.temperature / .humidity / .battery             (nur wenn das Gerät sie meldet)
 ├── events.lackWater / .iceFull / .bodyAppeared / …       (nur wenn das Gerät solche sendet)

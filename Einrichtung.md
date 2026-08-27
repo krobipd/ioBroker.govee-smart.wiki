@@ -55,16 +55,31 @@ Wichtig: Die Anmeldung über **„Mit Apple anmelden“** oder **„Über Google
 
 Meldet der Adapter `Login failed: email not registered`, obwohl die App funktioniert, meldet sich die App über Apple oder Google an — oder die E-Mail-Adresse des Kontos wurde irgendwann geändert. In beiden Fällen: für die aktuelle Konto-E-Mail ein Passwort setzen (siehe oben), in der App mit genau dieser Kombination anmelden und prüfen, dass deine Geräte dort auftauchen — dann dieselbe Kombination im Adapter eintragen. App und Adapter müssen mit demselben Konto laufen. Erst wenn das sichergestellt ist und ein Gerät in genau diesem Konto trotzdem fehlt, bleibt als allerletzter Schritt, es neu anzulernen.
 
+### Wo das alles eingetragen wird: die Verbindungs-Karte
+
+Seit v2.25.0 zeigen die Adapter-Einstellungen EINE Karte **Govee-Verbindung** statt einer Reihe einzelner Felder und Schalter. Sie hat drei Zeilen, jede mit einem Status-Punkt (grün = verbunden, grau = nicht eingerichtet):
+
+| Zeile | Wofür |
+|---|---|
+| **LAN** | Läuft immer, nichts einzutragen. Lokale Steuerung für Lampen. |
+| **Cloud-API-Key** | Optional. Bringt Gerätenamen, Szenen, Snapshots und Segmente. |
+| **Echtzeit-Status** | Optional. E-Mail + Passwort deines Govee-Kontos, dann **Verbinden**. Schaltet den Live-Statuspush frei. |
+
+**Verbinden** meldet sich sofort mit dem an, was du gerade eingetippt hast — du musst vorher nicht speichern. Meldet die Karte Erfolg, speicherst du die Einstellungen, damit der Login erhalten bleibt.
+
+> Die Karte braucht **Admin 8**. Der Adapter fordert `admin >= 8.0.1`; auf einem älteren Admin kann die Einstellungsseite sie nicht darstellen.
+
 ### Govee fordert einen Verifizierungscode an
 
 Beim ersten Login eines neuen Clients (dieser Adapter, eine bestimmte Installation) schickt Govee einen 6-stelligen Code per E-Mail und wartet darauf bevor MQTT-Zugangsdaten ausgegeben werden. Das hat **nichts** mit Account-level 2FA zu tun — dein Konto braucht keine 2FA. Es ist eine einmalige Prüfung pro Client; sobald Govee diesen Adapter einmal gesehen hat, fragt es nicht mehr.
 
-Wenn die Warnung im Log auftaucht (`Govee asked for verification — request a code in adapter settings`):
+Du musst dafür nichts anstoßen: sobald Govee fragt, klappt die Karte unter der Echtzeit-Zeile einen Code-Bereich auf, mit dem Hinweis, dass ein Code an deine Mailadresse ging.
 
-1. **Code anfordern** in den Adapter-Einstellungen drücken — Govee schickt den 6-stelligen Code per Mail.
-2. Den Code in das Feld **Bestätigungs-Code** einfügen, speichern.
-3. Der Adapter startet neu, sendet den Code beim nächsten Login mit, Govee akzeptiert den Client, das Feld wird automatisch geleert.
-4. Optional: **Login testen** prüft die Credentials vor dem Speichern und liefert eine konkrete Antwort: `Login erfolgreich`, `2-Faktor-Bestätigung nötig — Code anfordern`, `Code ungültig oder abgelaufen`, `Passwort abgelehnt`, `Account vorübergehend gesperrt` etc.
+1. Den 6-stelligen Code aus der Mail in das Feld **Bestätigungscode** eintippen.
+2. **Code bestätigen** drücken. Kam der Code zu spät oder hast du dich vertippt, holt **Neuen Code anfordern** einen frischen.
+3. Sobald Govee ihn akzeptiert, wird die Zeile grün — Einstellungen speichern.
+
+Braucht der Hintergrund-Login später erneut einen Code, während die Einstellungen zu sind, bekommst du eine Benachrichtigung (Glocken-Symbol in der Admin-Kopfzeile), die dich zurück auf die Karte schickt. Der ganze Ablauf zum Anfordern und Eintragen lebt nur in dieser Karte — es gibt keinen zweiten Schalter woanders.
 
 Die MQTT-Credentials werden danach (verschlüsselt) über Restarts hinweg gespeichert — die Prozedur ist also einmalig pro Client.
 

@@ -181,4 +181,4 @@ direkt nutzbar.
 
 ---
 
-*Diese Seite ist automatisch generiert. 78 entries · 2026-08-11*
+*Diese Seite ist automatisch generiert. 78 Einträge · 2026-08-27*

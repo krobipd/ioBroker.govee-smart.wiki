@@ -55,16 +55,31 @@ Important: signing in via **"Sign in with Apple"** or **"Sign in with Google"** 
 
 If the adapter logs `Login failed: email not registered` although the app works, the app signs you in through Apple or Google — or the account's e-mail address was changed at some point. Either way: set a password for the current account e-mail (see above), sign in to the app with exactly that combination and check that your devices show up there — then enter the same combination in the adapter. App and adapter must run on the same account. Only once that is confirmed and a device is still missing from this very account, pairing it again is the last resort.
 
+### Where you enter all of this: the connection card
+
+Since v2.25.0 the adapter settings show one **Govee connection** card instead of a row of separate fields and buttons. It has three lines, each with a status dot (green = connected, grey = not set up):
+
+| Line | What it is for |
+|---|---|
+| **LAN** | Always on, nothing to enter. Local control for lights. |
+| **Cloud API key** | Optional. Adds device names, scenes, snapshots and segments. |
+| **Real-time status** | Optional. Your Govee account email + password, then **Connect**. Enables live status push. |
+
+**Connect** signs in right away with whatever you just typed — you don't have to save first. When it reports success, save the settings so the login is kept.
+
+> The card needs **Admin 8**. The adapter declares `admin >= 8.0.1`; on an older Admin the settings page cannot render it.
+
 ### Govee asks for a verification code
 
 The first time a new client (this adapter, a particular install) tries to log in, Govee sends a 6-digit code by email and waits for it before issuing the MQTT credentials. This is **not** account-level 2FA — your account doesn't have to have 2FA enabled. It's a one-time check per client; once Govee has seen this adapter once, it stops asking.
 
-When you see the warning in the log (`Govee asked for verification — request a code in adapter settings`):
+You don't have to do anything to get there: as soon as Govee asks, the card opens a code area underneath the real-time line, with the hint that a code was mailed to you.
 
-1. Press **Request code** in the adapter settings — Govee mails the 6-digit code.
-2. Paste the code into the **Verification code** field, save.
-3. The adapter restarts, sends the code with the next login, Govee accepts the client, and the field is cleared automatically.
-4. Optional: press **Test login** to verify the credentials before saving — it returns one of: `Login successful`, `2FA pending — request a code`, `code rejected`, `password rejected`, `account temporarily locked`, etc.
+1. Take the 6-digit code from the email and type it into **Verification code**.
+2. Press **Confirm code**. If the code arrived too late or was mistyped, **Request new code** fetches a fresh one.
+3. Once Govee accepts, the line turns green — save the settings.
+
+If the background login needs a code again later while the settings are closed, you get a notification (the bell icon in the admin header) pointing you back to the card. The whole request-and-enter flow lives in the card only — there is no separate button elsewhere.
 
 The MQTT credentials are saved (encrypted) across restarts, so this dance is one-off per client.
 

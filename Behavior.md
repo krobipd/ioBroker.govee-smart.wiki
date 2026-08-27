@@ -61,6 +61,12 @@ Practical consequences:
 - Recovery after Wi-Fi blip: `info.online` flips back to `true` within ~1 s of the first fresh LAN reply.
 - Sensors and appliances keep their old behaviour — they have no LAN, so their `info.online` is driven by what App-API + OpenAPI-MQTT report.
 
+### What happens when the adapter is stopped
+
+Stopping or restarting the instance sets every device to `info.online = false`, clears the group marker and puts `info.devicesOnline` to `0` — so the object tree shows what is true: nothing is being read right now. The same stamp runs again at the next start, **before** the first scan, and that is the part that matters after a crash or a power cut: a device that was online when the power went out no longer stays green forever. As soon as the first LAN replies come in, the reachable devices go back to green on their own.
+
+*Fixed in v2.27.0.* Earlier versions only reset `info.connection` on shutdown; the device markers kept their last value, so every device stayed green while the adapter was off.
+
 ## Cloud vs LAN — why speed matters
 
 | | LAN (UDP) | Cloud REST |
@@ -119,7 +125,7 @@ Some problems can only be fixed by you — a retry will not help. When the adapt
 
 | Notification | What it means | What to do |
 |---|---|---|
-| Account verification pending | Govee asks for a verification code (sent by e-mail) before the app login works | Enter the code in the adapter settings |
+| Account verification pending | Govee asks for a verification code (sent by e-mail) before the app login works | Open the adapter settings — the connection card has the code field ready (see [Setup](Setup)) |
 | Cloud API key rejected | the API key is wrong or expired | Generate a fresh key in the Govee Home app and paste it into the adapter settings |
 | Govee password rejected | the e-mail/password login failed | Check the password in the adapter settings |
 
