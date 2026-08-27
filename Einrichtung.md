@@ -77,7 +77,7 @@ Du musst dafür nichts anstoßen: sobald Govee fragt, klappt die Karte unter der
 
 1. Den 6-stelligen Code aus der Mail in das Feld **Bestätigungscode** eintippen.
 2. **Code bestätigen** drücken. Kam der Code zu spät oder hast du dich vertippt, holt **Neuen Code anfordern** einen frischen.
-3. Sobald Govee ihn akzeptiert, wird die Zeile grün — Einstellungen speichern.
+3. Sobald Govee ihn akzeptiert, meldet die Karte das. Einstellungen speichern — der Status-Punkt wird grün, sobald der Adapter selbst damit wieder verbunden ist.
 
 Braucht der Hintergrund-Login später erneut einen Code, während die Einstellungen zu sind, bekommst du eine Benachrichtigung (Glocken-Symbol in der Admin-Kopfzeile), die dich zurück auf die Karte schickt. Der ganze Ablauf zum Anfordern und Eintragen lebt nur in dieser Karte — es gibt keinen zweiten Schalter woanders.
 

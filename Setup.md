@@ -77,7 +77,7 @@ You don't have to do anything to get there: as soon as Govee asks, the card open
 
 1. Take the 6-digit code from the email and type it into **Verification code**.
 2. Press **Confirm code**. If the code arrived too late or was mistyped, **Request new code** fetches a fresh one.
-3. Once Govee accepts, the line turns green — save the settings.
+3. Once Govee accepts, the card says so. Save the settings — the status dot turns green as soon as the adapter itself has reconnected with them.
 
 If the background login needs a code again later while the settings are closed, you get a notification (the bell icon in the admin header) pointing you back to the card. The whole request-and-enter flow lives in the card only — there is no separate button elsewhere.
 
