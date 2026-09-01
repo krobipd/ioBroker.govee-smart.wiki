@@ -162,8 +162,8 @@ hast du echte Daten — und unser Adapter wird mit jedem Bericht besser.
 
 Egal ob es funktioniert oder nicht — bitte einen Bericht.
 
-1. Im Object-Browser auf `info.diagnostics_export` deines Geräts klicken
-2. Inhalt von `info.diagnostics_result` kopieren (JSON-Datei)
+1. Im Object-Browser beim Gerät `diag.export` auf `true` setzen
+2. Inhalt von `diag.result` kopieren (JSON)
 3. Auf GitHub ein Issue eröffnen:
    [Issue erstellen](https://github.com/krobipd/ioBroker.govee-smart/issues/new)
 4. Beschreib kurz: was hast du probiert, was hat geklappt, was nicht.
@@ -181,4 +181,4 @@ direkt nutzbar.
 
 ---
 
-*Diese Seite ist automatisch generiert. 78 Einträge · 2026-08-27*
+*Diese Seite ist automatisch generiert. 78 Einträge · 2026-09-01*

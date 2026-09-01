@@ -16,7 +16,7 @@ govee-smart.0.
 ├── info.devicesOnline               (wie viele davon gerade erreichbar sind)
 ├── info.devicesAllOnline            (true nur, solange jedes bekannte Gerät erreichbar ist)
 ├── info.verificationPending         (true, solange Govee auf einen Bestätigungscode wartet)
-├── info.manual_sync_devices         (Schalter — `true` schreiben holt die Geräteliste frisch von Govee)
+├── info.manualSyncDevices         (Schalter — `true` schreiben holt die Geräteliste frisch von Govee)
 ├── info.wizardStatus                (Text-Status des Segment-Erkennungs-Wizard während er läuft)
 ├── info.appVersionDrift             (Live-Govee-App-Version vs. Adapter-Konstante: „current" / „minor drift" / „STALE")
 ├── devices.<sku_shortid>.…          (ein Ordner pro Gerät, siehe unten)
