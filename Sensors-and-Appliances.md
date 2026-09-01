@@ -20,8 +20,8 @@ A typical sensor or appliance lands under `devices.<sku>_<id>` with these channe
 devices.h5179_aabb.
 ├── info.name / .model / .serial / .online
 ├── control.power / .targetTemperature / .workMode / …  (only what the device actually exposes)
-├── sensor.temperature / .humidity / .battery   (only when the device reports them)
-├── events.lackWater / .iceFull / .bodyAppeared / …  (only when the device sends them)
+├── sensor.temperature / .humidity / .battery / .co2   (only when the device reports them)
+├── events.lack_water / .ice_full / .body_appeared / …  (only when the device sends them)
 └── diag.export / .result / .tier   (self-service diagnostics — paste diag.result in a GitHub issue)
 ```
 

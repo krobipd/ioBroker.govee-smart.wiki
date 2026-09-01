@@ -63,8 +63,8 @@ devices.h5179_3c1b.
 ├── info.name / .model / .serial / .online
 ├── info.gateway                                          (nur bei Sensoren über ein Govee-Gateway — zeigt das Gateway statt eines leeren IP-Feldes)
 ├── control.power / .targetTemperature / .workMode / …    (nur was das Gerät freigibt)
-├── sensor.temperature / .humidity / .battery             (nur wenn das Gerät sie meldet)
-├── events.lackWater / .iceFull / .bodyAppeared / …       (nur wenn das Gerät solche sendet)
+├── sensor.temperature / .humidity / .battery / .co2      (nur wenn das Gerät sie meldet)
+├── events.lack_water / .ice_full / .body_appeared / …    (nur wenn das Gerät solche sendet)
 └── diag.export / .result / .tier                          (gleicher Diagnostik-Kanal wie bei Lights)
 ```
 
