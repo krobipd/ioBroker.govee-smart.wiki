@@ -50,7 +50,7 @@ Bei **Lights:**
 
 Bei **Sensoren und Appliances** (kein LAN-Protokoll):
 - **App-API-Poll** läuft alle 2 Minuten für Thermometer-Werte (Temperatur, Luftfeuchtigkeit, Batterie)
-- **OpenAPI MQTT** liefert Events (lackWater, iceFull, bodyAppeared, …) sofort wenn der Adapter verbunden ist — siehe `info.openapiMqttConnected`
+- **OpenAPI MQTT** liefert Events (lack_water, ice_full, body_appeared, …) sofort wenn der Adapter verbunden ist — siehe `info.openapiMqttConnected`
 
 ### Wann `info.online` für eine Lampe umspringt
 

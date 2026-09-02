@@ -25,7 +25,7 @@ Der Adapter nutzt jeden verfügbaren Govee-Kanal und wählt pro Gerät den schne
 |---|---|---|
 | **LAN** (UDP) | Lights mit aktivierter LAN-Funktion | nichts |
 | **AWS IoT MQTT** | Echtzeit-Status-Push für Lights | Govee E-Mail + Passwort |
-| **OpenAPI MQTT** | Push-Events für Sensoren und Appliances (lackWater, iceFull, bodyAppeared, …) | API-Key |
+| **OpenAPI MQTT** | Push-Events für Sensoren und Appliances (lack_water, ice_full, body_appeared, …) | API-Key |
 | **Cloud REST v2** | Capabilities, Szenen, Steuer-Fallback für alle Geräte | API-Key |
 | **App API** | Sensor-Werte (Temperatur/Luftfeuchtigkeit) — Govees offizielle API liefert für Thermometer leer, die App-API nicht | Govee E-Mail + Passwort |
 

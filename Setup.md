@@ -25,7 +25,7 @@ The adapter uses every channel Govee offers and picks the fastest available one 
 |---|---|---|
 | **LAN** (UDP) | Lights with LAN mode enabled | nothing |
 | **AWS IoT MQTT** | Real-time status push for lights | Govee email + password |
-| **OpenAPI MQTT** | Push events for sensors and appliances (lackWater, iceFull, bodyAppeared, …) | API key |
+| **OpenAPI MQTT** | Push events for sensors and appliances (lack_water, ice_full, body_appeared, …) | API key |
 | **Cloud REST v2** | Capabilities, scenes, control fallback for everything | API key |
 | **App API** | Sensor readings (temperature/humidity) — Govee's official API returns empty for thermometers, the App API doesn't | Govee email + password |
 

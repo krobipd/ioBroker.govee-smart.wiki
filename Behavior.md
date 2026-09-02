@@ -50,7 +50,7 @@ For **lights:**
 
 For **sensors and appliances** (no LAN protocol):
 - **App API poll** runs every 2 minutes for thermometer-style readings (temperature, humidity, battery)
-- **OpenAPI MQTT** delivers events (lackWater, iceFull, bodyAppeared, …) instantly when the adapter is connected — see `info.openapiMqttConnected`
+- **OpenAPI MQTT** delivers events (lack_water, ice_full, body_appeared, …) instantly when the adapter is connected — see `info.openapiMqttConnected`
 
 ### When `info.online` flips for a light
 
