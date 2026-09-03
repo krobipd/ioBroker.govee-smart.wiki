@@ -53,7 +53,7 @@ devices.h61be_1d6f.
 ├── snapshots.refresh_cloud          (write `true` to re-fetch scenes/snapshots/libraries from the Govee Cloud)
 ├── segments.count / .command        (per-segment color and brightness, see Segments page)
 │   └── segments.0 / .1 / …          (one channel per segment, with .color and .brightness)
-└── diag.export / .result / .tier    (self-service diagnostics — see "Diagnostics channel" below)
+└── diag.export / .lastExport / .tier  (self-service diagnostics — see "Diagnostics channel" below)
 ```
 
 ## Sensors and appliances
@@ -65,7 +65,7 @@ devices.h5179_3c1b.
 ├── control.power / .targetTemperature / .workMode / …    (only what the device exposes)
 ├── sensor.temperature / .humidity / .battery / .co2      (only when the device reports them)
 ├── events.lack_water / .ice_full / .body_appeared / …    (only for devices that emit these)
-└── diag.export / .result / .tier                          (same diagnostics channel as lights)
+└── diag.export / .lastExport / .tier                     (same diagnostics channel as lights)
 ```
 
 Sensors and appliances have no LAN protocol — readings come from the App API every 2 minutes, events from the OpenAPI MQTT broker (instant when connected).
@@ -97,11 +97,30 @@ Each device has its own `diag/` subtree:
 
 | Datapoint           | Type     | What it does                                                                                          |
 |---------------------|----------|-------------------------------------------------------------------------------------------------------|
-| `diag.export`       | button   | Write `true` to collect everything the adapter knows about this device into `diag.result`.            |
-| `diag.result`       | JSON     | The collected snapshot — paste this into a GitHub issue when something looks wrong.                   |
+| `diag.export`       | button   | Write `true` to build a diagnostics report for this device.                                            |
+| `diag.lastExport`   | string   | File name of the most recent report.                                                                   |
 | `diag.tier`         | string   | Whether your model is `verified` / `reported` / `seed` / `unknown` (see table below).                  |
 
-The snapshot contains the device's features, current values, recent activity for that device, and the last few responses Govee actually sent (including any errors). Designed so that a single paste in a GitHub issue is enough to track down what went wrong — no need to share live access to your ioBroker.
+**Since v2.29.0 the report is a file, not a datapoint.** The easy way to get it: the adapter's
+**Diagnostics** tab — pick the device, press the button, and your browser saves the file. Then attach
+that file to a GitHub issue; the issue forms ask for exactly it. The reports also live in the
+instance's file storage (`govee-smart.<n>.diagnostics`) if you prefer the admin file browser, where
+the newest three per device are kept.
+
+The report contains the device's features and current values, its real datapoints with type and
+role, recent activity, what your last commands actually did, the last responses Govee sent
+(including errors), and which ioBroker this is running on. It is written so that one attached file
+is enough to track a problem down or add a new model — nobody needs access to your ioBroker.
+
+**It is pseudonymised.** IP addresses, mail addresses and device names are replaced by stable
+markers (`address-local-1`, `device-1`, …) and device ids shortened to their last four characters —
+the same four the object tree uses as a folder name. Credentials are removed entirely, not marked.
+The same real value always maps to the same marker *inside one file*, so the report stays followable;
+markers are **not** comparable between two files. The file explains all of this in its own header.
+
+> *Changed in v2.29.0.* `diag.result` held the whole report as text — around 68,000 characters, past
+> GitHub's limit for an issue body, so it no longer fitted where it was meant to go. The datapoint is
+> removed automatically on first start after the update. Scripts that read it need adjusting.
 
 > *Renamed in v2.1.1.* Earlier installs had `info.diagnostics_export` / `info.diagnostics_result` / `info.diagnostics_tier`. The adapter cleans up the old datapoints on first start.
 
@@ -112,4 +131,4 @@ The snapshot contains the device's features, current values, recent activity for
 | **verified** | Confirmed on real hardware — full per-SKU corrections active.           |
 | **reported** | Community-reported, treated as verified.                                |
 | **seed**     | Beta. Per-SKU corrections only apply when **Enable experimental device support** is on in adapter settings. |
-| **unknown**  | The SKU isn't in the catalogue yet. Set `diag.export` to `true` and post `diag.result` in a GitHub issue.   |
+| **unknown**  | The SKU isn't in the catalogue yet. Export a report in the Diagnostics tab and attach the file to a GitHub issue. |

@@ -22,7 +22,7 @@ devices.h5179_aabb.
 ├── control.power / .targetTemperature / .workMode / …  (only what the device actually exposes)
 ├── sensor.temperature / .humidity / .battery / .co2   (only when the device reports them)
 ├── events.lack_water / .ice_full / .body_appeared / …  (only when the device sends them)
-└── diag.export / .result / .tier   (self-service diagnostics — paste diag.result in a GitHub issue)
+└── diag.export / .lastExport / .tier  (self-service diagnostics — export a file and attach it)
 ```
 
 Channels that don't apply to a given device are simply not created — no empty `events/` channel on a thermometer. The full layout for every device type lives on the [State tree](State-Tree) page.
@@ -48,12 +48,21 @@ Two info states tell you what is currently working:
 
 ## My device shows up but the values look wrong
 
-1. Set `diag.export` to `true` on the device. The result lands in `diag.result` as JSON.
-2. Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), paste the JSON, describe the symptom.
+1. Open the adapter's **Diagnostics** tab, pick the device and press the button — your browser saves a report file. (The `diag.export` button on the device does the same; the file then waits in the instance's file storage.)
+2. Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), **attach the file**, describe the symptom. The report is pseudonymised — addresses and device names are replaced by markers, credentials are removed.
 3. If a quirk fix lands in `devices.json`, the next adapter release activates it for everyone.
 
 For SKUs that show ⚪ on the [Devices](Devices) page, also flip the **"Enable experimental device support"** checkbox in the adapter config — that activates per-SKU corrections for unconfirmed models.
 
+## Why appliance commands are limited
+
+Govee gives an appliance **100 Cloud calls a day** — against 10,000 for the whole account — and
+appliances have no local path, so every single write is a cloud call. The adapter therefore keeps a
+daily allowance per appliance (90, for margin). It never spends it on its own: there is no periodic
+per-device poll. A script that writes to an appliance every few minutes can, though — at every five
+minutes you are at 288 a day. If an appliance runs out, the log says so once and further commands
+are skipped until Govee's daily reset.
+
 ## My device isn't supported
 
-Open a GitHub Issue with the diagnostics JSON. The adapter is capability-driven, so most Govee WiFi devices work out of the box even before they are listed in `devices.json`. The Devices page just records who has confirmed what.
+Open a GitHub Issue and attach a diagnostics report. The adapter is capability-driven, so most Govee WiFi devices work out of the box even before they are listed in `devices.json`. The Devices page just records who has confirmed what.

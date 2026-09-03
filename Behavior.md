@@ -52,14 +52,33 @@ For **sensors and appliances** (no LAN protocol):
 - **App API poll** runs every 2 minutes for thermometer-style readings (temperature, humidity, battery)
 - **OpenAPI MQTT** delivers events (lack_water, ice_full, body_appeared, …) instantly when the adapter is connected — see `info.openapiMqttConnected`
 
-### When `info.online` flips for a light
+### When `info.online` flips
 
-`info.online` for **lights** is driven solely by LAN reachability with a **90-second freshness window**: every LAN discovery reply or LAN status reply on that device resets the timer; if 90 s pass without one, `info.online` flips to `false`. The Cloud and MQTT pushes do NOT mark a light as online any more, even when they happen to be active — earlier versions did and produced false-positive `online = true` during actual outages.
+Since v2.29.0 there is **one rule for every kind of device**, applied in this order.
+
+**A light with the local API enabled** — the LAN reply decides, with a **90-second freshness
+window**: every LAN discovery or status reply resets the timer; 90 s without one and `info.online`
+goes to `false`. Cloud and push do NOT mark such a light online, even when they are active — earlier
+versions let them, and that produced false `online = true` during real outages.
+
+**A device Govee itself reports on** — sensors, appliances, and anything the account push covers.
+Govee's word decides, in both directions; an explicit "offline" from Govee wins even while the cloud
+is up.
+
+**A device Govee never reports on** — the permanent case for a light whose owner did not enable the
+local API. There is no signal to wait for: Govee carries no readings for lights and the account push
+is deliberately barred for them. Reachability is therefore "the cloud answers and your account still
+lists this device" — exactly the condition under which you can still control it.
+
+> **Fixed in v2.29.0.** Such a light used to show as *not* reachable after the first adapter restart
+> while it still controlled fine. The cache boots every device to offline on purpose — a LAN light is
+> corrected by the next scan seconds later — but nothing ever lifted a cloud-only one again, and the
+> adapter then wrote that ignorance back as if it had measured it.
 
 Practical consequences:
 - Power-off via remote / app: ~90 s until `info.online` reports `false` (the device stops answering LAN). The LED state itself (`control.power`) flips instantly via MQTT.
 - Recovery after Wi-Fi blip: `info.online` flips back to `true` within ~1 s of the first fresh LAN reply.
-- Sensors and appliances keep their old behaviour — they have no LAN, so their `info.online` is driven by what App-API + OpenAPI-MQTT report.
+- A device with no local API follows the Cloud channel: it goes to `false` when the Cloud connection drops or the device leaves your Govee account.
 
 ### What happens when the adapter is stopped
 

@@ -52,14 +52,35 @@ Bei **Sensoren und Appliances** (kein LAN-Protokoll):
 - **App-API-Poll** läuft alle 2 Minuten für Thermometer-Werte (Temperatur, Luftfeuchtigkeit, Batterie)
 - **OpenAPI MQTT** liefert Events (lack_water, ice_full, body_appeared, …) sofort wenn der Adapter verbunden ist — siehe `info.openapiMqttConnected`
 
-### Wann `info.online` für eine Lampe umspringt
+### Wann `info.online` umspringt
 
-`info.online` bei **Lights** richtet sich ausschließlich nach LAN-Erreichbarkeit mit einem **90-Sekunden-Frische-Fenster**: jede LAN-Discovery- oder LAN-Status-Antwort auf das Gerät setzt den Timer zurück; vergehen 90 s ohne Antwort, flippt `info.online` auf `false`. Cloud- und MQTT-Pushes markieren eine Lampe nicht mehr als online, auch wenn sie gerade was schicken — ältere Versionen taten das und meldeten während echter Outages falsch-positive `online = true`.
+Seit v2.29.0 gilt **eine Regel für alle Gerätearten**, in dieser Reihenfolge.
+
+**Lampe mit aktivierter lokaler Schnittstelle** — die LAN-Antwort entscheidet, mit einem
+**90-Sekunden-Frische-Fenster**: jede LAN-Discovery- oder Status-Antwort setzt den Zähler zurück;
+vergehen 90 s ohne Antwort, springt `info.online` auf `false`. Cloud und Push markieren so eine
+Lampe nicht als online, auch wenn sie gerade etwas schicken — ältere Versionen ließen das zu, und
+das erzeugte falsches `online = true` während echter Ausfälle.
+
+**Gerät, über das Govee selbst meldet** — Sensoren, Appliances und alles, was der Konto-Push abdeckt.
+Govees Wort gilt, in beide Richtungen; ein ausdrückliches „offline" von Govee gewinnt auch bei
+stehender Cloud.
+
+**Gerät, über das Govee nie meldet** — der Dauerfall einer Lampe ohne lokale Schnittstelle. Es gibt
+kein Signal, auf das man warten könnte: Govee führt für Lampen keine Messwerte, und der Konto-Push
+ist für sie bewusst gesperrt. Erreichbarkeit heißt deshalb „die Cloud antwortet und dein Konto führt
+das Gerät" — genau die Bedingung, unter der du es steuern kannst.
+
+> **Behoben in v2.29.0.** So eine Lampe wurde nach dem ersten Adapter-Neustart als *nicht* erreichbar
+> angezeigt, obwohl sie sich weiter steuern ließ. Der Zwischenspeicher startet jedes Gerät bewusst
+> als offline — eine LAN-Lampe korrigiert der nächste Suchlauf Sekunden später —, aber eine
+> cloud-only Lampe hob nie jemand wieder an, und der Adapter schrieb diese Unwissenheit dann zurück,
+> als hätte er sie gemessen.
 
 Praktische Folgen:
 - Lampe per Fernbedienung / App ausgeschaltet: ~90 s bis `info.online` auf `false` springt (das Gerät antwortet nicht mehr auf LAN). Der LED-Zustand selbst (`control.power`) flippt sofort via MQTT.
 - Recovery nach WLAN-Aussetzer: `info.online` springt ~1 s nach der ersten frischen LAN-Antwort zurück auf `true`.
-- Sensoren und Appliances behalten ihr altes Verhalten — sie haben kein LAN, ihre `info.online` richtet sich nach App-API + OpenAPI-MQTT.
+- Ein Gerät ohne lokale Schnittstelle folgt dem Cloud-Kanal: es geht auf `false`, wenn die Cloud-Verbindung wegbricht oder das Gerät aus deinem Govee-Konto verschwindet.
 
 ### Was beim Stoppen des Adapters passiert
 

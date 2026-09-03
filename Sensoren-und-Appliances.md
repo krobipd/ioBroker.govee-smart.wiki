@@ -22,7 +22,7 @@ devices.h5179_aabb.
 ├── control.power / .targetTemperature / .workMode / …  (nur was das Gerät wirklich bietet)
 ├── sensor.temperature / .humidity / .battery / .co2   (nur wenn das Gerät sie meldet)
 ├── events.lack_water / .ice_full / .body_appeared / …  (nur wenn das Gerät Events sendet)
-└── diag.export / .result / .tier   (Self-Service-Diagnostik — diag.result in ein GitHub-Issue posten)
+└── diag.export / .lastExport / .tier  (Self-Service-Diagnostik — Bericht als Datei anhängen)
 ```
 
 Channels die für ein Gerät nicht gelten, werden nicht angelegt — kein leerer `events/`-Channel bei einem Thermometer. Den vollständigen Layout-Überblick für alle Gerätetypen findest du auf der [Datenpunkte](Datenpunkte)-Seite.
@@ -48,12 +48,21 @@ Zwei Info-States zeigen was gerade läuft:
 
 ## Mein Gerät erscheint, aber die Werte sehen falsch aus
 
-1. Am Gerät `diag.export` auf `true` setzen. Das Ergebnis landet in `diag.result` als JSON.
-2. [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) öffnen, JSON einfügen, Symptom beschreiben.
+1. Im Adapter den Reiter **Diagnose** öffnen, Gerät wählen und den Knopf drücken — der Browser legt eine Berichtsdatei ab. (Der Knopf `diag.export` am Gerät tut dasselbe; die Datei wartet dann in der Dateiablage der Instanz.)
+2. [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) öffnen, **die Datei anhängen**, Symptom beschreiben. Der Bericht ist anonymisiert — Adressen und Gerätenamen sind durch Marken ersetzt, Zugangsdaten entfernt.
 3. Falls ein Quirk-Fix in `devices.json` landet, schaltet das nächste Adapter-Release ihn für alle scharf.
 
 Bei SKUs die auf der [Geräte](Geraete)-Seite ⚪ zeigen, zusätzlich die Checkbox **"Experimentelle Geräte-Unterstützung aktivieren"** in den Adapter-Einstellungen anhaken — damit greifen die SKU-spezifischen Korrekturen für ungeprüfte Modelle.
 
+## Warum Appliance-Befehle begrenzt sind
+
+Govee gibt einem Appliance **100 Cloud-Aufrufe pro Tag** — gegenüber 10.000 für das ganze Konto —
+und Appliances haben keinen lokalen Weg, jede einzelne Schreiboperation ist also ein Cloud-Aufruf.
+Der Adapter führt deshalb ein Tagesbudget je Appliance (90, mit Sicherheitsabstand). Von sich aus
+verbraucht er es nie: es gibt keinen regelmäßigen Geräte-Abruf. Ein Skript schon — wer alle fünf
+Minuten schreibt, liegt bei 288 am Tag. Ist das Budget eines Geräts aufgebraucht, sagt das Log es
+einmal, und weitere Befehle werden bis zu Govees Tageswechsel übersprungen.
+
 ## Mein Gerät wird gar nicht unterstützt
 
-GitHub-Issue mit dem Diagnostics-JSON öffnen. Der Adapter ist capability-driven, die meisten Govee-WiFi-Geräte funktionieren out-of-the-box bevor sie in `devices.json` stehen. Die Geräte-Seite dokumentiert nur wer was bestätigt hat.
+GitHub-Issue öffnen und einen Diagnosebericht anhängen. Der Adapter ist capability-driven, die meisten Govee-WiFi-Geräte funktionieren out-of-the-box bevor sie in `devices.json` stehen. Die Geräte-Seite dokumentiert nur wer was bestätigt hat.

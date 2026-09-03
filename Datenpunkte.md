@@ -53,7 +53,7 @@ devices.h61be_1d6f.
 ├── snapshots.refresh_cloud          (`true` schreiben, um Szenen/Snapshots/Bibliotheken aus der Govee Cloud neu zu laden)
 ├── segments.count / .command        (Per-Segment Farbe und Helligkeit, siehe Segmente-Seite)
 │   └── segments.0 / .1 / …          (ein Kanal pro Segment, mit .color und .brightness)
-└── diag.export / .result / .tier    (Self-Service-Diagnostik — siehe "Diagnostik-Kanal" unten)
+└── diag.export / .lastExport / .tier  (Self-Service-Diagnostik — siehe "Diagnostik-Kanal" unten)
 ```
 
 ## Sensoren und Appliances
@@ -65,7 +65,7 @@ devices.h5179_3c1b.
 ├── control.power / .targetTemperature / .workMode / …    (nur was das Gerät freigibt)
 ├── sensor.temperature / .humidity / .battery / .co2      (nur wenn das Gerät sie meldet)
 ├── events.lack_water / .ice_full / .body_appeared / …    (nur wenn das Gerät solche sendet)
-└── diag.export / .result / .tier                          (gleicher Diagnostik-Kanal wie bei Lights)
+└── diag.export / .lastExport / .tier                     (gleicher Diagnostik-Kanal wie bei Lights)
 ```
 
 Sensoren und Appliances haben kein LAN-Protokoll — Werte kommen alle 2 Minuten aus der App-API, Events sofort über den OpenAPI-MQTT-Broker (wenn verbunden).
@@ -97,11 +97,33 @@ Jedes Gerät hat einen eigenen `diag/`-Unterbaum:
 
 | Datenpunkt          | Typ      | Was er tut                                                                                          |
 |---------------------|----------|-----------------------------------------------------------------------------------------------------|
-| `diag.export`       | Button   | `true` schreiben → Adapter sammelt alles was er über das Gerät weiß in `diag.result`.                |
-| `diag.result`       | JSON     | Der gesammelte Snapshot — bei Problemen einfach in ein GitHub-Issue einfügen.                        |
+| `diag.export`       | Button   | `true` schreiben → Adapter erstellt einen Diagnosebericht für dieses Gerät.                          |
+| `diag.lastExport`   | String   | Dateiname des zuletzt erzeugten Berichts.                                                            |
 | `diag.tier`         | String   | Ob dein Modell `verified` / `reported` / `seed` / `unknown` ist (Tabelle unten).                     |
 
-Der Snapshot enthält die Geräte-Funktionen, aktuelle Werte, kürzliche Aktivität für dieses Gerät und die letzten Antworten die Govee tatsächlich geschickt hat (auch Fehler). So gebaut, dass ein einzelner Paste in ein GitHub-Issue reicht um nachzuvollziehen was schief gelaufen ist — kein Live-Zugriff auf dein ioBroker nötig.
+**Seit v2.29.0 ist der Bericht eine Datei, kein Datenpunkt.** Der bequeme Weg: der Reiter
+**Diagnose** im Adapter — Gerät wählen, Knopf drücken, der Browser legt die Datei ab. Diese Datei
+dann an ein GitHub-Issue anhängen; die Issue-Formulare fragen genau danach. Die Berichte liegen
+zusätzlich in der Dateiablage der Instanz (`govee-smart.<n>.diagnostics`), falls du lieber den
+Admin-Dateibrowser nutzt — dort bleiben die neuesten drei je Gerät.
+
+Der Bericht enthält die Geräte-Funktionen und aktuellen Werte, die echten Datenpunkte mit Typ und
+Rolle, die kürzliche Aktivität, was deine letzten Befehle bewirkt haben, die letzten Antworten von
+Govee (auch Fehler) und auf welchem ioBroker das läuft. So gebaut, dass eine angehängte Datei
+reicht, um ein Problem zu finden oder ein neues Modell einzupflegen — niemand braucht Zugriff auf
+dein ioBroker.
+
+**Er ist anonymisiert.** Adressen, E-Mail-Adressen und Gerätenamen werden durch gleichbleibende
+Marken ersetzt (`address-local-1`, `device-1`, …), Gerätekennungen auf die letzten vier Zeichen
+gekürzt — dieselben vier, die im Objektbaum den Ordnernamen bilden. Zugangsdaten werden ganz
+entfernt, nicht markiert. Derselbe echte Wert bekommt *innerhalb einer Datei* immer dieselbe Marke,
+der Bericht bleibt also nachvollziehbar; zwischen zwei Dateien sind die Marken **nicht** vergleichbar.
+Die Datei erklärt das alles in ihrem eigenen Kopf.
+
+> *Geändert in v2.29.0.* `diag.result` trug den ganzen Bericht als Text — rund 68.000 Zeichen, über
+> GitHubs Grenze für den Issue-Text, er passte also nicht mehr dorthin, wofür er gedacht war. Der
+> Datenpunkt wird beim ersten Start nach dem Update automatisch entfernt. Skripte, die ihn lesen,
+> müssen angepasst werden.
 
 > *Umbenannt in v2.1.1.* Frühere Installs hatten `info.diagnostics_export` / `info.diagnostics_result` / `info.diagnostics_tier`. Der Adapter räumt die alten Datenpunkte beim ersten Start automatisch auf.
 
@@ -112,4 +134,4 @@ Der Snapshot enthält die Geräte-Funktionen, aktuelle Werte, kürzliche Aktivit
 | **verified** | Auf echter Hardware bestätigt — volle SKU-spezifische Korrekturen aktiv. |
 | **reported** | Community-Report, wird wie verified behandelt.                           |
 | **seed**     | Beta. SKU-Korrekturen greifen nur, wenn **Experimentelle Geräte-Unterstützung aktivieren** in den Adapter-Einstellungen aktiv ist. |
-| **unknown**  | SKU steht noch nicht im Katalog. `diag.export` auf `true` setzen und `diag.result` in ein GitHub-Issue posten.    |
+| **unknown**  | SKU steht noch nicht im Katalog. Im Reiter Diagnose einen Bericht erzeugen und die Datei an ein GitHub-Issue anhängen. |
