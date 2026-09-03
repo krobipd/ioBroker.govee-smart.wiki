@@ -66,16 +66,18 @@ das erzeugte falsches `online = true` während echter Ausfälle.
 Govees Wort gilt, in beide Richtungen; ein ausdrückliches „offline" von Govee gewinnt auch bei
 stehender Cloud.
 
-**Gerät, über das Govee nie meldet** — der Dauerfall einer Lampe ohne lokale Schnittstelle. Es gibt
-kein Signal, auf das man warten könnte: Govee führt für Lampen keine Messwerte, und der Konto-Push
-ist für sie bewusst gesperrt. Erreichbarkeit heißt deshalb „die Cloud antwortet und dein Konto führt
-das Gerät" — genau die Bedingung, unter der du es steuern kannst.
+**Über das Gerät hat nie jemand etwas gemeldet** — dann gilt es als nicht erreichbar. Das ist die
+ehrliche Antwort ohne Beleg, und genau das, was ein ausgestecktes Gerät verdient.
 
-> **Behoben in v2.29.0.** So eine Lampe wurde nach dem ersten Adapter-Neustart als *nicht* erreichbar
-> angezeigt, obwohl sie sich weiter steuern ließ. Der Zwischenspeicher startet jedes Gerät bewusst
-> als offline — eine LAN-Lampe korrigiert der nächste Suchlauf Sekunden später —, aber eine
-> cloud-only Lampe hob nie jemand wieder an, und der Adapter schrieb diese Unwissenheit dann zurück,
-> als hätte er sie gemessen.
+> **Behoben in v2.29.1.** Eine Lampe ohne lokale Schnittstelle wurde als *nicht* erreichbar angezeigt,
+> obwohl sie sich steuern ließ — der Adapter warf genau die Angabe weg, die es besser gewusst hätte:
+> Govees Zustandsabruf liefert die Erreichbarkeit des Geräts mit, und niemand sah sie an. Jetzt schon.
+>
+> v2.29.0 hatte dieselbe Lücke anders zu schließen versucht und die Erreichbarkeit aus der
+> Cloud-VERBINDUNG abgeleitet — „die Cloud antwortet und das Konto führt das Gerät". Das ist eine
+> Aussage über das Konto, nicht über das Gerät: zwei ausgesteckte Streifen wurden als erreichbar
+> gemeldet. Ein falsches Grün ist schlimmer als ein falsches Grau, weil es niemandem auffällt. Diese
+> Ableitung ist wieder weg.
 
 Praktische Folgen:
 - Lampe per Fernbedienung / App ausgeschaltet: ~90 s bis `info.online` auf `false` springt (das Gerät antwortet nicht mehr auf LAN). Der LED-Zustand selbst (`control.power`) flippt sofort via MQTT.

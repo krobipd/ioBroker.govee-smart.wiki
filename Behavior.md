@@ -65,15 +65,17 @@ versions let them, and that produced false `online = true` during real outages.
 Govee's word decides, in both directions; an explicit "offline" from Govee wins even while the cloud
 is up.
 
-**A device Govee never reports on** — the permanent case for a light whose owner did not enable the
-local API. There is no signal to wait for: Govee carries no readings for lights and the account push
-is deliberately barred for them. Reachability is therefore "the cloud answers and your account still
-lists this device" — exactly the condition under which you can still control it.
+**Nothing ever reported on the device** — then it counts as not reachable. That is the honest
+answer when there is no evidence, and it is what an unplugged device deserves.
 
-> **Fixed in v2.29.0.** Such a light used to show as *not* reachable after the first adapter restart
-> while it still controlled fine. The cache boots every device to offline on purpose — a LAN light is
-> corrected by the next scan seconds later — but nothing ever lifted a cloud-only one again, and the
-> adapter then wrote that ignorance back as if it had measured it.
+> **Fixed in v2.29.1.** A light with no local API used to show as *not* reachable even while it
+> controlled fine, because the adapter discarded the very information that would have said otherwise:
+> Govee's state read carries the device's reachability, and nothing looked at it. It does now.
+>
+> v2.29.0 had tried to close the same gap by inferring reachability from the cloud CONNECTION instead
+> — "the cloud answers and the account lists this device". That is a statement about the account, not
+> the device: two unplugged strips were reported as reachable. A wrong green is worse than a wrong
+> grey, because nobody notices it. That inference is gone.
 
 Practical consequences:
 - Power-off via remote / app: ~90 s until `info.online` reports `false` (the device stops answering LAN). The LED state itself (`control.power`) flips instantly via MQTT.
