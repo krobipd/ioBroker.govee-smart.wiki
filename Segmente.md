@@ -31,7 +31,7 @@ Meistens musst du gar nichts tun. Ein Segment einmal auf eine Farbe setzen, dann
 
 Wenn du die Länge *jetzt sofort* messen willst, oder einen **gekürzten Strip mit Lücken** hast, nimm den Assistenten.
 
-**Wo:** Adapter-Einstellungen → Reiter **Segment-Erkennung**.
+**Wo:** Adapter-Einstellungen → Reiter **Experte** → Knopf **Segment-Erkennung**.
 
 **So:**
 

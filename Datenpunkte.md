@@ -53,7 +53,7 @@ devices.h61be_1d6f.
 ├── snapshots.refresh_cloud          (`true` schreiben, um Szenen/Snapshots/Bibliotheken aus der Govee Cloud neu zu laden)
 ├── segments.count / .command        (Per-Segment Farbe und Helligkeit, siehe Segmente-Seite)
 │   └── segments.0 / .1 / …          (ein Kanal pro Segment, mit .color und .brightness)
-└── diag.export / .lastExport / .tier  (Self-Service-Diagnostik — siehe "Diagnostik-Kanal" unten)
+└── diag.lastExport / .tier            (Self-Service-Diagnostik — siehe "Diagnostik-Kanal" unten)
 ```
 
 ## Sensoren und Appliances
@@ -65,7 +65,7 @@ devices.h5179_3c1b.
 ├── control.power / .targetTemperature / .workMode / …    (nur was das Gerät freigibt)
 ├── sensor.temperature / .humidity / .battery / .co2      (nur wenn das Gerät sie meldet)
 ├── events.lack_water / .ice_full / .body_appeared / …    (nur wenn das Gerät solche sendet)
-└── diag.export / .lastExport / .tier                     (gleicher Diagnostik-Kanal wie bei Lights)
+└── diag.lastExport / .tier                               (gleicher Diagnostik-Kanal wie bei Lights)
 ```
 
 Sensoren und Appliances haben kein LAN-Protokoll — Werte kommen alle 2 Minuten aus der App-API, Events sofort über den OpenAPI-MQTT-Broker (wenn verbunden).
@@ -97,15 +97,18 @@ Jedes Gerät hat einen eigenen `diag/`-Unterbaum:
 
 | Datenpunkt          | Typ      | Was er tut                                                                                          |
 |---------------------|----------|-----------------------------------------------------------------------------------------------------|
-| `diag.export`       | Button   | `true` schreiben → Adapter erstellt einen Diagnosebericht für dieses Gerät.                          |
-| `diag.lastExport`   | String   | Dateiname des zuletzt erzeugten Berichts.                                                            |
+| `diag.lastExport`   | String   | Wann der letzte Bericht erzeugt wurde (ISO-Zeitstempel, UTC).                                        |
 | `diag.tier`         | String   | Ob dein Modell `verified` / `reported` / `seed` / `unknown` ist (Tabelle unten).                     |
 
-**Seit v2.29.0 ist der Bericht eine Datei, kein Datenpunkt.** Der bequeme Weg: der Reiter
-**Diagnose** im Adapter — Gerät wählen, Knopf drücken, der Browser legt die Datei ab. Diese Datei
-dann an ein GitHub-Issue anhängen; die Issue-Formulare fragen genau danach. Die Berichte liegen
-zusätzlich in der Dateiablage der Instanz (`govee-smart.<n>.diagnostics`), falls du lieber den
-Admin-Dateibrowser nutzt — dort bleiben die neuesten drei je Gerät.
+**Seit v2.29.0 ist der Bericht eine Datei, kein Datenpunkt**, und seit v2.31.0 führt nur noch der
+Reiter **Experte** dorthin: auf **Diagnose** drücken, Gerät wählen, Knopf drücken — der Browser legt
+die Datei ab. Diese Datei dann an ein GitHub-Issue anhängen; die Issue-Formulare fragen genau danach.
+Die Berichte liegen zusätzlich in der Dateiablage der Instanz (`govee-smart.<n>.diagnostics`), falls
+du lieber den Admin-Dateibrowser nutzt — dort bleiben die neuesten drei je Gerät.
+
+Den Knopf `diag.export` je Gerät gibt es seit v2.31.0 nicht mehr — er war der Umweg zur selben Datei
+(Zustand umschalten, dann die Datei suchen) und konnte einen Fehlschlag nur ins Log melden.
+Bestehende Installationen räumen ihn beim Start selbst weg.
 
 Der Bericht enthält die Geräte-Funktionen und aktuellen Werte, die echten Datenpunkte mit Typ und
 Rolle, die kürzliche Aktivität, was deine letzten Befehle bewirkt haben, die letzten Antworten von

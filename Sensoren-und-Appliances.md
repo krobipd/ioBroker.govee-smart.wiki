@@ -22,7 +22,7 @@ devices.h5179_aabb.
 ├── control.power / .targetTemperature / .workMode / …  (nur was das Gerät wirklich bietet)
 ├── sensor.temperature / .humidity / .battery / .co2   (nur wenn das Gerät sie meldet)
 ├── events.lack_water / .ice_full / .body_appeared / …  (nur wenn das Gerät Events sendet)
-└── diag.export / .lastExport / .tier  (Self-Service-Diagnostik — Bericht als Datei anhängen)
+└── diag.lastExport / .tier            (Self-Service-Diagnostik — Bericht als Datei anhängen)
 ```
 
 Channels die für ein Gerät nicht gelten, werden nicht angelegt — kein leerer `events/`-Channel bei einem Thermometer. Den vollständigen Layout-Überblick für alle Gerätetypen findest du auf der [Datenpunkte](Datenpunkte)-Seite.
@@ -39,6 +39,22 @@ Channels die für ein Gerät nicht gelten, werden nicht angelegt — kein leerer
 
 Der 2-Minuten-Takt der App-API ist fix. Wer schnellere Sensor-Updates will: OpenAPI-MQTT liefert Events — aber Govee pusht nur bei *Änderung*, nicht periodisch.
 
+## Geräte hinter einem Gateway
+
+Batteriebetriebene Sensoren und Taster (zum Beispiel ein H5109-Poolthermometer oder ein H5126-Taster)
+sprechen nicht selbst mit dem WLAN. Sie wachen auf, funken über eine kurze Funkstrecke zu einem
+Govee-Gateway — oft ein kleiner Stecker, der dauerhaft am Strom hängt — und schlafen wieder ein. Das
+Gateway reicht alles an die Cloud weiter.
+
+Der Adapter zeigt unter `info.gateway`, an welchem Gateway ein Gerät hängt.
+
+**Was das für die Erreichbarkeit bedeutet:** So ein Gerät kann nicht selbst belegen, dass es da ist —
+deshalb **entscheidet sein Gateway, ob es überhaupt erreichbar sein kann**. Ist das Gateway nicht
+erreichbar, ist es das Gerät auch nicht. Ein funktionierendes Gateway allein genügt aber nicht, um
+das Gerät als erreichbar zu melden: eine leere Batterie oder ein Gerät außer Funkreichweite bleibt
+stumm, während das Gateway munter weitermeldet. Was das Gerät selbst belegt, ist weiterhin ein
+frischer eigener Messwert, gemessen an der Sende-Rate des Modells.
+
 ## Verbindungs-Status
 
 Zwei Info-States zeigen was gerade läuft:
@@ -48,7 +64,7 @@ Zwei Info-States zeigen was gerade läuft:
 
 ## Mein Gerät erscheint, aber die Werte sehen falsch aus
 
-1. Im Adapter den Reiter **Diagnose** öffnen, Gerät wählen und den Knopf drücken — der Browser legt eine Berichtsdatei ab. (Der Knopf `diag.export` am Gerät tut dasselbe; die Datei wartet dann in der Dateiablage der Instanz.)
+1. Im Adapter den Reiter **Experte** öffnen, auf **Diagnose** drücken, Gerät wählen und den Knopf drücken — der Browser legt eine Berichtsdatei ab. (Eine Kopie wartet zusätzlich in der Dateiablage der Instanz.)
 2. [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) öffnen, **die Datei anhängen**, Symptom beschreiben. Der Bericht ist anonymisiert — Adressen und Gerätenamen sind durch Marken ersetzt, Zugangsdaten entfernt.
 3. Falls ein Quirk-Fix in `devices.json` landet, schaltet das nächste Adapter-Release ihn für alle scharf.
 

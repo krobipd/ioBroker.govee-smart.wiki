@@ -20,7 +20,7 @@ einzelne Funktionen fehlen.
 
 ## Geräte-Liste
 
-### Lights (50)
+### Lights (80)
 
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
@@ -32,40 +32,70 @@ einzelne Funktionen fehlen.
 | `H16B0` | Floor Lamp | ⚪ | v2.18.1 |
 | `H1741` | Table Lamp | ⚪ | v2.18.1 |
 | `H6003` | LED Bulb | ⚪ | v2.0.0 |
+| `H6008` | Smart Light | ⚪ | v2.30.0 |
+| `H6010` | Smart Light | ⚪ | v2.30.0 |
 | `H6022` | LED Bulb (RGBWW) | ⚪ | v2.0.0 |
+| `H6046` | TV Backlight | ⚪ | v2.30.0 |
+| `H6051` | Smart Desk Lamp | ⚪ | v2.30.0 |
+| `H6052` | Smart Light | ⚪ | v2.30.0 |
 | `H6053` | LED Glide | ⚪ | v2.0.0 |
+| `H6056` | Light Strip | ⚪ | v2.30.0 |
 | `H6058` | StarPal Pro Portable Table Lamp | 🟢 | v2.16.0 |
 | `H605C` | Envisual TV Backlight T2 | 🟢 | v2.16.0 |
+| `H6061` | Glide Hexa Light Panel | ⚪ | v2.30.0 |
 | `H6062` | Glide Light Bar | 🟢 | v2.24.0 |
+| `H6071` | Smart Light | ⚪ | v2.30.0 |
 | `H6072` | Lyra Floor Lamp | 🟢 | v2.16.0 |
 | `H6076` | RGBICW Smart Corner Floor Lamp | 🟢 | v2.16.0 |
 | `H607C` | Floor Lamp 2 | 🟢 | v2.13.1 |
+| `H6087` | Wall Sconce | ⚪ | v2.30.0 |
+| `H608B` | Smart Light | ⚪ | v2.30.0 |
 | `H6093` | Star Light Projector | 🟢 | v2.16.0 |
+| `H6099` | Smart Light | ⚪ | v2.30.0 |
 | `H609D` | Galaxy Light Projector 2 Pro | ⚪ | v2.22.0 |
 | `H60A1` | LED Bulb | ⚪ | v2.0.0 |
 | `H6102` | LED Strip | ⚪ | v2.0.0 |
+| `H610A` | Light Strip | ⚪ | v2.30.0 |
+| `H6110` | Smart Light | ⚪ | v2.30.0 |
 | `H6119` | LED Strip | ⚪ | v2.0.0 |
 | `H612F` | RGBIC LED Strip | ✅ | v1.0.0 |
 | `H6141` | LED Strip | ⚪ | v2.0.0 |
+| `H6142` | Smart Light | ⚪ | v2.30.0 |
+| `H6143` | Smart Light | ⚪ | v2.30.0 |
 | `H6159` | LED Strip | ⚪ | v2.0.0 |
 | `H617C` | LED Strip | ⚪ | v2.0.0 |
 | `H617E` | LED Strip | ⚪ | v2.0.0 |
 | `H617F` | LED Strip | ⚪ | v2.0.0 |
+| `H6181` | Smart Light | ⚪ | v2.30.0 |
+| `H6182` | Smart Light | ⚪ | v2.30.0 |
 | `H618A` | RGBIC Strip Lights | ✅ | v1.0.0 |
 | `H6199` | DreamView T1 TV Backlight | 🟢 | v2.16.0 |
 | `H619A` | RGBIC LED Strip | ⚪ | v2.16.0 |
+| `H61A0` | Light Strip | ⚪ | v2.30.0 |
 | `H61A8` | Outdoor Neon LED Strip 10m | ✅ | v2.5.2 |
+| `H61B2` | TV Backlight | ⚪ | v2.30.0 |
 | `H61BA` | Glide Wall Light | ✅ | v1.0.0 |
 | `H61BC` | Glide Hexa Light Panels | ✅ | v1.0.0 |
 | `H61BE` | Glide Wall Light Wide | ✅ | v1.0.0 |
+| `H61C3` | Smart Light | ⚪ | v2.30.0 |
 | `H61D5` | LED Strip | ✅ | v2.1.2 |
 | `H61E5` | COB Light Strip | 🟢 | v2.24.0 |
 | `H66A1` | TV Backlight 3 Pro | 🟢 | v2.16.0 |
 | `H7020` | Bulb String Lights | 🟢 | v2.24.0 |
+| `H7021` | String Lights | ⚪ | v2.30.0 |
+| `H7050` | Outdoor Bulb | ⚪ | v2.30.0 |
+| `H7055` | Outdoor Bulb | ⚪ | v2.30.0 |
+| `H705B` | Outdoor Lamp | ⚪ | v2.30.0 |
+| `H7060` | Outdoor Floodlight | ⚪ | v2.30.0 |
+| `H7061` | Outdoor Floodlight | ⚪ | v2.30.0 |
+| `H7065` | Outdoor Spotlight | ⚪ | v2.30.0 |
+| `H70A1` | Smart Light | ⚪ | v2.30.0 |
 | `H70B1` | Curtain Lights | 🟢 | v2.16.0 |
 | `H70B3` | Curtain Lights | ✅ | v1.0.0 |
 | `H70B4` | Curtain Lights 2 (3x2m) | 🟢 | v2.16.0 |
 | `H70B5` | Curtain Lights 2 (4.5x2m) | 🟢 | v2.16.0 |
+| `H70C1` | Smart Light | ⚪ | v2.30.0 |
+| `H70C2` | Smart Light | ⚪ | v2.30.0 |
 | `H70C4` | Christmas String Lights 2 (20m) | ⚪ | v2.16.0 |
 | `H70C5` | Christmas String Lights | ✅ | v1.0.0 |
 | `H70C7` | Christmas String Lights 2 (50m) | ⚪ | v2.16.0 |
@@ -88,10 +118,11 @@ einzelne Funktionen fehlen.
 | `H5171` | Thermo-Hygrometer | ⚪ | v2.18.1 |
 | `H5179` | Wifi Thermometer | ✅ | v2.0.0 |
 
-### Sensoren (1)
+### Sensoren (2)
 
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
+| `H5106` | Smart Air Quality Monitor | ⚪ | v2.30.0 |
 | `H5140` | Smart CO2 Monitor | ⚪ | v2.18.1 |
 
 ### Heizgeräte (8)
@@ -123,11 +154,19 @@ einzelne Funktionen fehlen.
 | `H7102` | Smart Tower Fan | ⚪ | v2.16.0 |
 | `H7111` | Smart Air Circulator Fan | ⚪ | v2.16.0 |
 
-### Luftreiniger (1)
+### Luftreiniger (2)
 
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
 | `H7121` | Smart Air Purifier | ⚪ | v2.16.0 |
+| `H7123` | Smart Air Purifier | ⚪ | v2.30.0 |
+
+### Steckdosen (2)
+
+| SKU | Govee-Name | Status | Seit |
+| --- | --- | --- | --- |
+| `H5080` | Smart Plug | ⚪ | v2.30.0 |
+| `H5082` | Dual Smart Plug | ⚪ | v2.30.0 |
 
 ### Wasserkocher (3)
 
@@ -142,6 +181,19 @@ einzelne Funktionen fehlen.
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
 | `H7172` | Smart Ice Maker | ⚪ | v2.0.0 |
+
+### Aromadiffusoren (1)
+
+| SKU | Govee-Name | Status | Seit |
+| --- | --- | --- | --- |
+| `H7161` | Aroma Diffuser | ⚪ | v2.30.0 |
+
+### Taster und Fernbedienungen (2)
+
+| SKU | Govee-Name | Status | Seit |
+| --- | --- | --- | --- |
+| `H5125` | Button Remote | ⚪ | v2.30.0 |
+| `H5126` | Smart Button | ⚪ | v2.30.0 |
 
 ## Dein Gerät steht auf ⚪? So hilfst du uns
 
@@ -162,12 +214,12 @@ hast du echte Daten — und unser Adapter wird mit jedem Bericht besser.
 
 Egal ob es funktioniert oder nicht — bitte einen Bericht.
 
-1. Im Object-Browser beim Gerät `diag.export` auf `true` setzen
-2. Inhalt von `diag.result` kopieren (JSON)
+1. Im Adapter den Reiter **Experte** öffnen und auf **Diagnose** drücken
+2. Gerät wählen und den Knopf drücken — der Browser legt eine Berichtsdatei ab
 3. Auf GitHub ein Issue eröffnen:
    [Issue erstellen](https://github.com/krobipd/ioBroker.govee-smart/issues/new)
 4. Beschreib kurz: was hast du probiert, was hat geklappt, was nicht.
-   JSON anhängen oder reinkopieren.
+   Die Datei anhängen.
 
 Wenn du dich mit GitHub auskennst und gleich eine Code-Korrektur vorschlagen
 willst: gerne ein Pull-Request gegen `devices.json`. Details in
@@ -181,4 +233,4 @@ direkt nutzbar.
 
 ---
 
-*Diese Seite ist automatisch generiert. 78 Einträge · 2026-09-01*
+*Diese Seite ist automatisch generiert. 115 Einträge · 2026-09-03*

@@ -61,12 +61,35 @@ window**: every LAN discovery or status reply resets the timer; 90 s without one
 goes to `false`. Cloud and push do NOT mark such a light online, even when they are active — earlier
 versions let them, and that produced false `online = true` during real outages.
 
-**A device Govee itself reports on** — sensors, appliances, and anything the account push covers.
-Govee's word decides, in both directions; an explicit "offline" from Govee wins even while the cloud
-is up.
+That rule survives a restart. The adapter remembers for a week that a device once answered locally,
+so a light is never judged by the (slower, cached) cloud picture just because the first LAN scan of a
+fresh start has not run yet. If you switch the local API off in the Govee app, the device moves to
+the cloud path after that week instead of staying grey forever.
+
+**A device behind a Govee gateway** — battery sensors and buttons. They have no connection of their
+own: they wake, send over the radio link and sleep again. **Their gateway decides whether they can be
+reachable at all.** A dead gateway means unreachable; a live gateway on its own is not enough,
+because a flat battery or a device out of range stays silent while the gateway keeps reporting. The
+positive evidence stays the device's own fresh reading.
+
+**A device Govee itself reports on** — sensors, appliances, and lights without a local API. Govee's
+word decides, in both directions; an explicit "offline" from Govee wins even while the cloud is up.
+**That word expires after 30 minutes.** Otherwise a device that reported once in December would still
+read as reachable in November while it sits in a drawer. Two sources renew it: the account push, and
+the 2-minute account list — which since v2.30.0 also runs for installations whose only cloud devices
+are lights.
 
 **Nothing ever reported on the device** — then it counts as not reachable. That is the honest
 answer when there is no evidence, and it is what an unplugged device deserves.
+
+> **Fixed in v2.30.0.** Devices with no local API were shown as unreachable while they controlled
+> perfectly — reported in issues #22, #25 and #26 for five lights, and in #31 and #18 for sensors
+> behind a gateway, whose temperature and battery kept arriving all along.
+>
+> The cause: Govee announces reachability in its own packet kind on the account push, and the adapter
+> dropped that packet's type before anything could read it. For appliances it was worse than missing —
+> only the *arrival* of a packet counted, never its content, so Govee's own "this device is gone"
+> message was taken as a sign of life.
 
 > **Fixed in v2.29.1.** A light with no local API used to show as *not* reachable even while it
 > controlled fine, because the adapter discarded the very information that would have said otherwise:
@@ -80,7 +103,7 @@ answer when there is no evidence, and it is what an unplugged device deserves.
 Practical consequences:
 - Power-off via remote / app: ~90 s until `info.online` reports `false` (the device stops answering LAN). The LED state itself (`control.power`) flips instantly via MQTT.
 - Recovery after Wi-Fi blip: `info.online` flips back to `true` within ~1 s of the first fresh LAN reply.
-- A device with no local API follows the Cloud channel: it goes to `false` when the Cloud connection drops or the device leaves your Govee account.
+- A device with no local API is reported unreachable once Govee says so, or once 30 minutes pass without any word about it — not because the cloud connection itself went down.
 
 ### What happens when the adapter is stopped
 
@@ -126,9 +149,9 @@ Govee caps API calls (10 per minute per device). With several rapid actions in a
 
 ### Something unexpected is happening
 
-Each device has a **`diag.export`** state. Set it to `true` — the adapter writes a structured JSON snapshot into `diag.result` with capabilities, current state, recent log lines, MQTT packets, and the last few Cloud / App-API responses per endpoint (success + failure).
+Open the adapter's **Expert** tab, press **Diagnostics**, pick the device and press the button. The adapter builds a report — capabilities, current state, recent log lines, MQTT packets, the last few Cloud / App-API responses per endpoint (success + failure) — and your browser saves it as a file.
 
-Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), paste the JSON, describe the problem. That usually solves it.
+Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), attach the file, describe the problem. That usually solves it. The report is pseudonymised and far too long to paste, which is why it is a file.
 
 ### Common quick checks
 
@@ -189,4 +212,4 @@ If you're not the adapter author, this state is information-only: open an issue 
 
 Some device models return wrong metadata via the Cloud. The adapter has built-in corrections for known cases. The Wiki page **[Devices](Devices)** lists every SKU and what corrections (if any) are applied. Each device's `diag.tier` state shows where it sits in that catalogue (`verified` / `reported` / `seed` / `unknown`) — see [State tree](State-Tree) for the full breakdown.
 
-If your device shows the wrong color-temperature slider range, behaves oddly, or your model isn't in the list at all: set `diag.export` to `true`, copy `diag.result` into a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), and the next release can include a fix.
+If your device shows the wrong color-temperature slider range, behaves oddly, or your model isn't in the list at all: take a report from the **Expert** tab and attach it to a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), and the next release can include a fix.

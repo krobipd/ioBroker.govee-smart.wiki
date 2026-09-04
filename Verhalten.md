@@ -54,35 +54,62 @@ Bei **Sensoren und Appliances** (kein LAN-Protokoll):
 
 ### Wann `info.online` umspringt
 
-Seit v2.29.0 gilt **eine Regel für alle Gerätearten**, in dieser Reihenfolge.
+Seit v2.29.0 gilt **eine Regel für jede Geräteart**, in dieser Reihenfolge angewendet.
 
-**Lampe mit aktivierter lokaler Schnittstelle** — die LAN-Antwort entscheidet, mit einem
-**90-Sekunden-Frische-Fenster**: jede LAN-Discovery- oder Status-Antwort setzt den Zähler zurück;
-vergehen 90 s ohne Antwort, springt `info.online` auf `false`. Cloud und Push markieren so eine
-Lampe nicht als online, auch wenn sie gerade etwas schicken — ältere Versionen ließen das zu, und
-das erzeugte falsches `online = true` während echter Ausfälle.
+**Eine Lampe mit aktivierter lokaler Schnittstelle** — die LAN-Antwort entscheidet, mit einem
+**90-Sekunden-Fenster**: jede LAN-Erkennung und jede Statusantwort setzt die Uhr zurück; vergehen
+90 s ohne Antwort, springt `info.online` auf `false`. Cloud und Push markieren so eine Lampe NICHT
+als erreichbar, auch wenn sie aktiv sind — frühere Fassungen ließen das zu, und daraus entstand ein
+falsches `online = true` während echter Ausfälle.
 
-**Gerät, über das Govee selbst meldet** — Sensoren, Appliances und alles, was der Konto-Push abdeckt.
-Govees Wort gilt, in beide Richtungen; ein ausdrückliches „offline" von Govee gewinnt auch bei
-stehender Cloud.
+Diese Regel überlebt einen Neustart. Der Adapter merkt sich eine Woche lang, dass ein Gerät schon
+einmal lokal geantwortet hat — eine Lampe wird also nie nach dem (langsameren, zwischengespeicherten)
+Cloud-Bild beurteilt, bloß weil der erste LAN-Suchlauf nach einem Start noch nicht gelaufen ist.
+Schaltest du die lokale Schnittstelle in der Govee-App ab, wechselt das Gerät nach dieser Woche auf
+den Cloud-Weg, statt für immer grau zu bleiben.
+
+**Ein Gerät hinter einem Govee-Gateway** — Batterie-Sensoren und -Taster. Sie haben keine eigene
+Verbindung: Sie wachen auf, funken über die Funkstrecke und schlafen wieder. **Ihr Gateway
+entscheidet, ob sie überhaupt erreichbar sein können.** Ein totes Gateway heißt nicht erreichbar;
+ein lebendes Gateway allein genügt nicht, denn eine leere Batterie oder ein Gerät außer Reichweite
+bleibt stumm, während das Gateway munter weitermeldet. Der positive Beweis bleibt der eigene frische
+Messwert des Geräts.
+
+**Ein Gerät, über das Govee selbst berichtet** — Sensoren, Haushaltsgeräte und Lampen ohne lokale
+Schnittstelle. Govees Wort entscheidet, in beide Richtungen; ein ausdrückliches „offline" von Govee
+gewinnt auch bei stehender Cloud. **Dieses Wort verfällt nach 30 Minuten.** Sonst würde ein Gerät,
+das im Dezember einmal etwas gemeldet hat, im November noch als erreichbar gelten, während es in
+einer Schublade liegt. Zwei Quellen erneuern es: der Konto-Push und der 2-Minuten-Kontoabruf, der
+seit v2.30.0 auch dann läuft, wenn die einzigen Cloud-Geräte einer Anlage Lampen sind.
 
 **Über das Gerät hat nie jemand etwas gemeldet** — dann gilt es als nicht erreichbar. Das ist die
-ehrliche Antwort ohne Beleg, und genau das, was ein ausgestecktes Gerät verdient.
+ehrliche Antwort ohne Beleg, und sie ist das, was ein ausgestecktes Gerät verdient.
+
+> **Behoben in v2.30.0.** Geräte ohne lokale Schnittstelle wurden als nicht erreichbar angezeigt,
+> obwohl sie sich einwandfrei steuern ließen — gemeldet in den Issues #22, #25 und #26 für fünf
+> Lampen sowie in #31 und #18 für Sensoren hinter einem Gateway, deren Temperatur und Batteriestand
+> die ganze Zeit weiter eintrafen.
+>
+> Die Ursache: Govee kündigt die Erreichbarkeit in einer eigenen Paketart über den Konto-Push an, und
+> der Adapter verwarf die Paketart, bevor irgendetwas sie lesen konnte. Bei Haushaltsgeräten war es
+> schlimmer als bloß fehlend — dort zählte nur die *Ankunft* eines Pakets, nie sein Inhalt, sodass
+> Govees eigene Nachricht „dieses Gerät ist weg" als Lebenszeichen gewertet wurde.
 
 > **Behoben in v2.29.1.** Eine Lampe ohne lokale Schnittstelle wurde als *nicht* erreichbar angezeigt,
-> obwohl sie sich steuern ließ — der Adapter warf genau die Angabe weg, die es besser gewusst hätte:
-> Govees Zustandsabruf liefert die Erreichbarkeit des Geräts mit, und niemand sah sie an. Jetzt schon.
+> obwohl sie sich problemlos steuern ließ — der Adapter warf genau die Information weg, die das
+> Gegenteil gesagt hätte: Govees Zustandsabruf trägt die Erreichbarkeit des Geräts mit, und niemand
+> sah sie an. Jetzt schon.
 >
-> v2.29.0 hatte dieselbe Lücke anders zu schließen versucht und die Erreichbarkeit aus der
-> Cloud-VERBINDUNG abgeleitet — „die Cloud antwortet und das Konto führt das Gerät". Das ist eine
+> v2.29.0 hatte dieselbe Lücke anders schließen wollen und die Erreichbarkeit aus der
+> Cloud-VERBINDUNG abgeleitet — „die Cloud antwortet und das Konto führt dieses Gerät". Das ist eine
 > Aussage über das Konto, nicht über das Gerät: zwei ausgesteckte Streifen wurden als erreichbar
 > gemeldet. Ein falsches Grün ist schlimmer als ein falsches Grau, weil es niemandem auffällt. Diese
-> Ableitung ist wieder weg.
+> Ableitung ist weg.
 
 Praktische Folgen:
 - Lampe per Fernbedienung / App ausgeschaltet: ~90 s bis `info.online` auf `false` springt (das Gerät antwortet nicht mehr auf LAN). Der LED-Zustand selbst (`control.power`) flippt sofort via MQTT.
 - Recovery nach WLAN-Aussetzer: `info.online` springt ~1 s nach der ersten frischen LAN-Antwort zurück auf `true`.
-- Ein Gerät ohne lokale Schnittstelle folgt dem Cloud-Kanal: es geht auf `false`, wenn die Cloud-Verbindung wegbricht oder das Gerät aus deinem Govee-Konto verschwindet.
+- Ein Gerät ohne lokale Schnittstelle gilt als nicht erreichbar, sobald Govee das sagt oder 30 Minuten ohne jede Meldung darüber vergehen — nicht deshalb, weil die Cloud-Verbindung selbst wegbricht.
 
 ### Was beim Stoppen des Adapters passiert
 
@@ -128,9 +155,9 @@ Govee deckelt API-Aufrufe (10 pro Minute pro Gerät). Bei mehreren schnellen Akt
 
 ### Irgendwas läuft schief
 
-Jedes Gerät hat einen **`diag.export`**-State. Setze ihn auf `true` — der Adapter schreibt ein strukturiertes JSON in `diag.result` mit Capabilities, aktuellem State, letzten Log-Zeilen, MQTT-Paketen und den letzten paar Cloud-/App-API-Responses pro Endpoint (Erfolg + Fehler).
+Im Adapter den Reiter **Experte** öffnen, auf **Diagnose** drücken, Gerät wählen und den Knopf drücken. Der Adapter erstellt einen Bericht — Capabilities, aktueller State, letzte Log-Zeilen, MQTT-Pakete, die letzten paar Cloud-/App-API-Responses pro Endpoint (Erfolg + Fehler) — und der Browser legt ihn als Datei ab.
 
-Ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) aufmachen, JSON einfügen, Problem beschreiben. Das löst es meistens.
+Ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) aufmachen, die Datei anhängen, Problem beschreiben. Das löst es meistens. Der Bericht ist anonymisiert und viel zu lang zum Einfügen — deshalb ist er eine Datei.
 
 ### Schnellcheck bei typischen Symptomen
 
@@ -191,4 +218,4 @@ Wenn du nicht der Adapter-Autor bist: dieser State ist nur Information — bei `
 
 Manche Gerätemodelle liefern falsche Metadaten über die Cloud. Der Adapter hat eingebaute Korrekturen für bekannte Fälle. Die Wiki-Seite **[Geräte](Geraete)** listet jeden SKU und welche Korrekturen (falls vorhanden) angewandt werden. Jedes Gerät hat einen `diag.tier`-State der zeigt wo das Gerät im Katalog steht (`verified` / `reported` / `seed` / `unknown`) — komplette Übersicht auf der [Datenpunkte](Datenpunkte)-Seite.
 
-Wenn dein Gerät einen falschen Farbtemperatur-Slider zeigt, sich seltsam verhält oder gar nicht in der Liste steht: setze `diag.export` auf `true`, kopiere `diag.result` in ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) — das nächste Release kann den Fix einbauen.
+Wenn dein Gerät einen falschen Farbtemperatur-Slider zeigt, sich seltsam verhält oder gar nicht in der Liste steht: einen Bericht aus dem Reiter **Experte** an ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) hängen — das nächste Release kann den Fix einbauen.

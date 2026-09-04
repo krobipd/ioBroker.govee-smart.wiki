@@ -31,7 +31,7 @@ In most cases you don't have to do anything. Set any segment to any color once; 
 
 If you want to measure *right now*, or if you have a **cut strip with gaps**, use the wizard.
 
-**Where:** Adapter settings → tab **Segment Detection**.
+**Where:** Adapter settings → tab **Expert** → button **Segment detection**.
 
 **How:**
 

@@ -22,7 +22,7 @@ devices.h5179_aabb.
 ├── control.power / .targetTemperature / .workMode / …  (only what the device actually exposes)
 ├── sensor.temperature / .humidity / .battery / .co2   (only when the device reports them)
 ├── events.lack_water / .ice_full / .body_appeared / …  (only when the device sends them)
-└── diag.export / .lastExport / .tier  (self-service diagnostics — export a file and attach it)
+└── diag.lastExport / .tier            (self-service diagnostics — export a file and attach it)
 ```
 
 Channels that don't apply to a given device are simply not created — no empty `events/` channel on a thermometer. The full layout for every device type lives on the [State tree](State-Tree) page.
@@ -39,6 +39,21 @@ Channels that don't apply to a given device are simply not created — no empty 
 
 The two-minute App-API poll is fixed. If you want faster sensor updates, OpenAPI MQTT delivers events — but Govee only pushes events for *change* of state, not periodic readings.
 
+## Devices behind a gateway
+
+Battery-powered sensors and buttons (for example an H5109 pool thermometer, or an H5126 button) do
+not talk to Wi-Fi themselves. They wake up, send over a short radio link to a Govee gateway — often a
+small plug that stays powered — and go back to sleep. The gateway forwards everything to the cloud.
+
+The adapter shows which gateway a device hangs off in `info.gateway`.
+
+**What that means for reachability:** such a device cannot prove on its own that it is there, so
+**its gateway decides whether it can be reachable at all**. If the gateway is unreachable, so is the
+device. A working gateway alone is not enough to call the device reachable — a flat battery or a
+device out of radio range stays silent while the gateway keeps reporting cheerfully. What still
+proves the device itself is a fresh reading of its own, measured against how often that model
+uploads.
+
 ## Connection state
 
 Two info states tell you what is currently working:
@@ -48,7 +63,7 @@ Two info states tell you what is currently working:
 
 ## My device shows up but the values look wrong
 
-1. Open the adapter's **Diagnostics** tab, pick the device and press the button — your browser saves a report file. (The `diag.export` button on the device does the same; the file then waits in the instance's file storage.)
+1. Open the adapter's **Expert** tab, press **Diagnostics**, pick the device and press the button — your browser saves a report file. (A copy also waits in the instance's file storage.)
 2. Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), **attach the file**, describe the symptom. The report is pseudonymised — addresses and device names are replaced by markers, credentials are removed.
 3. If a quirk fix lands in `devices.json`, the next adapter release activates it for everyone.
 
