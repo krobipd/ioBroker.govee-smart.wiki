@@ -136,5 +136,5 @@ Die Datei erklärt das alles in ihrem eigenen Kopf.
 |--------------|--------------------------------------------------------------------------|
 | **verified** | Auf echter Hardware bestätigt — volle SKU-spezifische Korrekturen aktiv. |
 | **reported** | Community-Report, wird wie verified behandelt.                           |
-| **seed**     | Beta. SKU-Korrekturen greifen nur, wenn **Experimentelle Geräte-Unterstützung aktivieren** in den Adapter-Einstellungen aktiv ist. |
-| **unknown**  | SKU steht noch nicht im Katalog. Im Reiter Diagnose einen Bericht erzeugen und die Datei an ein GitHub-Issue anhängen. |
+| **seed**     | Beta, ungetestet. **Experimentelle Geräte-Unterstützung aktivieren** einschalten, um das Modell auszuprobieren; trägt der Katalog SKU-Korrekturen, schaltet der Schalter sie dazu. Danach im Reiter Experte einen Bericht erzeugen und die Datei an ein GitHub-Issue anhängen, damit das Modell aufsteigen kann. |
+| **unknown**  | SKU steht noch nicht im Katalog. Im Reiter Experte (Diagnose) einen Bericht erzeugen und die Datei an ein GitHub-Issue anhängen. |

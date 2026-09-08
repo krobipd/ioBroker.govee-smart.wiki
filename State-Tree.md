@@ -133,5 +133,5 @@ markers are **not** comparable between two files. The file explains all of this 
 |--------------|-------------------------------------------------------------------------|
 | **verified** | Confirmed on real hardware — full per-SKU corrections active.           |
 | **reported** | Community-reported, treated as verified.                                |
-| **seed**     | Beta. Per-SKU corrections only apply when **Enable experimental device support** is on in adapter settings. |
-| **unknown**  | The SKU isn't in the catalogue yet. Export a report in the Diagnostics tab and attach the file to a GitHub issue. |
+| **seed**     | Beta, untested. Turn on **Enable experimental device support** to try the model; where the catalogue carries per-SKU corrections, the toggle applies them. Then export a report in the Expert tab and attach the file to a GitHub issue so the model can be promoted. |
+| **unknown**  | The SKU isn't in the catalogue yet. Export a report in the Expert tab (Diagnostics) and attach the file to a GitHub issue. |
