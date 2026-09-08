@@ -77,10 +77,17 @@ word decides, in both directions; an explicit "offline" from Govee wins even whi
 **That word expires after 30 minutes.** Otherwise a device that reported once in December would still
 read as reachable in November while it sits in a drawer. Two sources renew it: the account push, and
 the 2-minute account list — which since v2.30.0 also runs for installations whose only cloud devices
-are lights.
+are lights. Since v2.33.0 the device's own status push outranks that list for 30 minutes: when a
+light has just reported its state itself, a list that still calls it offline does not turn it grey —
+Govee's list flag is known to lag behind the device.
 
 **Nothing ever reported on the device** — then it counts as not reachable. That is the honest
 answer when there is no evidence, and it is what an unplugged device deserves.
+
+> **Fixed in v2.33.0.** Lights without a local API (reported for the H600D GU10 bulbs, #46) flipped
+> to unreachable a couple of minutes after the Govee app had shown them alive: the bulb pushed its
+> state itself, and Govee's device list still said offline. The list is refreshed every two minutes
+> and its flag lags behind the device; the bulb's own packet now counts for half an hour.
 
 > **Fixed in v2.30.0.** Devices with no local API were shown as unreachable while they controlled
 > perfectly — reported in issues #22, #25 and #26 for five lights, and in #31 and #18 for sensors
@@ -103,7 +110,7 @@ answer when there is no evidence, and it is what an unplugged device deserves.
 Practical consequences:
 - Power-off via remote / app: ~90 s until `info.online` reports `false` (the device stops answering LAN). The LED state itself (`control.power`) flips instantly via MQTT.
 - Recovery after Wi-Fi blip: `info.online` flips back to `true` within ~1 s of the first fresh LAN reply.
-- A device with no local API is reported unreachable once Govee says so, or once 30 minutes pass without any word about it — not because the cloud connection itself went down.
+- A device with no local API is reported unreachable once Govee says so and the device itself has been silent for 30 minutes, or once 30 minutes pass without any word about it — not because the cloud connection itself went down.
 
 ### What happens when the adapter is stopped
 

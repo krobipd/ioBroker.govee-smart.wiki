@@ -80,10 +80,19 @@ Schnittstelle. Govees Wort entscheidet, in beide Richtungen; ein ausdrückliches
 gewinnt auch bei stehender Cloud. **Dieses Wort verfällt nach 30 Minuten.** Sonst würde ein Gerät,
 das im Dezember einmal etwas gemeldet hat, im November noch als erreichbar gelten, während es in
 einer Schublade liegt. Zwei Quellen erneuern es: der Konto-Push und der 2-Minuten-Kontoabruf, der
-seit v2.30.0 auch dann läuft, wenn die einzigen Cloud-Geräte einer Anlage Lampen sind.
+seit v2.30.0 auch dann läuft, wenn die einzigen Cloud-Geräte einer Anlage Lampen sind. Seit v2.33.0
+zählt die eigene Statusmeldung des Geräts 30 Minuten lang mehr als diese Liste: hat eine Lampe ihren
+Zustand gerade selbst gemeldet, macht eine Liste, die sie noch als offline führt, sie nicht grau —
+Govees Listen-Flag hinkt dem Gerät nachweislich hinterher.
 
 **Über das Gerät hat nie jemand etwas gemeldet** — dann gilt es als nicht erreichbar. Das ist die
 ehrliche Antwort ohne Beleg, und sie ist das, was ein ausgestecktes Gerät verdient.
+
+> **Behoben in v2.33.0.** Lampen ohne lokale Schnittstelle (gemeldet für die H600D-GU10-Spots, #46)
+> sprangen wenige Minuten, nachdem die Govee-App sie lebendig gezeigt hatte, auf nicht erreichbar:
+> die Lampe hatte ihren Zustand selbst gemeldet, und Govees Geräteliste sagte weiter offline. Die
+> Liste wird alle zwei Minuten gelesen, ihr Flag hinkt dem Gerät hinterher; das eigene Paket der
+> Lampe zählt jetzt eine halbe Stunde.
 
 > **Behoben in v2.30.0.** Geräte ohne lokale Schnittstelle wurden als nicht erreichbar angezeigt,
 > obwohl sie sich einwandfrei steuern ließen — gemeldet in den Issues #22, #25 und #26 für fünf
@@ -109,7 +118,7 @@ ehrliche Antwort ohne Beleg, und sie ist das, was ein ausgestecktes Gerät verdi
 Praktische Folgen:
 - Lampe per Fernbedienung / App ausgeschaltet: ~90 s bis `info.online` auf `false` springt (das Gerät antwortet nicht mehr auf LAN). Der LED-Zustand selbst (`control.power`) flippt sofort via MQTT.
 - Recovery nach WLAN-Aussetzer: `info.online` springt ~1 s nach der ersten frischen LAN-Antwort zurück auf `true`.
-- Ein Gerät ohne lokale Schnittstelle gilt als nicht erreichbar, sobald Govee das sagt oder 30 Minuten ohne jede Meldung darüber vergehen — nicht deshalb, weil die Cloud-Verbindung selbst wegbricht.
+- Ein Gerät ohne lokale Schnittstelle gilt als nicht erreichbar, sobald Govee das sagt und das Gerät selbst 30 Minuten still war, oder sobald 30 Minuten ohne jede Meldung darüber vergehen — nicht deshalb, weil die Cloud-Verbindung selbst wegbricht.
 
 ### Was beim Stoppen des Adapters passiert
 
