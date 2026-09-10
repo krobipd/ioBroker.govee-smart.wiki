@@ -642,7 +642,7 @@ Klick auf einen Gerätetyp öffnet seine Modelle.
 </details>
 
 <details>
-<summary><b>Luftreiniger</b> · 10 Modelle (✅ 0 · 🟢 0 · ⚪ 10)</summary>
+<summary><b>Luftreiniger</b> · 10 Modelle (✅ 0 · 🟢 1 · ⚪ 9)</summary>
 
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
@@ -652,7 +652,7 @@ Klick auf einen Gerätetyp öffnet seine Modelle.
 | `H7123` | Smart Air Purifier | ⚪ | v2.30.0 |
 | `H7124` | Air Purifier | ⚪ | v2.33.0 |
 | `H7126` | Air Purifier | ⚪ | v2.33.0 |
-| `H7127` | Air Purifier | ⚪ | v2.33.0 |
+| `H7127` | Air Purifier | 🟢 | v2.33.0 |
 | `H7128` | Air Purifier | ⚪ | v2.33.0 |
 | `H7129` | Air Purifier | ⚪ | v2.33.0 |
 | `H712C` | Air Purifier | ⚪ | v2.33.0 |
@@ -766,4 +766,4 @@ direkt nutzbar.
 
 ---
 
-*Diese Seite ist automatisch generiert. 602 Einträge · 2026-09-08*
+*Diese Seite ist automatisch generiert. 602 Einträge · 2026-09-10*

@@ -42,6 +42,8 @@ devices.h61be_1d6f.
 ├── info.online / .type
 ├── control.power / .brightness / .color_rgb / .color_temperature
 ├── control.gradient_toggle          (only for devices that support it)
+├── control.nightlight_toggle        (only for devices with a night light)
+├── control.nightlight_scene         (night-light scene — dropdown, same devices)
 ├── scenes.light_scene               (Govee preset scenes — dropdown)
 ├── scenes.diy_scene                 (your DIY scenes from the Govee Home app)
 ├── scenes.scene_speed               (only when at least one scene supports speed)
@@ -62,7 +64,7 @@ devices.h61be_1d6f.
 devices.h5179_3c1b.
 ├── info.name / .model / .serial / .online
 ├── info.gateway                                          (only for sensors that talk through a Govee gateway — shows the gateway instead of an empty IP field)
-├── control.power / .targetTemperature / .workMode / …    (only what the device exposes)
+├── control.power / .target_temperature / .work_mode / .mode_value / …    (only what the device exposes)
 ├── sensor.temperature / .humidity / .battery / .co2      (only when the device reports them)
 ├── events.lack_water / .ice_full / .body_appeared / …    (only for devices that emit these)
 └── diag.lastExport / .tier                               (same diagnostics channel as lights)

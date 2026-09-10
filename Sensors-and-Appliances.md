@@ -19,13 +19,15 @@ A typical sensor or appliance lands under `devices.<sku>_<id>` with these channe
 ```
 devices.h5179_aabb.
 ├── info.name / .model / .serial / .online
-├── control.power / .targetTemperature / .workMode / …  (only what the device actually exposes)
+├── control.power / .target_temperature / .work_mode / .mode_value / …  (only what the device actually exposes)
 ├── sensor.temperature / .humidity / .battery / .co2   (only when the device reports them)
 ├── events.lack_water / .ice_full / .body_appeared / …  (only when the device sends them)
 └── diag.lastExport / .tier            (self-service diagnostics — export a file and attach it)
 ```
 
 Channels that don't apply to a given device are simply not created — no empty `events/` channel on a thermometer. The full layout for every device type lives on the [State tree](State-Tree) page.
+
+**Mode and level belong together.** An appliance's mode lives in `control.work_mode`, its level in `control.mode_value`. Writing the level is enough — the adapter sends the matching mode along with it. What `mode_value` looks like depends on what the device reports: a dropdown when every level has its own name, a plain number when several modes share the same level numbers (kettles, some fans and humidifiers), and no datapoint at all when the device's modes have no levels. A mode that has no levels of its own — Auto on most air purifiers — is selected through `control.work_mode` directly.
 
 `info.online` reflects what App-API and OpenAPI-MQTT report about the device. From v2.1.0 it tracks both channels — readings keep updating only while `info.online` is `true`. While the adapter itself is stopped, every device is marked offline regardless — see [Behavior](Behavior#what-happens-when-the-adapter-is-stopped).
 

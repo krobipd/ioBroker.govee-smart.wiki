@@ -19,13 +19,15 @@ Ein typischer Sensor oder eine Appliance landet unter `devices.<sku>_<id>` mit d
 ```
 devices.h5179_aabb.
 ├── info.name / .model / .serial / .online
-├── control.power / .targetTemperature / .workMode / …  (nur was das Gerät wirklich bietet)
+├── control.power / .target_temperature / .work_mode / .mode_value / …  (nur was das Gerät wirklich bietet)
 ├── sensor.temperature / .humidity / .battery / .co2   (nur wenn das Gerät sie meldet)
 ├── events.lack_water / .ice_full / .body_appeared / …  (nur wenn das Gerät Events sendet)
 └── diag.lastExport / .tier            (Self-Service-Diagnostik — Bericht als Datei anhängen)
 ```
 
 Channels die für ein Gerät nicht gelten, werden nicht angelegt — kein leerer `events/`-Channel bei einem Thermometer. Den vollständigen Layout-Überblick für alle Gerätetypen findest du auf der [Datenpunkte](Datenpunkte)-Seite.
+
+**Modus und Stufe gehören zusammen.** Der Modus eines Haushaltsgeräts steht in `control.work_mode`, die Stufe in `control.mode_value`. Es genügt, die Stufe zu setzen — den passenden Modus schickt der Adapter mit. Wie `mode_value` aussieht, hängt davon ab, was das Gerät meldet: eine Auswahlliste, wenn jede Stufe einen eigenen Namen hat, eine schlichte Zahl, wenn mehrere Modi dieselben Stufennummern belegen (Wasserkocher, manche Ventilatoren und Befeuchter), und gar kein Datenpunkt, wenn die Modi des Geräts keine Stufen haben. Ein Modus ohne eigene Stufen — bei den meisten Luftreinigern „Auto" — wird direkt über `control.work_mode` geschaltet.
 
 `info.online` spiegelt, was App-API und OpenAPI-MQTT zum Gerät melden. Seit v2.1.0 trackt der State beide Kanäle — Werte werden nur weiterhin aktualisiert solange `info.online = true`. Solange der Adapter selbst gestoppt ist, gilt jedes Gerät unabhängig davon als offline — siehe [Verhalten](Verhalten#was-beim-stoppen-des-adapters-passiert).
 

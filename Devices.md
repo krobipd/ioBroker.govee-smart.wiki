@@ -641,7 +641,7 @@ Click a device type to unfold its models.
 </details>
 
 <details>
-<summary><b>Air purifiers</b> · 10 models (✅ 0 · 🟢 0 · ⚪ 10)</summary>
+<summary><b>Air purifiers</b> · 10 models (✅ 0 · 🟢 1 · ⚪ 9)</summary>
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
@@ -651,7 +651,7 @@ Click a device type to unfold its models.
 | `H7123` | Smart Air Purifier | ⚪ | v2.30.0 |
 | `H7124` | Air Purifier | ⚪ | v2.33.0 |
 | `H7126` | Air Purifier | ⚪ | v2.33.0 |
-| `H7127` | Air Purifier | ⚪ | v2.33.0 |
+| `H7127` | Air Purifier | 🟢 | v2.33.0 |
 | `H7128` | Air Purifier | ⚪ | v2.33.0 |
 | `H7129` | Air Purifier | ⚪ | v2.33.0 |
 | `H712C` | Air Purifier | ⚪ | v2.33.0 |
@@ -765,4 +765,4 @@ experimental toggle.
 
 ---
 
-*This page is auto-generated. 602 entries · 2026-09-08*
+*This page is auto-generated. 602 entries · 2026-09-10*
