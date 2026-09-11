@@ -87,6 +87,13 @@ not turn it grey — Govee's list flag is known to lag behind the device.
 **Nothing ever reported on the device** — then it counts as not reachable. That is the honest
 answer when there is no evidence, and it is what an unplugged device deserves.
 
+> **Fixed in v2.35.2.** Govee's answer to the device-state query for a device it cannot reach
+> carries the values of the *last contact* together with an explicit "offline" — an unplugged light
+> came back as "switched on, brightness 100". Since v2.35.2 only the reachability of such an answer
+> is applied; the values stay what the adapter last learned from the device itself. And since
+> v2.35.1 the start-up query no longer waits behind the loading of the scene libraries — with a
+> dozen lights it arrived seven minutes after the start.
+
 > **Fixed in v2.35.0.** Govee's device-state query — the source of an appliance's filter life,
 > air quality, mode and level, and of a cloud-only light's state at start — was read from the
 > wrong field of Govee's answer since the adapter's first version and never delivered a value

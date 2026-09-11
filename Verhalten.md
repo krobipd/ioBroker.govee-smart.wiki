@@ -91,6 +91,13 @@ nicht grau — Govees Listen-Flag hinkt dem Gerät nachweislich hinterher.
 **Über das Gerät hat nie jemand etwas gemeldet** — dann gilt es als nicht erreichbar. Das ist die
 ehrliche Antwort ohne Beleg, und sie ist das, was ein ausgestecktes Gerät verdient.
 
+> **Behoben in v2.35.2.** Govees Antwort auf die Zustandsabfrage für ein Gerät, das Govee nicht
+> erreicht, trägt die Werte des *letzten Kontakts* zusammen mit einem ausdrücklichen „offline" — eine
+> ausgesteckte Lampe kam als „eingeschaltet, Helligkeit 100" zurück. Seit v2.35.2 wird aus so einer
+> Antwort nur die Erreichbarkeit übernommen; die Werte bleiben, was der Adapter zuletzt vom Gerät
+> selbst erfahren hat. Und seit v2.35.1 wartet die Abfrage beim Start nicht mehr hinter dem Laden der
+> Szenen-Bibliotheken — mit einem Dutzend Lampen kam sie sieben Minuten nach dem Start.
+
 > **Behoben in v2.35.0.** Govees Zustandsabfrage — die Quelle für Filterlebensdauer, Luftqualität,
 > Modus und Stufe eines Haushaltsgeräts und für den Zustand einer Lampe ohne lokale Schnittstelle
 > beim Start — wurde seit der ersten Version des Adapters aus dem falschen Feld der Antwort gelesen
