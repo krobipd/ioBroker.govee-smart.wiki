@@ -766,4 +766,4 @@ direkt nutzbar.
 
 ---
 
-*Diese Seite ist automatisch generiert. 602 Einträge · 2026-09-10*
+*Diese Seite ist automatisch generiert. 602 Einträge*
