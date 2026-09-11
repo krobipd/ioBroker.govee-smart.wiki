@@ -29,7 +29,14 @@ Channels die für ein Gerät nicht gelten, werden nicht angelegt — kein leerer
 
 **Modus und Stufe gehören zusammen.** Der Modus eines Haushaltsgeräts steht in `control.work_mode`, die Stufe in `control.mode_value`. Es genügt, die Stufe zu setzen — den passenden Modus schickt der Adapter mit. Wie `mode_value` aussieht, hängt davon ab, was das Gerät meldet: eine Auswahlliste, wenn jede Stufe einen eigenen Namen hat, eine schlichte Zahl, wenn mehrere Modi dieselben Stufennummern belegen (Wasserkocher, manche Ventilatoren und Befeuchter), und gar kein Datenpunkt, wenn die Modi des Geräts keine Stufen haben. Ein Modus ohne eigene Stufen — bei den meisten Luftreinigern „Auto" — wird direkt über `control.work_mode` geschaltet.
 
-`info.online` spiegelt, was App-API und OpenAPI-MQTT zum Gerät melden. Seit v2.1.0 trackt der State beide Kanäle — Werte werden nur weiterhin aktualisiert solange `info.online = true`. Solange der Adapter selbst gestoppt ist, gilt jedes Gerät unabhängig davon als offline — siehe [Verhalten](Verhalten#was-beim-stoppen-des-adapters-passiert).
+Seit v2.35.0 folgen die Werte eines Haushaltsgeräts der eigenen Statusmeldung des Geräts: der
+Luftreiniger H7127 schickt Modus, Stufe und Filterlebensdauer bei jeder Änderung — aus der App, aus
+ioBroker oder am Gerät selbst — und der Adapter dekodiert diese Meldung, statt die Cloud zu fragen.
+Die Cloud wird einmal beim Start gefragt, für die Werte, die das Gerät noch nicht gemeldet hat
+(darunter die Luftqualität, bis ein Bericht sie sich ändern zeigt). Andere Haushaltsgeräte bekommen
+das, sobald ein Diagnosebericht ihre Meldungen zeigt.
+
+`info.online` spiegelt, was Govee zum Gerät meldet — die Kontoliste, die Zustandsabfrage beim Start, Cloud-Ereignisse und die eigene Statusmeldung des Geräts. Seit v2.1.0 trackt der State beide Kanäle — Werte werden nur weiterhin aktualisiert solange `info.online = true`. Solange der Adapter selbst gestoppt ist, gilt jedes Gerät unabhängig davon als offline — siehe [Verhalten](Verhalten#was-beim-stoppen-des-adapters-passiert).
 
 ## Wie Updates ankommen
 
@@ -38,6 +45,7 @@ Channels die für ein Gerät nicht gelten, werden nicht angelegt — kein leerer
 | **App-API-Poll** | alle 2 Minuten | H5179 Thermometer Temperatur/Luftfeuchtigkeit/Batterie |
 | **OpenAPI-MQTT-Push** | sofort wenn verbunden | "kein Wasser im Tank"-Event vom Luftbefeuchter |
 | **Cloud-REST-Poll** | bei Bedarf (Fallback beim Schreiben) | Ziel-Temperatur an ein Heizgerät senden |
+| **Statusmeldung des Geräts** (Konto-Login) | sofort, bei jeder Änderung — je Modell dekodiert, H7127 seit v2.35.0 | Modus, Stufe und Filterlebensdauer eines Luftreinigers |
 
 Der 2-Minuten-Takt der App-API ist fix. Wer schnellere Sensor-Updates will: OpenAPI-MQTT liefert Events — aber Govee pusht nur bei *Änderung*, nicht periodisch.
 

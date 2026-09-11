@@ -79,14 +79,28 @@ Messwert des Geräts.
 Schnittstelle. Govees Wort entscheidet, in beide Richtungen; ein ausdrückliches „offline" von Govee
 gewinnt auch bei stehender Cloud. **Dieses Wort verfällt nach 30 Minuten.** Sonst würde ein Gerät,
 das im Dezember einmal etwas gemeldet hat, im November noch als erreichbar gelten, während es in
-einer Schublade liegt. Zwei Quellen erneuern es: der Konto-Push und der 2-Minuten-Kontoabruf, der
-seit v2.30.0 auch dann läuft, wenn die einzigen Cloud-Geräte einer Anlage Lampen sind. Seit v2.33.0
-zählt die eigene Statusmeldung des Geräts 30 Minuten lang mehr als diese Liste: hat eine Lampe ihren
-Zustand gerade selbst gemeldet, macht eine Liste, die sie noch als offline führt, sie nicht grau —
-Govees Listen-Flag hinkt dem Gerät nachweislich hinterher.
+einer Schublade liegt. Drei Quellen erneuern es: der Konto-Push, der 2-Minuten-Kontoabruf — der seit
+v2.30.0 auch dann läuft, wenn die einzigen Cloud-Geräte einer Anlage Lampen sind — und, für eine
+Lampe ohne lokale Schnittstelle auf einer Anlage nur mit API-Key (ohne Konto-Login), eine Abfrage
+von Govees Gerätezustand alle 20 Minuten (seit v2.32.0; eine Antwort bekam sie erstmals in v2.35.0).
+Haushaltsgeräte und Sensoren sind nie Teil dieser Abfrage — siehe die v2.35.0-Notiz unten. Seit
+v2.33.0 zählt die eigene Statusmeldung des Geräts 30 Minuten lang mehr als diese Liste: hat eine
+Lampe ihren Zustand gerade selbst gemeldet, macht eine Liste, die sie noch als offline führt, sie
+nicht grau — Govees Listen-Flag hinkt dem Gerät nachweislich hinterher.
 
 **Über das Gerät hat nie jemand etwas gemeldet** — dann gilt es als nicht erreichbar. Das ist die
 ehrliche Antwort ohne Beleg, und sie ist das, was ein ausgestecktes Gerät verdient.
+
+> **Behoben in v2.35.0.** Govees Zustandsabfrage — die Quelle für Filterlebensdauer, Luftqualität,
+> Modus und Stufe eines Haushaltsgeräts und für den Zustand einer Lampe ohne lokale Schnittstelle
+> beim Start — wurde seit der ersten Version des Adapters aus dem falschen Feld der Antwort gelesen
+> und hat nie einen Wert geliefert (#47). Zwei Folgen für die Erreichbarkeit: eine Lampe ohne lokale
+> Schnittstelle auf einer Anlage nur mit API-Key wird jetzt wirklich von der oben beschriebenen
+> 20-Minuten-Prüfung erneuert, und Haushaltsgeräte sind aus dieser Prüfung ganz herausgenommen — sie
+> würde 72 der 90 Cloud-Aufrufe verbrauchen, die Govee einem Haushaltsgerät am Tag erlaubt, und die
+> sind für deine Befehle da. Das `info.online` eines Haushaltsgeräts kommt daher aus Govees
+> Kontoliste, aus der eigenen Statusmeldung des Geräts (30 Minuten, siehe v2.33.0) und aus der
+> Abfrage beim Start.
 
 > **Behoben in v2.33.0.** Lampen ohne lokale Schnittstelle (gemeldet für die H600D-GU10-Spots, #46)
 > sprangen wenige Minuten, nachdem die Govee-App sie lebendig gezeigt hatte, auf nicht erreichbar:

@@ -29,7 +29,13 @@ Channels that don't apply to a given device are simply not created — no empty 
 
 **Mode and level belong together.** An appliance's mode lives in `control.work_mode`, its level in `control.mode_value`. Writing the level is enough — the adapter sends the matching mode along with it. What `mode_value` looks like depends on what the device reports: a dropdown when every level has its own name, a plain number when several modes share the same level numbers (kettles, some fans and humidifiers), and no datapoint at all when the device's modes have no levels. A mode that has no levels of its own — Auto on most air purifiers — is selected through `control.work_mode` directly.
 
-`info.online` reflects what App-API and OpenAPI-MQTT report about the device. From v2.1.0 it tracks both channels — readings keep updating only while `info.online` is `true`. While the adapter itself is stopped, every device is marked offline regardless — see [Behavior](Behavior#what-happens-when-the-adapter-is-stopped).
+Since v2.35.0 an appliance's values follow the device's own status report: the H7127 air purifier
+sends its mode, level and filter life with every change — from the app, from ioBroker or from the
+device itself — and the adapter decodes that report instead of asking the cloud. The cloud is asked
+once at start, for the values the device has not reported yet (air quality among them, until a report
+shows it changing). Other appliance models get this as soon as a diagnostics report shows their frames.
+
+`info.online` reflects what Govee reports about the device — the account list, the device-state query at start, cloud events and the device's own status push. From v2.1.0 it tracks both channels — readings keep updating only while `info.online` is `true`. While the adapter itself is stopped, every device is marked offline regardless — see [Behavior](Behavior#what-happens-when-the-adapter-is-stopped).
 
 ## How updates arrive
 
@@ -38,6 +44,7 @@ Channels that don't apply to a given device are simply not created — no empty 
 | **App API poll** | every 2 minutes | H5179 thermometer temperature/humidity/battery |
 | **OpenAPI MQTT push** | instant when connected | "no water in tank" event from a humidifier |
 | **Cloud REST poll** | on demand (state-write fallback) | sending a heater target-temperature command |
+| **Device status push** (account login) | instant, on every change — decoded per model, H7127 since v2.35.0 | an air purifier's mode, level and filter life |
 
 The two-minute App-API poll is fixed. If you want faster sensor updates, OpenAPI MQTT delivers events — but Govee only pushes events for *change* of state, not periodic readings.
 

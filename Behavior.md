@@ -74,15 +74,28 @@ positive evidence stays the device's own fresh reading.
 
 **A device Govee itself reports on** — sensors, appliances, and lights without a local API. Govee's
 word decides, in both directions; an explicit "offline" from Govee wins even while the cloud is up.
-**That word expires after 30 minutes.** Otherwise a device that reported once in December would still
-read as reachable in November while it sits in a drawer. Two sources renew it: the account push, and
-the 2-minute account list — which since v2.30.0 also runs for installations whose only cloud devices
-are lights. Since v2.33.0 the device's own status push outranks that list for 30 minutes: when a
-light has just reported its state itself, a list that still calls it offline does not turn it grey —
-Govee's list flag is known to lag behind the device.
+**That word expires after 30 minutes.** Otherwise a device that reported once in December would
+still read as reachable in November while it sits in a drawer. Three sources renew it: the account
+push, the 2-minute account list — which since v2.30.0 also runs for installations whose only cloud
+devices are lights — and, for a light without a local API on an installation that has only an API
+key (no account login), a query of Govee's device state every 20 minutes (since v2.32.0; it received
+an answer for the first time in v2.35.0). Appliances and sensors are never part of that query — see
+the v2.35.0 note below. Since v2.33.0 the device's own status push outranks that list for 30
+minutes: when a light has just reported its state itself, a list that still calls it offline does
+not turn it grey — Govee's list flag is known to lag behind the device.
 
 **Nothing ever reported on the device** — then it counts as not reachable. That is the honest
 answer when there is no evidence, and it is what an unplugged device deserves.
+
+> **Fixed in v2.35.0.** Govee's device-state query — the source of an appliance's filter life,
+> air quality, mode and level, and of a cloud-only light's state at start — was read from the
+> wrong field of Govee's answer since the adapter's first version and never delivered a value
+> (#47). Two consequences for reachability: a light without a local API on an installation with
+> only an API key is now really renewed by the 20-minute check described above, and appliances are
+> no longer part of that check at all — it would spend 72 of the 90 cloud calls Govee allows an
+> appliance per day, and those calls are for your commands. An appliance's `info.online` therefore
+> comes from Govee's account list, from the device's own status push (30 minutes, see v2.33.0) and
+> from the query at start.
 
 > **Fixed in v2.33.0.** Lights without a local API (reported for the H600D GU10 bulbs, #46) flipped
 > to unreachable a couple of minutes after the Govee app had shown them alive: the bulb pushed its
