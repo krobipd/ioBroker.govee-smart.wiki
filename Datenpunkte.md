@@ -42,6 +42,7 @@ devices.h61be_1d6f.
 ├── info.online / .type
 ├── control.power / .brightness / .color_rgb / .color_temperature
 ├── control.gradient_toggle          (nur wenn das Gerät es kann)
+├── control.dream_view_toggle        (nur bei Geräten mit Govees DreamView)
 ├── control.nightlight_toggle        (nur bei Geräten mit Nachtlicht)
 ├── control.nightlight_scene         (Nachtlicht-Szene — Dropdown, dieselben Geräte)
 ├── scenes.light_scene               (Govee-Preset-Szenen — Dropdown)
@@ -64,9 +65,11 @@ devices.h61be_1d6f.
 devices.h5179_3c1b.
 ├── info.name / .model / .serial / .online
 ├── info.gateway                                          (nur bei Sensoren über ein Govee-Gateway — zeigt das Gateway statt eines leeren IP-Feldes)
-├── control.power / .target_temperature / .work_mode / .mode_value / …    (nur was das Gerät freigibt)
+├── control.power / .target_temperature / .humidity / .work_mode / .mode_value / …   (nur was das Gerät freigibt)
+├── control.oscillation_toggle                            (Ventilatoren, die schwenken können)
 ├── sensor.temperature / .humidity / .battery / .co2      (nur wenn das Gerät sie meldet)
-├── events.lack_water / .ice_full / .body_appeared / …    (nur wenn das Gerät solche sendet)
+├── sensor.air_quality / .filter_life_time                (Luftreiniger)
+├── events.lack_water_event / .ice_full_event / .body_appeared_event / …   (nur wenn das Gerät solche sendet)
 └── diag.lastExport / .tier                               (gleicher Diagnostik-Kanal wie bei Lights)
 ```
 
