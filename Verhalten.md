@@ -232,17 +232,9 @@ Govee limitiert die Cloud-API auf **10 Calls/Minute/Gerät** und **10 000/Tag**.
 
 Häufigster Auslöser: `devices.<sku_shortid>.snapshots.refresh_cloud` mehrfach auf `true` setzen — das holt Geräteliste plus ein paar Bibliotheken neu, ~5–7 Cloud-Calls pro Klick. Seit v2.7.0 hängt der Refresh-Button *pro Gerät* unter dessen `snapshots/`-Channel — den alten globalen `info.refresh_cloud_data` gibt es nicht mehr. Bei erreichtem Tageslimit bis zum nächsten Tag warten.
 
-### App-Version-Drift (`info.appVersionDrift`)
+### App-Version
 
-Die undokumentierten App-API-Endpoints des Adapters (Szenen-/Musik-/DIY-Bibliotheken) brauchen einen aktuellen `GOVEE_APP_VERSION`-Header — Govee rollt gelegentlich eine neue App aus und beginnt einige Wochen später ältere Header abzulehnen. Der Adapter prüft täglich den iOS App Store und schreibt einen von drei Werten in `info.appVersionDrift`:
-
-| Wert | Bedeutung |
-|---|---|
-| `current (live=X, local=X)` | Adapter-Konstante stimmt mit der aktuellen App überein — nichts zu tun. |
-| `minor drift (live=X, local=Y)` | App-Store ist 1-2 Minor-Versionen voraus — Endpoints funktionieren noch. |
-| `STALE (live=X, local=Y) — bump GOVEE_APP_VERSION` | App-Store ist mehr als 2 Minor-Versionen voraus — GitHub-Issue aufmachen oder neues Adapter-Release. |
-
-Wenn du nicht der Adapter-Autor bist: dieser State ist nur Information — bei `STALE` ein Issue aufmachen, der Bump kommt im nächsten Release mit.
+Die undokumentierten App-API-Endpoints des Adapters (Szenen-/Musik-/DIY-Bibliotheken) brauchen eine aktuelle Govee-App-Version in ihren Headern — Govee rollt gelegentlich eine neue App aus und beginnt einige Wochen später ältere Header abzulehnen. Der Adapter schlägt die aktuelle Version beim Start und einmal täglich im iOS App Store nach und verwendet sie sofort; die im Adapter mitgelieferte Version ist nur der Rückfall, solange die Abfrage noch nicht geantwortet hat. Es gibt nichts einzustellen und keinen Datenpunkt dafür — eine fehlgeschlagene Abfrage ist eine Debug-Logzeile, der Adapter behält die zuletzt bekannte Version.
 
 ### Falsche Farbtemperatur-Bereiche oder kaputte Metadaten
 

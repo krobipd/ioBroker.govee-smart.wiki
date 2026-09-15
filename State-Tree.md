@@ -17,8 +17,6 @@ govee-smart.0.
 ├── info.devicesAllOnline            (true only while every known device is reachable)
 ├── info.verificationPending         (true while Govee is waiting for a verification code)
 ├── info.manualSyncDevices         (button — write `true` to pull a fresh device list from Govee)
-├── info.wizardStatus                (text status of the segment-detection wizard while it runs)
-├── info.appVersionDrift             (live Govee-app version vs. adapter constant: "current" / "minor drift" / "STALE")
 ├── devices.<sku_shortid>.…          (one folder per device, see below)
 └── groups.…                         (Govee Home app groups, only when MQTT credentials are present)
 ```
@@ -110,11 +108,12 @@ Each device has its own `diag/` subtree:
 | `diag.lastExport`   | string   | When the most recent report was taken (ISO timestamp, UTC).                                            |
 | `diag.tier`         | string   | Whether your model is `verified` / `reported` / `seed` / `unknown` (see table below).                  |
 
-**Since v2.29.0 the report is a file, not a datapoint**, and since v2.31.0 the adapter's **Expert**
-tab is the only way to ask for one: press **Diagnostics**, pick the device, press the button, and
-your browser saves the file. Then attach that file to a GitHub issue; the issue forms ask for
-exactly it. The reports also live in the instance's file storage (`govee-smart.<n>.diagnostics`) if
-you prefer the admin file browser, where the newest three per device are kept.
+**Since v2.29.0 the report is a download, not a datapoint**, and since v2.31.0 the adapter's
+**Expert** tab is the only way to ask for one: press **Diagnostics**, pick the device, press the
+button, and your browser saves the file. Then attach that file to a GitHub issue; the issue forms
+ask for exactly it. Nothing is kept in the instance: since v2.37.0 the adapter stores no copy of a
+report (v2.29.0–v2.36.0 also wrote each one into a `diagnostics` folder at the top of the object
+tree; that folder and its files are removed at the first start of v2.37.0).
 
 The per-device `diag.export` button is gone in v2.31.0 — it was the long way round to the same file
 (flip a state, then go find it), and it could only report a failure to the log. Upgraded

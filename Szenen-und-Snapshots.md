@@ -77,7 +77,7 @@ Diese "aktuellen Zustand speichern"-Buttons in der Govee Home App? Genau die lan
 
 Lokale Snapshots werden von *diesem Adapter* erstellt und verwaltet. Sie liegen auf deinem ioBroker-Server und sind unabhängig von der Govee Cloud.
 
-**Im `iob backup` / BackItUp enthalten (seit v2.11.0).** Lokale Snapshots werden als `meta.user`-Object an der Adapter-Instanz gehalten (`govee-smart.0.snapshots`), das normale ioBroker-Backup (`iob backup`) und BackItUp packen sie also mit ein — und legen sie beim Restore wieder zurück. Ältere Versionen legten sie unter `iobroker-data/govee-smart.0/snapshots/` ab, was ausserhalb des Backup-Scope lag; das v2.11.0-Upgrade migriert vorhandene Files automatisch beim ersten Start (Log-Zeile `Migrating N local snapshots ...`).
+**Beim Gerät gespeichert, im `iob backup` / BackItUp enthalten.** Seit v2.37.0 liegen die lokalen Snapshots eines Geräts an seinem eigenen Geräte-Objekt (`govee-smart.0.devices.<sku_shortid>`, Feld `native.localSnapshots`) — wohin das Gerät geht, gehen seine Snapshots mit, und das normale ioBroker-Backup (`iob backup`) wie BackItUp packen sie mit jedem anderen Objekt ein. v2.11.0–v2.36.0 hielten sie als Dateien in einem Ordner `snapshots` ganz oben im Objektbaum, Versionen vor v2.11.0 unter `iobroker-data/govee-smart.0/snapshots/` ausserhalb des Backup-Scope; der erste Start von v2.37.0 holt, was an beiden Orten liegt, an die Geräte-Objekte und entfernt den Ordner (Log-Zeile `Local snapshots moved into their device objects ...`).
 
 **Vier Datenpunkte arbeiten zusammen:**
 

@@ -17,8 +17,6 @@ govee-smart.0.
 ├── info.devicesAllOnline            (true nur, solange jedes bekannte Gerät erreichbar ist)
 ├── info.verificationPending         (true, solange Govee auf einen Bestätigungscode wartet)
 ├── info.manualSyncDevices         (Schalter — `true` schreiben holt die Geräteliste frisch von Govee)
-├── info.wizardStatus                (Text-Status des Segment-Erkennungs-Wizard während er läuft)
-├── info.appVersionDrift             (Live-Govee-App-Version vs. Adapter-Konstante: „current" / „minor drift" / „STALE")
 ├── devices.<sku_shortid>.…          (ein Ordner pro Gerät, siehe unten)
 └── groups.…                         (Gruppen aus der Govee Home App, nur mit MQTT-Credentials)
 ```
@@ -110,11 +108,12 @@ Jedes Gerät hat einen eigenen `diag/`-Unterbaum:
 | `diag.lastExport`   | String   | Wann der letzte Bericht erzeugt wurde (ISO-Zeitstempel, UTC).                                        |
 | `diag.tier`         | String   | Ob dein Modell `verified` / `reported` / `seed` / `unknown` ist (Tabelle unten).                     |
 
-**Seit v2.29.0 ist der Bericht eine Datei, kein Datenpunkt**, und seit v2.31.0 führt nur noch der
+**Seit v2.29.0 ist der Bericht ein Download, kein Datenpunkt**, und seit v2.31.0 führt nur noch der
 Reiter **Experte** dorthin: auf **Diagnose** drücken, Gerät wählen, Knopf drücken — der Browser legt
 die Datei ab. Diese Datei dann an ein GitHub-Issue anhängen; die Issue-Formulare fragen genau danach.
-Die Berichte liegen zusätzlich in der Dateiablage der Instanz (`govee-smart.<n>.diagnostics`), falls
-du lieber den Admin-Dateibrowser nutzt — dort bleiben die neuesten drei je Gerät.
+In der Instanz bleibt nichts liegen: seit v2.37.0 speichert der Adapter keine Kopie eines Berichts
+(v2.29.0–v2.36.0 schrieben jeden zusätzlich in einen Ordner `diagnostics` ganz oben im Objektbaum;
+dieser Ordner samt Dateien wird beim ersten Start von v2.37.0 entfernt).
 
 Den Knopf `diag.export` je Gerät gibt es seit v2.31.0 nicht mehr — er war der Umweg zur selben Datei
 (Zustand umschalten, dann die Datei suchen) und konnte einen Fehlschlag nur ins Log melden.

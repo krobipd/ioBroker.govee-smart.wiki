@@ -223,17 +223,9 @@ Govee limits the Cloud API to **10 calls/minute/device** and **10 000/day**. If 
 
 Writing `true` to `devices.<sku_shortid>.snapshots.refresh_cloud` repeatedly is the most common trigger — that re-pulls the device list and a couple of libraries, ~5–7 Cloud calls per click. Since v2.7.0 the refresh button lives *per device* (under each `snapshots/` channel) — there is no global `info.refresh_cloud_data` anymore. Hold off until the next day if the day-limit hit.
 
-### App-version drift (`info.appVersionDrift`)
+### App version
 
-The adapter's undocumented App-API endpoints (scene/music/DIY libraries) need a current `GOVEE_APP_VERSION` header — Govee occasionally rolls out a new app and starts rejecting older headers a few weeks later. The adapter polls the iOS App Store once a day and writes one of three values into `info.appVersionDrift`:
-
-| Value | Meaning |
-|---|---|
-| `current (live=X, local=X)` | Adapter constant matches the latest released app — nothing to do. |
-| `minor drift (live=X, local=Y)` | App-Store is one or two minor versions ahead — endpoints still work for now. |
-| `STALE (live=X, local=Y) — bump GOVEE_APP_VERSION` | App-Store is more than two minor versions ahead — open a GitHub issue or release a new adapter version. |
-
-If you're not the adapter author, this state is information-only: open an issue with the `STALE` value and the bump goes into the next release.
+The adapter's undocumented App-API endpoints (scene/music/DIY libraries) need a current Govee app version in their headers — Govee occasionally rolls out a new app and starts rejecting older headers a few weeks later. The adapter looks the current version up in the iOS App Store at start and once a day and uses it right away; the version bundled with the adapter is only the fallback while the lookup has not answered. There is nothing to configure and no datapoint for it — a failed lookup is a debug-level log line, and the adapter keeps the last version it knew.
 
 ### Wrong color temperature range or broken metadata
 

@@ -44,7 +44,7 @@ If you want to measure *right now*, or if you have a **cut strip with gaps**, us
 4. Repeat per segment. The wizard measures the real length and spots gaps automatically.
 5. Done — everything is written to the state tree and persisted.
 
-`info.wizardStatus` shows the current text for the running session ("Segment 7 — visible? / dark? / end of strip?"). Empty when no wizard is running.
+The running session's question ("Segment 7 — visible? / dark? / end of strip?") is shown in the wizard card itself; there is no datapoint for it.
 
 The session aborts itself after 5 minutes of inactivity and restores the previous colors.
 
