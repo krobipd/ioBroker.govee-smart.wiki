@@ -105,6 +105,8 @@ Bei mehreren Netzwerk-Interfaces (WLAN *und* LAN, oder mehrere VLANs) lauscht de
 
 Alle Ports sind vom Govee-LAN-Protokoll vorgegeben und können nicht geändert werden. Wenn dein ioBroker-Server hinter einer Firewall oder in einem separaten VLAN steht, muss UDP-Traffic auf diesen Ports deine Govee-Geräte erreichen können.
 
+Seit 2.37.0 zeigen die Einstellungen den eingehenden Port 4002 als schreibgeschütztes Feld: die Portprüfung der Admin warnt, wenn ein anderer Adapter auf demselben Host ihn schon belegt, und eine zweite Instanz dieses Adapters kann ihn nicht teilen.
+
 ## Experimentelle Geräte-Unterstützung
 
 Viele Govee-SKUs sind in `devices.json` eingetragen, aber kein Tester hat sie bisher bestätigt — sie zeigen ⚪ auf der [Geräte](Geraete)-Seite. Mit der Checkbox **"Experimentelle Geräte-Unterstützung aktivieren"** in den Adapter-Einstellungen werden für diese Geräte die SKU-spezifischen Quirk-Korrekturen scharf geschaltet (z.B. Farbtemperatur-Bereiche). Die Geräte selbst tauchen unabhängig vom Schalter im State-Tree auf — der Schalter steuert nur, ob bekannte Korrekturen greifen.

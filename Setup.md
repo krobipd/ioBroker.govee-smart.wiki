@@ -105,6 +105,8 @@ If you have multiple network interfaces (Wi-Fi *and* Ethernet, or multiple VLANs
 
 All ports are fixed by the Govee LAN protocol and cannot be changed. If your ioBroker server sits behind a firewall or in a separate VLAN, make sure UDP traffic on these ports can reach your Govee devices.
 
+Since 2.37.0 the settings show the inbound port 4002 as a read-only field: the admin's port check warns you when another adapter on the same host already uses it, and a second instance of this adapter cannot share it.
+
 ## Experimental device support
 
 Many Govee SKUs are documented in `devices.json` but no tester has confirmed them yet — they show ⚪ on the [Devices](Devices) page. Flip the **"Enable experimental device support"** checkbox in the adapter config to activate their per-SKU quirk corrections (e.g. color-temperature range overrides). The devices themselves are always exposed, regardless of the toggle — the toggle only controls whether known quirk corrections kick in.
