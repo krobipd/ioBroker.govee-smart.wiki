@@ -21,7 +21,7 @@ govee-smart.0.
 └── groups.…                         (Gruppen aus der Govee Home App, nur mit MQTT-Credentials)
 ```
 
-`<sku_shortid>` ist der Govee-Produktcode plus die letzten vier Hex-Zeichen der Geräte-ID, z.B. `h61be_1d6f`. Ordner-IDs sind stabil; Umbenennungen in der Govee-App ändern nur `info.name`.
+`<sku_shortid>` ist der Govee-Produktcode plus die letzten vier Hex-Zeichen der Geräte-ID, z.B. `h61be_1d6f`. Ordner-IDs sind stabil; eine Umbenennung in der Govee-App ändert den Anzeigenamen des Geräts — `info.name` und das Geräteobjekt selbst — nie die Ordner-ID. Seit v2.38.0 erreicht das auch ein Gerät, das schon da ist: der App-Name ist der Name, den der Adapter für das Gerät führt, deshalb wird eine Umbenennung im ioBroker-Objektbaum beim nächsten Start zurückgesetzt. Umbenannt wird in der Govee-Home-App — oder per Alias unter `0_userdata`.
 
 ### Die drei Summen-Datenpunkte
 

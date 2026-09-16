@@ -21,7 +21,7 @@ govee-smart.0.
 └── groups.…                         (Govee Home app groups, only when MQTT credentials are present)
 ```
 
-`<sku_shortid>` is the Govee product code plus the last four hex characters of the device id, e.g. `h61be_1d6f`. Folder ids are stable; renames in the Govee Home app only update `info.name`.
+`<sku_shortid>` is the Govee product code plus the last four hex characters of the device id, e.g. `h61be_1d6f`. Folder ids are stable; a rename in the Govee Home app changes the display name of the device — `info.name` and the device object itself — never the folder id. Since v2.38.0 that also reaches a device you already have: the app name is the adapter's name for the device, so renaming the device in the ioBroker object tree is reset at the next start. Rename it in the Govee Home app, or give the datapoint an alias under `0_userdata`.
 
 ### The three summary datapoints
 
