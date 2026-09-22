@@ -124,9 +124,10 @@ role, recent activity, what your last commands actually did, the last responses 
 (including errors), and which ioBroker this is running on. It is written so that one attached file
 is enough to track a problem down or add a new model — nobody needs access to your ioBroker.
 
-**It is pseudonymised.** IP addresses, mail addresses and device names are replaced by stable
-markers (`address-local-1`, `device-1`, …) and device ids shortened to their last four characters —
-the same four the object tree uses as a folder name. Credentials are removed entirely, not marked.
+**It is pseudonymised.** IP addresses, mail addresses, device names and Wi-Fi network names are
+replaced by stable markers (`address-local-1`, `device-1`, `wifi-1`, …) and device and group ids
+shortened to their last four characters — the same four the object tree uses as a folder name.
+Credentials are removed entirely, not marked.
 The same real value always maps to the same marker *inside one file*, so the report stays followable;
 markers are **not** comparable between two files. The file explains all of this in its own header.
 

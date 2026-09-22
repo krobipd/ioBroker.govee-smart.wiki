@@ -125,10 +125,10 @@ Govee (auch Fehler) und auf welchem ioBroker das läuft. So gebaut, dass eine an
 reicht, um ein Problem zu finden oder ein neues Modell einzupflegen — niemand braucht Zugriff auf
 dein ioBroker.
 
-**Er ist anonymisiert.** Adressen, E-Mail-Adressen und Gerätenamen werden durch gleichbleibende
-Marken ersetzt (`address-local-1`, `device-1`, …), Gerätekennungen auf die letzten vier Zeichen
-gekürzt — dieselben vier, die im Objektbaum den Ordnernamen bilden. Zugangsdaten werden ganz
-entfernt, nicht markiert. Derselbe echte Wert bekommt *innerhalb einer Datei* immer dieselbe Marke,
+**Er ist anonymisiert.** Adressen, E-Mail-Adressen, Gerätenamen und WLAN-Namen werden durch
+gleichbleibende Marken ersetzt (`address-local-1`, `device-1`, `wifi-1`, …), Geräte- und
+Gruppenkennungen auf die letzten vier Zeichen gekürzt — dieselben vier, die im Objektbaum den
+Ordnernamen bilden. Zugangsdaten werden ganz entfernt, nicht markiert. Derselbe echte Wert bekommt *innerhalb einer Datei* immer dieselbe Marke,
 der Bericht bleibt also nachvollziehbar; zwischen zwei Dateien sind die Marken **nicht** vergleichbar.
 Die Datei erklärt das alles in ihrem eigenen Kopf.
 

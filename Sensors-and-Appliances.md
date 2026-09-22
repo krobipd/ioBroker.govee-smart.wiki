@@ -73,7 +73,7 @@ Two info states tell you what is currently working:
 ## My device shows up but the values look wrong
 
 1. Open the adapter's **Expert** tab, press **Diagnostics**, pick the device and press the button — your browser saves a report file. (A copy also waits in the instance's file storage.)
-2. Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), **attach the file**, describe the symptom. The report is pseudonymised — addresses and device names are replaced by markers, credentials are removed.
+2. Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), **attach the file**, describe the symptom. The report is pseudonymised — addresses, device names and Wi-Fi network names are replaced by markers, credentials are removed.
 3. If a quirk fix lands in `devices.json`, the next adapter release activates it for everyone.
 
 For SKUs that show ⚪ on the [Devices](Devices) page, also flip the **"Enable experimental device support"** checkbox in the adapter config — that activates per-SKU corrections for unconfirmed models.

@@ -75,7 +75,7 @@ Zwei Info-States zeigen was gerade läuft:
 ## Mein Gerät erscheint, aber die Werte sehen falsch aus
 
 1. Im Adapter den Reiter **Experte** öffnen, auf **Diagnose** drücken, Gerät wählen und den Knopf drücken — der Browser legt eine Berichtsdatei ab. (Eine Kopie wartet zusätzlich in der Dateiablage der Instanz.)
-2. [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) öffnen, **die Datei anhängen**, Symptom beschreiben. Der Bericht ist anonymisiert — Adressen und Gerätenamen sind durch Marken ersetzt, Zugangsdaten entfernt.
+2. [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) öffnen, **die Datei anhängen**, Symptom beschreiben. Der Bericht ist anonymisiert — Adressen, Gerätenamen und WLAN-Namen sind durch Marken ersetzt, Zugangsdaten entfernt.
 3. Falls ein Quirk-Fix in `devices.json` landet, schaltet das nächste Adapter-Release ihn für alle scharf.
 
 Bei SKUs die auf der [Geräte](Geraete)-Seite ⚪ zeigen, zusätzlich die Checkbox **"Experimentelle Geräte-Unterstützung aktivieren"** in den Adapter-Einstellungen anhaken — damit greifen die SKU-spezifischen Korrekturen für ungeprüfte Modelle.
