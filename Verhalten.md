@@ -91,6 +91,16 @@ nicht grau — Govees Listen-Flag hinkt dem Gerät nachweislich hinterher.
 **Über das Gerät hat nie jemand etwas gemeldet** — dann gilt es als nicht erreichbar. Das ist die
 ehrliche Antwort ohne Beleg, und sie ist das, was ein ausgestecktes Gerät verdient.
 
+> **Neu in v2.39.0 — der Adapter fragt das Gerät selbst.** Govees Kontoliste sagte in jedem je an ein
+> Issue gehängten Diagnosebericht „offline" für jedes WLAN-Licht und Haushaltsgerät (81 von 81
+> Abrufen), während die Geräte Befehle ausführten — ein Luftreiniger oder eine Birne ohne lokale
+> Schnittstelle galt darum als nicht erreichbar, außer eine halbe Stunde nach einem Schaltvorgang
+> oder nachdem die Govee-App sie angestupst hatte (#47). Seit v2.39.0 tut der Adapter, was die App
+> beim Öffnen tut: über die Kontoverbindung fragt er ein Gerät, dessen eigene Stimme zehn Minuten
+> still war, nach seinem Status. Ein Gerät, das da ist, antwortet binnen einer Sekunde — die Antwort
+> ist seine eigene Meldung und hält es erreichbar; ein ausgestecktes Gerät schweigt und wird nach den
+> 30 Minuten grau. Braucht das Govee-Konto (E-Mail + Passwort); nichts einzustellen.
+
 > **Behoben in v2.35.2.** Govees Antwort auf die Zustandsabfrage für ein Gerät, das Govee nicht
 > erreicht, trägt die Werte des *letzten Kontakts* zusammen mit einem ausdrücklichen „offline" — eine
 > ausgesteckte Lampe kam als „eingeschaltet, Helligkeit 100" zurück. Seit v2.35.2 wird aus so einer
@@ -152,8 +162,8 @@ Beim Stoppen oder Neustarten der Instanz gehen alle Geräte auf `info.online = f
 | | LAN (UDP) | Cloud REST |
 |---|---|---|
 | Latenz pro Befehl | ~50 ms | 5–10 Sekunden |
-| Rate-Limit | keins | 10 pro Minute pro Gerät |
-| Tages-Limit | keins | 10 000 Aufrufe |
+| Rate-Limit | keins | je Gerät: 30 Zustands-/Szenenabrufe pro Minute, 2 Befehle pro Sekunde (Schübe von 6); je Konto: 30 Gerätelisten-Abrufe pro Minute, 12 Befehle pro Sekunde (Schübe von 80) — Govees v2-Zahlen, der Adapter bleibt darunter |
+| Tages-Limit | keins | für die v2-API keins dokumentiert — der Adapter führt einen Sicherheitszähler |
 | Status-Feedback | sofort (MQTT-Push) | fire-and-forget |
 
 Der Adapter wählt immer LAN wenn verfügbar. Cloud REST ist der Fallback wenn ein Gerät keine lokale API aktiviert hat oder wenn ein bestimmter Befehl (wie Gradient-Toggle) nur über die Cloud existiert.
@@ -179,7 +189,11 @@ Das heißt konkret:
 
 ### Rate-Limit
 
-Govee deckelt API-Aufrufe (10 pro Minute pro Gerät). Bei mehreren schnellen Aktionen pausiert der Adapter kurz, im Log erscheint `rate-limited by Govee`, danach geht's selbständig weiter.
+Govee deckelt API-Aufrufe je Gerät und je Konto (Tabelle oben). Bei mehreren schnellen Aktionen an einem Gerät verteilt der Adapter sie von selbst — seit v2.39.0 hält die Warteschlange eines Geräts nie die Befehle eines anderen auf, und Bibliotheks-Downloads stehen nie vor einem Befehl (bis v2.38.3 deckte EIN globales Fenster von 8 Aufrufen pro Minute alles ab — deshalb wartete die zweite Hälfte eines Gruppen-Schaltvorgangs eine Minute). Antwortet Govee trotzdem mit einem Rate-Limit, erscheint im Log `rate-limited by Govee`, und der Adapter macht von selbst weiter.
+
+### Ein Befehl, den Govee wegen „Gerät offline" ablehnt
+
+Ein Cloud-only-Gerät fällt manchmal für ein, zwei Minuten bei Govees Servern heraus, obwohl es am Strom hängt. Govee lehnt einen Befehl dann mit „Device is offline" ab, und der Datenpunkt wird **nicht** bestätigt — er behält den alten Wert, das Log nennt den Grund. Seit v2.39.0 behält der Adapter den Befehl fünf Minuten und stellt ihn zu, sobald sich das Gerät zurückmeldet (eigene Statusmeldung oder eine Cloud-Antwort mit „online") — der neueste Schreibvorgang je Datenpunkt gewinnt, eine erneut abgelehnte Zustellung wartet auf das nächste Lebenszeichen. Einen Schaltbefehl, den das Gerät bis dahin schon ausführt, bestätigt er, ohne ihn erneut zu senden.
 
 ## Wenn etwas nicht stimmt
 
@@ -230,7 +244,7 @@ Wenn das Gerät in der Liste steht aber trotzdem kein LAN zeigt: sicherstellen d
 
 ### Cloud-Rate-Limit („rate-limited by Govee")
 
-Govee limitiert die Cloud-API auf **10 Calls/Minute/Gerät** und **10 000/Tag**. Wenn der Adapter das Tageslimit reißt, geht der Cloud-Kanal rot und `info.cloudConnected` flippt auf `false` bis zur nächsten UTC-Mitternacht; der Adapter läuft weiter über LAN. Die Ready-Zusammenfassung zeigt dann den konkreten Grund (`rate-limited by Govee — will retry`) statt einer generischen Cloud-Fehlermeldung.
+Govee limitiert die Cloud-API je Gerät und je Konto (v2: 30 Zustands-/Szenenabrufe pro Minute und 2 Befehle pro Sekunde je Gerät, 30 Gerätelisten-Abrufe pro Minute und 12 Befehle pro Sekunde je Konto; ein Tageslimit nennt die v2-Doku nicht, der Adapter führt einen Sicherheitszähler von 9 000 Aufrufen pro Tag und 90 je Haushaltsgerät). Reißt der Adapter seinen Tageszähler, geht der Cloud-Kanal rot und `info.cloudConnected` flippt auf `false` bis zur nächsten UTC-Mitternacht; der Adapter läuft weiter über LAN. Die Ready-Zusammenfassung zeigt dann den konkreten Grund (`rate-limited by Govee — will retry`) statt einer generischen Cloud-Fehlermeldung.
 
 Häufigster Auslöser: `devices.<sku_shortid>.snapshots.refresh_cloud` mehrfach auf `true` setzen — das holt Geräteliste plus ein paar Bibliotheken neu, ~5–7 Cloud-Calls pro Klick. Seit v2.7.0 hängt der Refresh-Button *pro Gerät* unter dessen `snapshots/`-Channel — den alten globalen `info.refresh_cloud_data` gibt es nicht mehr. Bei erreichtem Tageslimit bis zum nächsten Tag warten.
 

@@ -87,6 +87,16 @@ not turn it grey — Govee's list flag is known to lag behind the device.
 **Nothing ever reported on the device** — then it counts as not reachable. That is the honest
 answer when there is no evidence, and it is what an unplugged device deserves.
 
+> **New in v2.39.0 — the adapter asks the device itself.** Govee's account list said "offline" for
+> every Wi-Fi light and appliance in every diagnostics report ever attached to an issue (81 of 81
+> polls), while the devices executed commands — a purifier or a bulb without a local API therefore
+> showed as unreachable except for the half hour after a switch, or after the Govee app had nudged
+> it (#47). Since v2.39.0 the adapter does what the app does when it opens: over the account
+> connection it asks a device whose own voice has been quiet for ten minutes for its status. A device
+> that is there answers within a second — that answer is its own push and keeps it reachable; a
+> device that is unplugged stays silent and turns grey after the 30 minutes. Needs the Govee account
+> (email + password); nothing to configure.
+
 > **Fixed in v2.35.2.** Govee's answer to the device-state query for a device it cannot reach
 > carries the values of the *last contact* together with an explicit "offline" — an unplugged light
 > came back as "switched on, brightness 100". Since v2.35.2 only the reachability of such an answer
@@ -143,8 +153,8 @@ Stopping or restarting the instance sets every device to `info.online = false`, 
 | | LAN (UDP) | Cloud REST |
 |---|---|---|
 | Latency per command | ~50 ms | 5–10 seconds |
-| Rate limit | none | 10 per minute per device |
-| Daily limit | none | 10 000 calls |
+| Rate limit | none | per device: 30 state/scene reads a minute, 2 commands a second (bursts of 6); per account: 30 device-list calls a minute, 12 commands a second (bursts of 80) — Govee's v2 numbers, the adapter stays below them |
+| Daily limit | none | none documented for the v2 API — the adapter keeps a safety counter |
 | Status feedback | instant (MQTT push) | fire-and-forget |
 
 The adapter picks LAN whenever available. Cloud REST is the fallback when a device has no local API enabled or when a specific command (like gradient toggle) only exists in the Cloud.
@@ -170,7 +180,11 @@ Concretely:
 
 ### Rate limit
 
-Govee caps API calls (10 per minute per device). With several rapid actions in a row the adapter pauses briefly, the log shows `rate-limited by Govee`, then it continues on its own.
+Govee caps API calls per device and per account (see the table above). With several rapid actions on one device in a row the adapter spaces them out by itself — since v2.39.0 one device's queue never holds another device's commands back, and library downloads never stand in front of a command (until v2.38.3 one global window of 8 calls a minute covered everything, which is why the second half of a group switch used to wait a minute). If Govee still answers with a rate limit, the log shows `rate-limited by Govee` and the adapter continues on its own.
+
+### A command Govee refuses because the device is offline
+
+A cloud-only device sometimes drops off Govee's servers for a minute or two while it is still powered. Govee then refuses a command with "Device is offline", and the datapoint is **not** confirmed — it keeps the old value, the log says why. Since v2.39.0 the adapter keeps that command for five minutes and delivers it once the device reports back (its own status push, or a cloud answer that says online) — the newest write for a datapoint wins, a delivery Govee refuses again waits for the next sign of life. A power command the device already carries out by then is confirmed without being sent again.
 
 ## When something looks wrong
 
@@ -221,7 +235,7 @@ If the device IS in the supported list but still shows no LAN: make sure your io
 
 ### Cloud rate-limit ("rate-limited by Govee")
 
-Govee limits the Cloud API to **10 calls/minute/device** and **10 000/day**. If the adapter trips the daily cap, the Cloud channel goes red and `info.cloudConnected` flips to `false` until the next UTC midnight; the adapter still works on LAN. The ready-summary then shows the concrete reason (`rate-limited by Govee — will retry`), not a generic Cloud error.
+Govee limits the Cloud API per device and per account (v2: 30 state/scene reads a minute and 2 commands a second per device, 30 device-list calls a minute and 12 commands a second per account; the v2 documentation names no daily limit, the adapter keeps a safety counter of 9 000 calls a day and 90 per appliance). If the adapter trips its daily counter, the Cloud channel goes red and `info.cloudConnected` flips to `false` until the next UTC midnight; the adapter still works on LAN. The ready-summary then shows the concrete reason (`rate-limited by Govee — will retry`), not a generic Cloud error.
 
 Writing `true` to `devices.<sku_shortid>.snapshots.refresh_cloud` repeatedly is the most common trigger — that re-pulls the device list and a couple of libraries, ~5–7 Cloud calls per click. Since v2.7.0 the refresh button lives *per device* (under each `snapshots/` channel) — there is no global `info.refresh_cloud_data` anymore. Hold off until the next day if the day-limit hit.
 
