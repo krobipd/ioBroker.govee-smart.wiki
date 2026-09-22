@@ -23,7 +23,7 @@ einzelne Funktionen fehlen.
 Klick auf einen Gerätetyp öffnet seine Modelle.
 
 <details>
-<summary><b>Lights</b> · 487 Modelle (✅ 10 · 🟢 16 · ⚪ 461)</summary>
+<summary><b>Lights</b> · 487 Modelle (✅ 10 · 🟢 17 · ⚪ 460)</summary>
 
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Klick auf einen Gerätetyp öffnet seine Modelle.
 | `H16B0` | Floor Lamp | ⚪ | v2.18.1 |
 | `H16C0` | Smart Light | ⚪ | v2.33.0 |
 | `H1741` | Table Lamp | ⚪ | v2.18.1 |
-| `H1771` | Table Lamp | ⚪ | v2.33.0 |
+| `H1771` | Table Lamp | 🟢 | v2.33.0 |
 | `H1811` | Projector Light | ⚪ | v2.33.0 |
 | `H1A42` | Strip Light | ⚪ | v2.33.0 |
 | `H1A43` | Strip Light | ⚪ | v2.33.0 |
