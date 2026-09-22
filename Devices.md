@@ -22,7 +22,7 @@ Problems or missing functions are possible.
 Click a device type to unfold its models.
 
 <details>
-<summary><b>Lights</b> · 487 models (✅ 10 · 🟢 17 · ⚪ 460)</summary>
+<summary><b>Lights</b> · 495 models (✅ 10 · 🟢 17 · ⚪ 468)</summary>
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
@@ -31,6 +31,7 @@ Click a device type to unfold its models.
 | `B7082` | 6 pcs Rock Lights | ⚪ | v2.33.0 |
 | `H1161` | Govee Sync | ⚪ | v2.33.0 |
 | `H1163` | Music Sync Box 2 | ⚪ | v2.33.0 |
+| `H1167` | Show Box | ⚪ | v2.39.0 |
 | `H1168` | Sync Box | ⚪ | v2.33.0 |
 | `H1232` | Ceiling Light | ⚪ | v2.33.0 |
 | `H1250` | 18-Inch Ceiling Light Pro | ⚪ | v2.33.0 |
@@ -219,6 +220,7 @@ Click a device type to unfold its models.
 | `H6146` | Smart Light | ⚪ | v2.33.0 |
 | `H6147` | Smart Light | ⚪ | v2.33.0 |
 | `H6148` | Smart Light | ⚪ | v2.33.0 |
+| `H6149` | Smart Light | ⚪ | v2.39.0 |
 | `H614A` | Smart Light | ⚪ | v2.33.0 |
 | `H614B` | Smart Light | ⚪ | v2.33.0 |
 | `H614C` | Smart Light | ⚪ | v2.33.0 |
@@ -301,6 +303,7 @@ Click a device type to unfold its models.
 | `H61C5` | Smart Light | ⚪ | v2.33.0 |
 | `H61D2` | Neon Rope Light | ⚪ | v2.33.0 |
 | `H61D3` | Smart Light | ⚪ | v2.33.0 |
+| `H61D4` | Smart Light | ⚪ | v2.39.0 |
 | `H61D5` | LED Strip | ✅ | v2.1.2 |
 | `H61D6` | Smart Light | ⚪ | v2.33.0 |
 | `H61E0` | Smart Light | ⚪ | v2.33.0 |
@@ -318,6 +321,7 @@ Click a device type to unfold its models.
 | `H6604` | Smart Light | ⚪ | v2.33.0 |
 | `H6608` | Gaming Light Kit G1 | ⚪ | v2.33.0 |
 | `H6609` | Smart Light | ⚪ | v2.33.0 |
+| `H6611` | Smart Light | ⚪ | v2.39.0 |
 | `H6630` | Smart Light | ⚪ | v2.33.0 |
 | `H6631` | Smart Light | ⚪ | v2.33.0 |
 | `H6640` | Smart Light | ⚪ | v2.33.0 |
@@ -330,7 +334,9 @@ Click a device type to unfold its models.
 | `H6800` | Smart Light | ⚪ | v2.33.0 |
 | `H6810` | Smart Light | ⚪ | v2.33.0 |
 | `H6811` | Smart Light | ⚪ | v2.33.0 |
+| `H6820` | Smart Light | ⚪ | v2.39.0 |
 | `H6821` | Meteor Shower Lights | ⚪ | v2.33.0 |
+| `H6822` | Smart Light | ⚪ | v2.39.0 |
 | `H6840` | Smart Light | ⚪ | v2.33.0 |
 | `H6841` | Smart Light | ⚪ | v2.33.0 |
 | `H6842` | Cone Tree Lights | ⚪ | v2.33.0 |
@@ -438,7 +444,9 @@ Click a device type to unfold its models.
 | `H70C2` | Smart Light | ⚪ | v2.30.0 |
 | `H70C4` | Christmas String Lights 2 (20m) | ⚪ | v2.16.0 |
 | `H70C5` | Christmas String Lights | ✅ | v1.0.0 |
+| `H70C6` | Smart Light | ⚪ | v2.39.0 |
 | `H70C7` | Christmas String Lights 2 (50m) | ⚪ | v2.16.0 |
+| `H70C8` | Smart Light | ⚪ | v2.39.0 |
 | `H70C9` | Christmas String Lights 2 (100m) | ⚪ | v2.16.0 |
 | `H70CB` | Smart Light | ⚪ | v2.33.0 |
 | `H70D1` | Icicle Lights | ✅ | v1.0.0 |
@@ -517,7 +525,7 @@ Click a device type to unfold its models.
 </details>
 
 <details>
-<summary><b>Thermometers / Hygrometers</b> · 30 models (✅ 1 · 🟢 2 · ⚪ 27)</summary>
+<summary><b>Thermometers / Hygrometers</b> · 36 models (✅ 1 · 🟢 2 · ⚪ 33)</summary>
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
@@ -548,6 +556,12 @@ Click a device type to unfold its models.
 | `H5179` | Wifi Thermometer | ✅ | v2.0.0 |
 | `H5183` | Thermo-Hygrometer | ⚪ | v2.33.0 |
 | `H5190` | Thermo-Hygrometer | ⚪ | v2.33.0 |
+| `H5191` | Meat Thermometer | ⚪ | v2.39.0 |
+| `H5192` | Meat Thermometer | ⚪ | v2.39.0 |
+| `H5194` | Meat Thermometer | ⚪ | v2.39.0 |
+| `H5196` | Meat Thermometer | ⚪ | v2.39.0 |
+| `H5198` | Meat Thermometer | ⚪ | v2.39.0 |
+| `H5199` | Meat Thermometer | ⚪ | v2.39.0 |
 | `H5220` | same broadcast format as the H5101 family | ⚪ | v2.33.0 |
 | `H5310` | Thermo-Hygrometer | ⚪ | v2.33.0 |
 | `R5112` | the refreshed H5112 | ⚪ | v2.33.0 |
@@ -555,24 +569,30 @@ Click a device type to unfold its models.
 </details>
 
 <details>
-<summary><b>Sensors</b> · 9 models (✅ 0 · 🟢 0 · ⚪ 9)</summary>
+<summary><b>Sensors</b> · 15 models (✅ 0 · 🟢 0 · ⚪ 15)</summary>
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
 | `H5023` | Contact Sensor | ⚪ | v2.33.0 |
+| `H5024` | Motion Sensor | ⚪ | v2.39.0 |
+| `H5026` | Smart Motion Sensor | ⚪ | v2.39.0 |
 | `H5054` | Water Leak Detector | ⚪ | v2.33.0 |
 | `H5058` | Water Leak Detector | ⚪ | v2.33.0 |
 | `H5059` | Water Leak Detector | ⚪ | v2.33.0 |
 | `H5106` | Smart Air Quality Monitor | ⚪ | v2.30.0 |
+| `H5121` | Motion Sensor | ⚪ | v2.39.0 |
 | `H5123` | Contact Sensor | ⚪ | v2.33.0 |
+| `H5124` | Vibration Sensor | ⚪ | v2.39.0 |
 | `H5127` | Presence Sensor | ⚪ | v2.33.0 |
+| `H5129` | Outdoor Motion Sensor | ⚪ | v2.39.0 |
+| `H5130` | Button Pressure Sensor | ⚪ | v2.39.0 |
 | `H5140` | Smart CO2 Monitor | ⚪ | v2.18.1 |
 | `H5830` | Water Leak Detector | ⚪ | v2.33.0 |
 
 </details>
 
 <details>
-<summary><b>Heaters</b> · 11 models (✅ 0 · 🟢 0 · ⚪ 11)</summary>
+<summary><b>Heaters</b> · 14 models (✅ 0 · 🟢 0 · ⚪ 14)</summary>
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
@@ -582,10 +602,13 @@ Click a device type to unfold its models.
 | `H7133` | Smart Space Heater (mit Nachtlicht) | ⚪ | v2.0.0 |
 | `H7134` | Smart Space Heater (mit Nachtlicht) | ⚪ | v2.0.0 |
 | `H7135` | Smart Space Heater | ⚪ | v2.0.0 |
+| `H7136` | Space Heater | ⚪ | v2.39.0 |
 | `H7137` | Space Heater | ⚪ | v2.33.0 |
+| `H7138` | Space Heater | ⚪ | v2.39.0 |
 | `H713A` | Smart Space Heater | ⚪ | v2.0.0 |
 | `H713B` | Smart Space Heater | ⚪ | v2.0.0 |
 | `H713C` | Space Heater | ⚪ | v2.33.0 |
+| `H713D` | Space Heater | ⚪ | v2.39.0 |
 | `H713E` | Space Heater | ⚪ | v2.33.0 |
 
 </details>
@@ -679,7 +702,7 @@ Click a device type to unfold its models.
 </details>
 
 <details>
-<summary><b>Kettles</b> · 5 models (✅ 0 · 🟢 0 · ⚪ 5)</summary>
+<summary><b>Kettles</b> · 7 models (✅ 0 · 🟢 0 · ⚪ 7)</summary>
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
@@ -687,7 +710,9 @@ Click a device type to unfold its models.
 | `H7171` | Smart Kettle (M1-M4) | ⚪ | v2.0.0 |
 | `H7173` | Smart Kettle (Tea/Coffee/DIY) | ⚪ | v2.0.0 |
 | `H7175` | Smart Kettle | ⚪ | v2.33.0 |
+| `H7178` | Smart Kettle | ⚪ | v2.39.0 |
 | `H717A` | Smart Kettle | ⚪ | v2.33.0 |
+| `H717C` | Smart Kettle | ⚪ | v2.39.0 |
 
 </details>
 
@@ -724,6 +749,25 @@ Click a device type to unfold its models.
 | `H5122` | Smart Button | ⚪ | v2.33.0 |
 | `H5125` | Button Remote | ⚪ | v2.30.0 |
 | `H5126` | Smart Button | ⚪ | v2.30.0 |
+
+</details>
+
+<details>
+<summary><b>Gateways</b> · 2 models (✅ 0 · 🟢 0 · ⚪ 2)</summary>
+
+| SKU | Govee name | Status | Since |
+| --- | --- | --- | --- |
+| `H5042` | Smart Gateway | ⚪ | v2.39.0 |
+| `H5043` | Wi-Fi Smart Gateway 2 | ⚪ | v2.39.0 |
+
+</details>
+
+<details>
+<summary><b>Composters</b> · 1 model (✅ 0 · 🟢 0 · ⚪ 1)</summary>
+
+| SKU | Govee name | Status | Since |
+| --- | --- | --- | --- |
+| `H7184` | Smart Composter | ⚪ | v2.39.0 |
 
 </details>
 
@@ -765,4 +809,4 @@ experimental toggle.
 
 ---
 
-*This page is auto-generated. 602 entries*
+*This page is auto-generated. 630 entries*
