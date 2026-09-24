@@ -8,14 +8,14 @@ Groups are **Govee device groups** — the ones you create in the Govee Home app
 
 ## What you need for which level
 
-| Feature | API key only | + Email and password |
+| Feature | API key only | API key + email and password |
 |---|---|---|
-| Group folder appears, name visible | ✓ | ✓ |
+| Group folder appears, name visible | — | ✓ |
 | Members listed in `info.members` | — | ✓ |
 | Power / brightness / color fan-out | — | ✓ |
 | Scenes / music fan-out | — | ✓ |
 
-Without email and password, groups are effectively read-only shells. The reason: the member list needs a different API that requires account credentials.
+A group needs both: the API key lists it, and the member list comes from a different API that requires the account login. Without the members a group would be an empty shell, so since 2.32.0 the adapter creates its folder only once the members are known. The members are looked up at start, after a manual sync, and with every fresh account token while no group list has answered yet.
 
 ## How fan-out works
 
@@ -32,6 +32,8 @@ Consequences:
 A group's capabilities are the **intersection** of its members. A scene that exists on device A but not on device B won't appear in the group's scene dropdown — because the group can't guarantee all members will react.
 
 Workaround: control individual devices for scene-specific behavior.
+
+The group's **music modes** follow the same rule since 2.40.0: the dropdown offers the modes every music-capable member declares itself, and each member plays the mode of that name from its own list ("Piano Keys" and "PianoKeys" count as the same). Before, the group offered the app library and a member played whatever sat at the same position in its list. A member without music is not counted as reached.
 
 ## What groups don't have
 

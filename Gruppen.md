@@ -8,14 +8,14 @@ Gruppen sind **Govee-Gerätegruppen** — die du in der Govee Home App erstellst
 
 ## Was du für welche Stufe brauchst
 
-| Funktion | Nur API-Key | + E-Mail und Passwort |
+| Funktion | Nur API-Key | API-Key + E-Mail und Passwort |
 |---|---|---|
-| Gruppenordner erscheint, Name sichtbar | ✓ | ✓ |
+| Gruppenordner erscheint, Name sichtbar | — | ✓ |
 | Mitglieder in `info.members` gelistet | — | ✓ |
 | Power / Helligkeit / Farbe an alle | — | ✓ |
 | Szenen / Musik an alle | — | ✓ |
 
-Ohne E-Mail und Passwort sind Gruppen praktisch nur lesbare Hüllen. Grund: die Mitgliederliste kommt aus einer anderen API, die Account-Credentials braucht.
+Eine Gruppe braucht beides: der API-Key listet sie, die Mitgliederliste kommt aus einer anderen API, die den Konto-Login braucht. Ohne Mitglieder wäre die Gruppe eine leere Hülle, deshalb legt der Adapter ihren Ordner seit 2.32.0 erst an, wenn die Mitglieder bekannt sind. Gesucht werden sie beim Start, nach einem manuellen Sync und mit jedem frischen Konto-Token, solange noch keine Gruppenliste geantwortet hat.
 
 ## Wie das Fan-Out funktioniert
 
@@ -32,6 +32,8 @@ Konsequenzen:
 Die Fähigkeiten einer Gruppe sind die **Schnittmenge** ihrer Mitglieder. Eine Szene die nur auf Gerät A existiert aber nicht auf Gerät B, taucht im Gruppen-Dropdown nicht auf — die Gruppe kann nicht garantieren dass alle Mitglieder reagieren.
 
 Workaround: für szenenspezifisches Verhalten die Geräte einzeln steuern.
+
+Die **Musik-Modi** der Gruppe folgen seit 2.40.0 derselben Regel: das Dropdown bietet die Modi, die jedes musikfähige Mitglied selbst meldet, und jedes Mitglied spielt den Modus dieses Namens aus seiner eigenen Liste („Piano Keys“ und „PianoKeys“ gelten als derselbe). Vorher bot die Gruppe die App-Bibliothek an, und ein Mitglied spielte, was an derselben Stelle seiner Liste stand. Ein Mitglied ohne Musik zählt nicht als erreicht.
 
 ## Was Gruppen nicht haben
 

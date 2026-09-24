@@ -21,11 +21,15 @@ devices.h5179_aabb.
 ├── info.name / .model / .serial / .online
 ├── control.power / .target_temperature / .work_mode / .mode_value / …  (nur was das Gerät wirklich bietet)
 ├── sensor.temperature / .humidity / .battery / .co2   (nur wenn das Gerät sie meldet)
-├── events.lack_water / .ice_full / .body_appeared / …  (nur wenn das Gerät Events sendet)
+├── events.lack_water_event / .ice_full_event / .body_appeared_event / .dirt_detected_event  (nur wenn das Gerät Events sendet)
 └── diag.lastExport / .tier            (Self-Service-Diagnostik — Bericht als Datei anhängen)
 ```
 
 Channels die für ein Gerät nicht gelten, werden nicht angelegt — kein leerer `events/`-Channel bei einem Thermometer. Den vollständigen Layout-Überblick für alle Gerätetypen findest du auf der [Datenpunkte](Datenpunkte)-Seite.
+
+**Ein Ereignis-Datenpunkt hält das zuletzt gemeldete Ereignis.** Govee schickt ein Ereignis, keine Entwarnung: wo die Fähigkeit einen Aufhebungswert deklariert (beim Anwesenheitssensor „abwesend“), setzt dieser den Datenpunkt zurück; wo sie keinen deklariert (beim Befeuchter „Wassermangel“), bleibt der Datenpunkt `true`, bis eine andere Quelle — der Status-Push des Geräts, die Zustandsabfrage, die Kontoliste — anderes meldet. Bis 2.39.x erreichte kein Ereignis überhaupt einen Datenpunkt.
+
+**Heizgeräte mit Auto-Stopp-Einstellung** (der H7131 meldet sie) bekommen `control.auto_stop` neben `control.target_temperature`: was das Gerät bei der Zieltemperatur tut — aufhören zu heizen oder sie halten. Beide Datenpunkte senden denselben Befehl, eine Änderung des einen lässt den anderen stehen.
 
 **Modus und Stufe gehören zusammen.** Der Modus eines Haushaltsgeräts steht in `control.work_mode`, die Stufe in `control.mode_value`. Es genügt, die Stufe zu setzen — den passenden Modus schickt der Adapter mit. Wie `mode_value` aussieht, hängt davon ab, was das Gerät meldet: eine Auswahlliste, wenn jede Stufe einen eigenen Namen hat, eine schlichte Zahl, wenn mehrere Modi dieselben Stufennummern belegen (Wasserkocher, manche Ventilatoren und Befeuchter), und gar kein Datenpunkt, wenn die Modi des Geräts keine Stufen haben. Ein Modus ohne eigene Stufen — bei den meisten Luftreinigern „Auto" — wird direkt über `control.work_mode` geschaltet.
 
@@ -70,20 +74,24 @@ frischer eigener Messwert, gemessen an der Sende-Rate des Modells.
 Zwei Info-States zeigen was gerade läuft:
 
 - `info.openapiMqttConnected` — boolean, true wenn der OpenAPI-MQTT-Broker verbunden ist. Voraussetzung für Push-Events. Unabhängig vom AWS IoT MQTT für Lights.
-- `info.connection` — generelle Adapter-Gesundheit.
+- `info.connection` — der Adapter arbeitet: true, solange mindestens ein Gerät antwortet.
 
 ## Mein Gerät erscheint, aber die Werte sehen falsch aus
 
-1. Im Adapter den Reiter **Experte** öffnen, auf **Diagnose** drücken, Gerät wählen und den Knopf drücken — der Browser legt eine Berichtsdatei ab. (Eine Kopie wartet zusätzlich in der Dateiablage der Instanz.)
+1. Im Adapter den Reiter **Experte** öffnen, auf **Diagnose** drücken, Gerät wählen und den Knopf drücken — der Browser legt eine Berichtsdatei ab. Der Adapter behält keine Kopie.
 2. [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) öffnen, **die Datei anhängen**, Symptom beschreiben. Der Bericht ist anonymisiert — Adressen, Gerätenamen und WLAN-Namen sind durch Marken ersetzt, Zugangsdaten entfernt.
 3. Falls ein Quirk-Fix in `devices.json` landet, schaltet das nächste Adapter-Release ihn für alle scharf.
+
+**Temperaturen in °F.** Manche Modelle melden die Temperatur der Cloud-Zustandsabfrage in °F — die Liste ist die von govee2mqtt (H5051, H5100, H5103, H5179, H7130–H7135, H713A, H713B, H7170, H7171, H7173). Der Adapter rechnet sie in °C um, bevor sie `sensor.temperature` erreicht; beim H5179 von Haus aus, bei den anderen mit dem Experimentell-Schalter unten. Der Wert der Kontoliste ist immer °C und wird nie umgerechnet.
 
 Bei SKUs die auf der [Geräte](Geraete)-Seite ⚪ zeigen, zusätzlich die Checkbox **"Experimentelle Geräte-Unterstützung aktivieren"** in den Adapter-Einstellungen anhaken — damit greifen die SKU-spezifischen Korrekturen für ungeprüfte Modelle.
 
 ## Warum Appliance-Befehle begrenzt sind
 
-Govee gibt einem Appliance **100 Cloud-Aufrufe pro Tag** — gegenüber 10.000 für das ganze Konto —
-und Appliances haben keinen lokalen Weg, jede einzelne Schreiboperation ist also ein Cloud-Aufruf.
+Govees erste API-Version gab einem Appliance **100 Cloud-Aufrufe pro Tag** — gegenüber 10.000 für das
+ganze Konto; die aktuelle Dokumentation nennt gar kein Tageslimit, weder zurückgenommen noch bestätigt,
+deshalb bleibt der Adapter bei den alten Zahlen, bis Govees Ratenlimit-Header zeigen, was gilt. Appliances
+haben keinen lokalen Weg, jede einzelne Schreiboperation ist also ein Cloud-Aufruf.
 Der Adapter führt deshalb ein Tagesbudget je Appliance (90, mit Sicherheitsabstand). Von sich aus
 verbraucht er es nie: es gibt keinen regelmäßigen Geräte-Abruf. Ein Skript schon — wer alle fünf
 Minuten schreibt, liegt bei 288 am Tag. Ist das Budget eines Geräts aufgebraucht, sagt das Log es

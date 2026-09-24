@@ -21,11 +21,15 @@ devices.h5179_aabb.
 ├── info.name / .model / .serial / .online
 ├── control.power / .target_temperature / .work_mode / .mode_value / …  (only what the device actually exposes)
 ├── sensor.temperature / .humidity / .battery / .co2   (only when the device reports them)
-├── events.lack_water / .ice_full / .body_appeared / …  (only when the device sends them)
+├── events.lack_water_event / .ice_full_event / .body_appeared_event / .dirt_detected_event  (only when the device sends them)
 └── diag.lastExport / .tier            (self-service diagnostics — export a file and attach it)
 ```
 
 Channels that don't apply to a given device are simply not created — no empty `events/` channel on a thermometer. The full layout for every device type lives on the [State tree](State-Tree) page.
+
+**An event datapoint holds the last event the device reported.** Govee sends an event, not an all-clear: where the capability declares a clearing value (a presence sensor's "absent"), that value resets the datapoint; where it declares none (a humidifier's "lack of water"), the datapoint stays `true` until another source — the device's status push, the state query, the account list — reports otherwise. Until 2.39.x no event reached a datapoint at all.
+
+**Heaters with an auto-stop setting** (the H7131 declares it) get `control.auto_stop` next to `control.target_temperature`: what the heater does at the target temperature — stop heating or keep it. Both datapoints send the same command, so changing one keeps the other.
 
 **Mode and level belong together.** An appliance's mode lives in `control.work_mode`, its level in `control.mode_value`. Writing the level is enough — the adapter sends the matching mode along with it. What `mode_value` looks like depends on what the device reports: a dropdown when every level has its own name, a plain number when several modes share the same level numbers (kettles, some fans and humidifiers), and no datapoint at all when the device's modes have no levels. A mode that has no levels of its own — Auto on most air purifiers — is selected through `control.work_mode` directly.
 
@@ -68,20 +72,23 @@ uploads.
 Two info states tell you what is currently working:
 
 - `info.openapiMqttConnected` — boolean, true when the OpenAPI MQTT broker is connected. Required for push events. Independent of the AWS IoT MQTT used for lights.
-- `info.connection` — overall adapter health.
+- `info.connection` — the adapter works: true while at least one device answers.
 
 ## My device shows up but the values look wrong
 
-1. Open the adapter's **Expert** tab, press **Diagnostics**, pick the device and press the button — your browser saves a report file. (A copy also waits in the instance's file storage.)
+1. Open the adapter's **Expert** tab, press **Diagnostics**, pick the device and press the button — your browser saves a report file. The adapter keeps no copy.
 2. Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), **attach the file**, describe the symptom. The report is pseudonymised — addresses, device names and Wi-Fi network names are replaced by markers, credentials are removed.
 3. If a quirk fix lands in `devices.json`, the next adapter release activates it for everyone.
+
+**Temperatures in °F.** Some models report the temperature of the cloud state query in °F — the list is govee2mqtt's (H5051, H5100, H5103, H5179, H7130–H7135, H713A, H713B, H7170, H7171, H7173). The adapter converts it to °C before it reaches `sensor.temperature`; for the H5179 by default, for the others with the experimental switch below. The account list's reading is always °C and is never converted.
 
 For SKUs that show ⚪ on the [Devices](Devices) page, also flip the **"Enable experimental device support"** checkbox in the adapter config — that activates per-SKU corrections for unconfirmed models.
 
 ## Why appliance commands are limited
 
-Govee gives an appliance **100 Cloud calls a day** — against 10,000 for the whole account — and
-appliances have no local path, so every single write is a cloud call. The adapter therefore keeps a
+Govee's first API version gave an appliance **100 Cloud calls a day** — against 10,000 for the whole
+account; the current documentation names no daily limit at all, neither withdrawn nor confirmed, so the
+adapter keeps the old numbers until Govee's rate-limit headers show what applies. Appliances have no local path, so every single write is a cloud call. The adapter therefore keeps a
 daily allowance per appliance (90, for margin). It never spends it on its own: there is no periodic
 per-device poll. A script that writes to an appliance every few minutes can, though — at every five
 minutes you are at 288 a day. If an appliance runs out, the log says so once and further commands

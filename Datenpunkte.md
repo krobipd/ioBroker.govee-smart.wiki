@@ -8,7 +8,7 @@
 
 ```
 govee-smart.0.
-├── info.connection                  (Adapter-Gesamtstatus — true sobald alle konfigurierten Kanäle stehen)
+├── info.connection                  (der Adapter arbeitet — true, solange mindestens ein Gerät antwortet; ohne Geräte: solange der LAN-Empfang steht)
 ├── info.mqttConnected               (AWS IoT MQTT — Statuspush für Lights)
 ├── info.cloudConnected              (Cloud REST API — Capabilities, Szenen, Fallback)
 ├── info.openapiMqttConnected        (OpenAPI MQTT — Events für Sensoren/Appliances)
@@ -110,7 +110,8 @@ Jedes Gerät hat einen eigenen `diag/`-Unterbaum:
 
 **Seit v2.29.0 ist der Bericht ein Download, kein Datenpunkt**, und seit v2.31.0 führt nur noch der
 Reiter **Experte** dorthin: auf **Diagnose** drücken, Gerät wählen, Knopf drücken — der Browser legt
-die Datei ab. Diese Datei dann an ein GitHub-Issue anhängen; die Issue-Formulare fragen genau danach.
+die Datei ab. Diese Datei dann an ein GitHub-Issue anhängen; das Formular für Geräte-Unterstützung fragt
+genau danach.
 In der Instanz bleibt nichts liegen: seit v2.37.0 speichert der Adapter keine Kopie eines Berichts
 (v2.29.0–v2.36.0 schrieben jeden zusätzlich in einen Ordner `diagnostics` ganz oben im Objektbaum;
 dieser Ordner samt Dateien wird beim ersten Start von v2.37.0 entfernt).
@@ -125,8 +126,9 @@ Govee (auch Fehler) und auf welchem ioBroker das läuft. So gebaut, dass eine an
 reicht, um ein Problem zu finden oder ein neues Modell einzupflegen — niemand braucht Zugriff auf
 dein ioBroker.
 
-**Er ist anonymisiert.** Adressen, E-Mail-Adressen, Gerätenamen und WLAN-Namen werden durch
-gleichbleibende Marken ersetzt (`address-local-1`, `device-1`, `wifi-1`, …), Geräte- und
+**Er ist anonymisiert.** Adressen (auch die Zahlform, in der Govee die LAN-Adresse eines Geräts meldet),
+E-Mail-Adressen, Gerätenamen, WLAN-Namen und Govee-Konto-Topics werden durch gleichbleibende Marken
+ersetzt (`address-local-1`, `device-1`, `wifi-1`, `GA/topic-1`, …), Geräte- und
 Gruppenkennungen auf die letzten vier Zeichen gekürzt — dieselben vier, die im Objektbaum den
 Ordnernamen bilden. Zugangsdaten werden ganz entfernt, nicht markiert. Derselbe echte Wert bekommt *innerhalb einer Datei* immer dieselbe Marke,
 der Bericht bleibt also nachvollziehbar; zwischen zwei Dateien sind die Marken **nicht** vergleichbar.

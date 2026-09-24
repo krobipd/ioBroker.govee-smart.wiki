@@ -212,7 +212,7 @@ Was die Datei enthält: Modell, Govee-Geräte-Id, LAN-Adresse, den in der Govee-
 | Keine Geräte gefunden | LAN in der Govee Home App aktiviert, richtiges Netzwerk-Interface in den Adapter-Einstellungen |
 | Szenen-Dropdown leer | API-Key eingetragen, Adapter einmal neugestartet nach dem Eintragen |
 | Segment-Farben ändern sich nicht | API-Key vorhanden, `info.online = true`, Gerät unterstützt Segmente |
-| Gruppe schaltet nur Strom um | E-Mail und Passwort eingetragen (für volle Gruppensteuerung nötig) |
+| Gruppenordner fehlt oder die Gruppe reagiert nicht | API-Key UND E-Mail und Passwort eingetragen — eine Gruppe braucht beides (siehe [Gruppen](Gruppen)) |
 | Status aktualisiert sich nicht | E-Mail und Passwort für MQTT eingetragen, oder akzeptieren dass ohne MQTT nur Adapter-initiierte Änderungen sichtbar sind |
 
 ### Konto, API-Key oder Passwort braucht deine Aufmerksamkeit
@@ -229,7 +229,7 @@ Sobald du die Einstellung korrigierst und der Adapter sich wieder verbindet, lö
 
 ### LAN ✗ — Lights nicht im lokalen Netzwerk erreichbar
 
-Wenn der Adapter beim Start **LAN ✗** im Log zeigt, hat keines deiner Lights auf den LAN-Discovery-Scan geantwortet. Der Adapter fällt auf Cloud-Steuerung zurück — die funktioniert, ist aber **~100× langsamer** (5–10 s pro Befehl vs ~50 ms über LAN) und auf 10 Befehle/Minute begrenzt.
+Wenn der Adapter beim Start **LAN ✗** im Log zeigt, hat keines deiner Lights auf den LAN-Discovery-Scan geantwortet. Der Adapter fällt auf Cloud-Steuerung zurück — die funktioniert, ist aber **~100× langsamer** (5–10 s pro Befehl vs ~50 ms über LAN) und von Govee begrenzt (2 Befehle pro Sekunde je Gerät).
 
 **So geht's — lokale API in der Govee Home App aktivieren:**
 
@@ -240,7 +240,7 @@ Wenn der Adapter beim Start **LAN ✗** im Log zeigt, hat keines deiner Lights a
 
 Nicht jedes Govee-Modell unterstützt die lokale API. Govees [LAN-kompatible Geräteliste](https://app-h5.govee.com/user-manual/wlan-guide) zeigt die unterstützten Modelle.
 
-Wenn das Gerät in der Liste steht aber trotzdem kein LAN zeigt: sicherstellen dass ioBroker-Server und Govee-Gerät im **selben Netzwerk/Subnetz** sind und UDP-Multicast-Traffic (Port 4001/4002/4003) nicht von Router oder Firewall blockiert wird.
+Wenn das Gerät in der Liste steht aber trotzdem kein LAN zeigt: sicherstellen dass ioBroker-Server und Govee-Gerät im **selben Netzwerk/Subnetz** sind und UDP-Multicast-Traffic (Port 4001/4002/4003) nicht von Router oder Firewall blockiert wird. Eine Lampe in einem anderen Subnetz erreicht der Adapter über **Zusätzliche Suchadressen** in den Einstellungen (siehe [Einrichtung](Einrichtung#lampen-in-einem-anderen-subnetz)).
 
 ### Cloud-Rate-Limit („rate-limited by Govee")
 

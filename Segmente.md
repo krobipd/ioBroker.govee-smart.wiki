@@ -36,13 +36,16 @@ Wenn du die Länge *jetzt sofort* messen willst, oder einen **gekürzten Strip m
 **So:**
 
 1. Den LED-Strip aus dem Dropdown wählen (nur Geräte die online sind)
-2. **▶ Start** klicken — das erste Segment blitzt hellweiß, alle anderen gehen aus
+2. **Messung starten** klicken — das erste Segment blitzt hellweiß, alle anderen gehen aus
 3. Auf den Strip schauen:
-   - Leuchtet an der richtigen Stelle? → **✓ Ja, sichtbar**
-   - Dunkel an dieser Position? → **✗ Nein, dunkel**
-   - Strip endet hier, nichts leuchtet mehr? → **■ Fertig – Strip zu Ende**
+   - Leuchtet an der richtigen Stelle? → **Leuchtet**
+   - Dunkel an dieser Position? → **Dunkel (Lücke)**
+   - Strip endet hier, nichts leuchtet mehr? → **Fertig — Strip zu Ende**
 4. Pro Segment wiederholen. Der Assistent misst die echte Länge und erkennt Lücken automatisch.
-5. Fertig — alles wird in den State-Tree geschrieben und dauerhaft gespeichert.
+5. **Prüfen:** die gemessene Karte erscheint als Raster. Eine Zelle anklicken, um Leuchtet/Lücke zu wechseln, falls eine Antwort falsch war, dann **Übernehmen** — oder **Nochmal messen**.
+6. Fertig — Segmentzahl und Lücken werden in den State-Tree geschrieben und dauerhaft gespeichert.
+
+Wer die Karte während einer Messung verlässt (Reiter wechseln, Einstellungen schließen), bricht sie ab; der Strip bekommt seine Farben zurück.
 
 Die Frage der laufenden Session („Segment 7 — sichtbar? / dunkel? / Ende des Strips?") steht in der Assistenten-Karte selbst; einen Datenpunkt dafür gibt es nicht.
 
@@ -79,4 +82,4 @@ Du kannst diese States auch von Hand setzen ohne Assistent. Formate für `manual
 | `all::30` | Helligkeit auf 30%, Farbe unverändert (die `::` beachten) |
 | `2-4:ff8800` | `#` ist optional |
 
-Indices starten bei 0. Werte über der echten Anzahl werden geklemmt. Mindestens Farbe *oder* Helligkeit muss angegeben sein.
+Indices starten bei 0. Indices über der echten Anzahl werden übersprungen; ein Befehl ohne einen einzigen gültigen Index wird abgewiesen (nicht bestätigt). Mindestens Farbe *oder* Helligkeit muss angegeben sein.

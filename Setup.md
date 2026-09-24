@@ -36,8 +36,8 @@ Sensors and appliances always need at least the API key — they have no LAN pro
 | You give it | You get |
 |---|---|
 | nothing | Discovery, power, brightness, color, color temperature, local snapshots — for lights with LAN mode |
-| + API key | + device names, scenes, segments, Cloud snapshots, basic groups, **sensor and appliance support** |
-| + email and password | + real-time status push for lights, full group control, **app-api sensor readings** |
+| + API key | + device names, scenes, segments, Cloud snapshots, **sensor and appliance support** |
+| + email and password | + real-time status push for lights, **app groups** (they need both — see [Groups](Groups)), **app-api sensor readings** |
 
 ## Getting a Govee API key
 
@@ -67,7 +67,7 @@ Since v2.25.0 the adapter settings show one **Govee connection** card instead of
 
 **Connect** signs in right away with whatever you just typed — you don't have to save first. When it reports success, save the settings so the login is kept.
 
-> The card needs **Admin 8**. The adapter declares `admin >= 8.0.1`; on an older Admin the settings page cannot render it.
+> The card needs **Admin 8**. The adapter declares `admin >= 8.0.11`; on an older Admin the settings page cannot render it.
 
 ### Govee asks for a verification code
 
@@ -95,6 +95,10 @@ The encrypted MQTT bundle, derived after the first successful login, is included
 
 If you have multiple network interfaces (Wi-Fi *and* Ethernet, or multiple VLANs), the adapter may listen on the wrong one and not find devices. Pick the right interface in the adapter settings under **Network Interface**.
 
+## Lights in another subnet
+
+Discovery asks four ways at once: the Govee multicast address, the broadcast address, every light the adapter has seen before, and the **Additional scan addresses** from the settings (IPv4 addresses, separated by commas). The last one is for lights in another subnet or behind a router that blocks multicast and broadcast — normally it stays empty.
+
 ## Ports
 
 | Port | Protocol | Direction | Purpose |
@@ -106,6 +110,8 @@ If you have multiple network interfaces (Wi-Fi *and* Ethernet, or multiple VLANs
 All ports are fixed by the Govee LAN protocol and cannot be changed. If your ioBroker server sits behind a firewall or in a separate VLAN, make sure UDP traffic on these ports can reach your Govee devices.
 
 Since 2.37.0 the settings show the inbound port 4002 as a read-only field: the admin's port check warns you when another adapter on the same host already uses it, and a second instance of this adapter cannot share it.
+
+**Port 4002 taken by another process.** Since 2.40.0 the adapter no longer shares port 4002 with another program (a second instance, homebridge-govee, govee2mqtt on the same host). Before, both got the port and only one of them received the lights' replies — silently. Now the local channel stops with a warning and a notice in the admin telling you to stop the other program; after that, restart this instance.
 
 ## Experimental device support
 

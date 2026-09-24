@@ -203,7 +203,7 @@ What the file contains: the device's model, its Govee device id, its LAN address
 | No devices found | LAN enabled in the Govee Home app, correct network interface in adapter settings |
 | Scenes dropdown empty | API key entered, adapter restarted once after entering it |
 | Segment colors don't change | API key present, device shows `info.online = true`, device supports segments |
-| Group only toggles power | Email and password set (needed for full group control) |
+| Group folder missing, or the group does not react | API key AND email and password set — a group needs both (see [Groups](Groups)) |
 | Status doesn't update | Email and password set for MQTT, or accept that without MQTT only adapter-initiated changes are reflected |
 
 ### Account, API key or password needs your attention
@@ -220,7 +220,7 @@ Once you fix the setting and the adapter reconnects, the notification resolves o
 
 ### LAN ✗ — lights not reachable on local network
 
-If the adapter log shows **LAN ✗** at startup, none of your lights responded to the LAN discovery scan. The adapter falls back to Cloud control, which works but is **~100× slower** (5–10 s per command vs ~50 ms on LAN) and rate-limited to 10 commands/minute.
+If the adapter log shows **LAN ✗** at startup, none of your lights responded to the LAN discovery scan. The adapter falls back to Cloud control, which works but is **~100× slower** (5–10 s per command vs ~50 ms on LAN) and rate-limited by Govee (2 commands a second per device).
 
 **How to fix — enable the local API in the Govee Home app:**
 
@@ -231,7 +231,7 @@ If the adapter log shows **LAN ✗** at startup, none of your lights responded t
 
 Not every Govee model supports the local API. See Govee's [LAN-supported device list](https://app-h5.govee.com/user-manual/wlan-guide) for supported models.
 
-If the device IS in the supported list but still shows no LAN: make sure your ioBroker server and the Govee device are on the **same network/subnet** and that UDP multicast traffic (port 4001/4002/4003) is not blocked by your router or firewall.
+If the device IS in the supported list but still shows no LAN: make sure your ioBroker server and the Govee device are on the **same network/subnet** and that UDP multicast traffic (port 4001/4002/4003) is not blocked by your router or firewall. A light in another subnet can be reached with **Additional scan addresses** in the settings (see [Setup](Setup#lights-in-another-subnet)).
 
 ### Cloud rate-limit ("rate-limited by Govee")
 

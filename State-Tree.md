@@ -8,7 +8,7 @@ Quick map of which datapoints land where. The adapter creates only the channels 
 
 ```
 govee-smart.0.
-├── info.connection                  (overall adapter health — true once all configured channels are up)
+├── info.connection                  (the adapter works — true while at least one device answers; without devices: while the LAN listener is up)
 ├── info.mqttConnected               (AWS IoT MQTT — status push for lights)
 ├── info.cloudConnected              (Cloud REST API — capabilities, scenes, fallback control)
 ├── info.openapiMqttConnected        (OpenAPI MQTT — push events for sensors/appliances)
@@ -110,8 +110,8 @@ Each device has its own `diag/` subtree:
 
 **Since v2.29.0 the report is a download, not a datapoint**, and since v2.31.0 the adapter's
 **Expert** tab is the only way to ask for one: press **Diagnostics**, pick the device, press the
-button, and your browser saves the file. Then attach that file to a GitHub issue; the issue forms
-ask for exactly it. Nothing is kept in the instance: since v2.37.0 the adapter stores no copy of a
+button, and your browser saves the file. Then attach that file to a GitHub issue; the device-support
+form asks for exactly it. Nothing is kept in the instance: since v2.37.0 the adapter stores no copy of a
 report (v2.29.0–v2.36.0 also wrote each one into a `diagnostics` folder at the top of the object
 tree; that folder and its files are removed at the first start of v2.37.0).
 
@@ -124,8 +124,9 @@ role, recent activity, what your last commands actually did, the last responses 
 (including errors), and which ioBroker this is running on. It is written so that one attached file
 is enough to track a problem down or add a new model — nobody needs access to your ioBroker.
 
-**It is pseudonymised.** IP addresses, mail addresses, device names and Wi-Fi network names are
-replaced by stable markers (`address-local-1`, `device-1`, `wifi-1`, …) and device and group ids
+**It is pseudonymised.** IP addresses (also the number form Govee uses for a device's LAN address),
+mail addresses, device names, Wi-Fi network names and Govee account topics are replaced by stable
+markers (`address-local-1`, `device-1`, `wifi-1`, `GA/topic-1`, …) and device and group ids
 shortened to their last four characters — the same four the object tree uses as a folder name.
 Credentials are removed entirely, not marked.
 The same real value always maps to the same marker *inside one file*, so the report stays followable;

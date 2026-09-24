@@ -36,13 +36,16 @@ If you want to measure *right now*, or if you have a **cut strip with gaps**, us
 **How:**
 
 1. Pick the LED strip from the dropdown (only online devices are listed)
-2. Click **▶ Start** — the first segment flashes bright white, the rest go dark
+2. Click **Start measuring** — the first segment flashes bright white, the rest go dark
 3. Look at the strip:
-   - Lights up where it should? → **✓ Yes, visible**
-   - Dark at this position? → **✗ No, dark**
-   - Strip ends here, nothing lights up anymore? → **■ Done – end of strip**
+   - Lights up where it should? → **Lit**
+   - Dark at this position? → **Dark (gap)**
+   - Strip ends here, nothing lights up anymore? → **Finished — end of strip**
 4. Repeat per segment. The wizard measures the real length and spots gaps automatically.
-5. Done — everything is written to the state tree and persisted.
+5. **Review:** the measured map is shown as a grid. Click a cell to flip lit / gap if an answer was wrong, then **Apply** — or **Measure again**.
+6. Done — the segment count and gaps are written to the state tree and persisted.
+
+Leaving the card while a measurement runs (switching the tab, closing the settings) cancels it and restores the strip.
 
 The running session's question ("Segment 7 — visible? / dark? / end of strip?") is shown in the wizard card itself; there is no datapoint for it.
 
@@ -79,4 +82,4 @@ Setting 20 segments one by one means 20 state writes. Instead, write one string 
 | `all::30` | Brightness to 30%, color unchanged (mind the `::`) |
 | `2-4:ff8800` | `#` is optional |
 
-Indices start at 0. Values above the real count are clamped. At least color *or* brightness must be given.
+Indices start at 0. Indices beyond the real count are skipped; a command without a single valid index is refused (not acknowledged). At least color *or* brightness must be given.
