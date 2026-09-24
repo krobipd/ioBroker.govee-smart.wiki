@@ -23,7 +23,7 @@ einzelne Funktionen fehlen.
 Klick auf einen Gerätetyp öffnet seine Modelle.
 
 <details>
-<summary><b>Lights</b> · 495 Modelle (✅ 10 · 🟢 18 · ⚪ 467)</summary>
+<summary><b>Lights</b> · 494 Modelle (✅ 10 · 🟢 18 · ⚪ 466)</summary>
 
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
@@ -63,7 +63,6 @@ Klick auf einen Gerätetyp öffnet seine Modelle.
 | `H2800` | Monitor Light Bar | ⚪ | v2.33.0 |
 | `H2A40` | TV Backlight 3 | ⚪ | v2.33.0 |
 | `H2A41` | TV Backlight 3 | ⚪ | v2.33.0 |
-| `H3001` | bluetooth-only solar string lights | ⚪ | v2.33.0 |
 | `H30D0` | Bulb String Lights | ⚪ | v2.33.0 |
 | `H30D1` | Bulb String Lights | ⚪ | v2.33.0 |
 | `H3200` | Smart Light | ⚪ | v2.33.0 |
@@ -555,7 +554,6 @@ Klick auf einen Gerätetyp öffnet seine Modelle.
 | `H5174` | Thermo-Hygrometer | ⚪ | v2.33.0 |
 | `H5177` | Thermo-Hygrometer | ⚪ | v2.33.0 |
 | `H5179` | Wifi Thermometer | ✅ | v2.0.0 |
-| `H5183` | Thermo-Hygrometer | ⚪ | v2.33.0 |
 | `H5190` | Thermo-Hygrometer | ⚪ | v2.33.0 |
 | `H5191` | Meat Thermometer | ⚪ | v2.39.0 |
 | `H5192` | Meat Thermometer | ⚪ | v2.39.0 |
@@ -565,6 +563,7 @@ Klick auf einen Gerätetyp öffnet seine Modelle.
 | `H5199` | Meat Thermometer | ⚪ | v2.39.0 |
 | `H5220` | same broadcast format as the H5101 family | ⚪ | v2.33.0 |
 | `H5310` | Thermo-Hygrometer | ⚪ | v2.33.0 |
+| `H5610` | Meat Thermometer | ⚪ | v2.40.0 |
 | `R5112` | the refreshed H5112 | ⚪ | v2.33.0 |
 
 </details>
@@ -598,10 +597,10 @@ Klick auf einen Gerätetyp öffnet seine Modelle.
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
 | `H7130` | Smart Space Heater | ⚪ | v2.0.0 |
-| `H7131` | Smart Space Heater (mit Nachtlicht) | ⚪ | v2.0.0 |
+| `H7131` | Smart Space Heater (with night light) | ⚪ | v2.0.0 |
 | `H7132` | Smart Space Heater | ⚪ | v2.0.0 |
-| `H7133` | Smart Space Heater (mit Nachtlicht) | ⚪ | v2.0.0 |
-| `H7134` | Smart Space Heater (mit Nachtlicht) | ⚪ | v2.0.0 |
+| `H7133` | Smart Space Heater (with night light) | ⚪ | v2.0.0 |
+| `H7134` | Smart Space Heater (with night light) | ⚪ | v2.0.0 |
 | `H7135` | Smart Space Heater | ⚪ | v2.0.0 |
 | `H7136` | Space Heater | ⚪ | v2.39.0 |
 | `H7137` | Space Heater | ⚪ | v2.33.0 |
@@ -810,4 +809,4 @@ direkt nutzbar.
 
 ---
 
-*Diese Seite ist automatisch generiert. 630 Einträge*
+*Diese Seite ist automatisch generiert. 629 Einträge*
