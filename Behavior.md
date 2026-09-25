@@ -231,13 +231,17 @@ If the adapter log shows **LAN ✗** at startup, none of your lights responded t
 
 Not every Govee model supports the local API. See Govee's [LAN-supported device list](https://app-h5.govee.com/user-manual/wlan-guide) for supported models.
 
-If the device IS in the supported list but still shows no LAN: make sure your ioBroker server and the Govee device are on the **same network/subnet** and that UDP multicast traffic (port 4001/4002/4003) is not blocked by your router or firewall. A light in another subnet can be reached with **Additional scan addresses** in the settings (see [Setup](Setup#lights-in-another-subnet)).
+If the device IS in the supported list but still shows no LAN: make sure your ioBroker server and the Govee device are on the **same network/subnet** and that UDP multicast traffic (port 4001/4002/4003) is not blocked by your router or firewall. For lights in a routed network see [Setup](Setup#lights-in-another-subnet).
 
 ### Cloud rate-limit ("rate-limited by Govee")
 
-Govee limits the Cloud API per device and per account (v2: 30 state/scene reads a minute and 2 commands a second per device, 30 device-list calls a minute and 12 commands a second per account; the v2 documentation names no daily limit, the adapter keeps a safety counter of 9 000 calls a day and 90 per appliance). If the adapter trips its daily counter, the Cloud channel goes red and `info.cloudConnected` flips to `false` until the next UTC midnight; the adapter still works on LAN. The ready-summary then shows the concrete reason (`rate-limited by Govee — will retry`), not a generic Cloud error.
+Govee limits the Cloud API per device and per account (v2: 30 state/scene reads a minute and 2 commands a second per device, 30 device-list calls a minute and 12 commands a second per account; the v2 documentation names no daily limit, the adapter keeps a safety counter of 9 000 calls a day and 90 per appliance). A 429 answer ("too many requests") is no outage — Govee answered. If the Cloud is not connected at start-up because of it, the ready-summary names the reason (`rate-limited by Govee — will retry`). If the adapter trips its own daily counter, it skips further Cloud calls until the daily reset (UTC midnight): a command over the Cloud then fails with "Daily Govee Cloud budget is used up" and stays unconfirmed, LAN keeps working. `info.cloudConnected` stays as it is, because Govee itself is reachable.
 
 Writing `true` to `devices.<sku_shortid>.snapshots.refresh_cloud` repeatedly is the most common trigger — that re-pulls the device list and a couple of libraries, ~5–7 Cloud calls per click. Since v2.7.0 the refresh button lives *per device* (under each `snapshots/` channel) — there is no global `info.refresh_cloud_data` anymore. Hold off until the next day if the day-limit hit.
+
+### Govee Cloud not reachable
+
+If the adapter cannot reach the Govee server (no answer, no internet, DNS, firewall, certificate, or a 5xx server error), one failed call does not count yet — Govee drops single calls now and then. When a second call fails at least a minute after the first, with none getting through in between, the Cloud counts as down: `info.cloudConnected` and `groups.info.online` turn `false`, the log says once "Govee Cloud not reachable since …", and lights without LAN no longer keep `info.connection` green. The first accepted answer turns everything back to `true` ("Govee Cloud reachable again"). A command that could not be sent in that time stays unconfirmed — the value shows red in the object tree, the way ioBroker shows a command without feedback. The adapter deletes nothing and sends no extra calls; it only notices an outage through calls that run anyway (switching, scenes, the regular check of lights without LAN).
 
 ### App version
 

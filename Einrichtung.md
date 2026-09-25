@@ -97,7 +97,7 @@ Bei mehreren Netzwerk-Interfaces (WLAN *und* LAN, oder mehrere VLANs) lauscht de
 
 ## Lampen in einem anderen Subnetz
 
-Die Suche fragt auf vier Wegen gleichzeitig: die Govee-Multicast-Adresse, die Broadcast-Adresse, jede Lampe, die der Adapter schon kennt, und die **Zusätzlichen Suchadressen** aus den Einstellungen (IPv4-Adressen, durch Kommas getrennt). Letzteres ist für Lampen in einem anderen Subnetz oder hinter einem Router, der Multicast und Broadcast blockt — normalerweise bleibt das Feld leer.
+Die Suche fragt auf drei Wegen gleichzeitig: die Govee-Multicast-Adresse, die Broadcast-Adresse des Netzes der gewählten Netzwerkkarte (bei „alle Interfaces“ das Netz jeder Karte) und jede Lampe, die der Adapter schon kennt. Gesucht wird nur dort, wo ioBroker selbst eine Netzwerkkarte hat. Liegen die Lampen in einem gerouteten Netz (zum Beispiel einem eigenen IoT-VLAN), gibt es zwei Wege: ioBroker bekommt in diesem Netz eine eigene Schnittstelle, oder der Router leitet Multicast und Broadcast auf den Ports 4001/4002 weiter (Multicast-Relay). Die Einstellung „Zusätzliche Suchadressen“ aus 2.40.0 gibt es seit 2.41.0 nicht mehr.
 
 ## Ports
 

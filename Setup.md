@@ -97,7 +97,7 @@ If you have multiple network interfaces (Wi-Fi *and* Ethernet, or multiple VLANs
 
 ## Lights in another subnet
 
-Discovery asks four ways at once: the Govee multicast address, the broadcast address, every light the adapter has seen before, and the **Additional scan addresses** from the settings (IPv4 addresses, separated by commas). The last one is for lights in another subnet or behind a router that blocks multicast and broadcast — normally it stays empty.
+Discovery asks three ways at once: the Govee multicast address, the broadcast address of the selected network interface's network (every card's network for "all interfaces"), and every light the adapter has seen before. The adapter only searches where ioBroker itself has a network interface. If the lights sit in a routed network (a separate IoT VLAN, for example), there are two ways: give ioBroker its own interface in that network, or let the router forward multicast and broadcast on ports 4001/4002 (multicast relay). The "Additional scan addresses" setting of 2.40.0 is gone since 2.41.0.
 
 ## Ports
 
