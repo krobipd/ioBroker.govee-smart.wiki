@@ -4,9 +4,9 @@
 
 ## Folder naming
 
-Device folders use **`sku_shortid`** — for example `h61be_1d6f`. The human-readable name from the Govee Home app is stored in `common.name` and in `info.name`, but the folder id stays stable.
+Device folders use **`sku-shortid`** — for example `h61be-1d6f`. Two devices of one model that end in the same four characters get a folder each — the second one carries its whole device id. The human-readable name from the Govee Home app is stored in `common.name` and in `info.name`, but the folder id stays stable.
 
-**Why:** Names in the Govee Home app can change. If the folder id changed with them, all your scripts and visualisations would break on every rename. The `sku_shortid` is rock-solid.
+**Why:** Names in the Govee Home app can change. If the folder id changed with them, all your scripts and visualisations would break on every rename. The `sku-shortid` is rock-solid.
 
 **How to navigate:** in ioBroker Objects, the human name is shown next to the folder — you don't have to memorise the id.
 
@@ -167,7 +167,7 @@ The adapter pulls snapshots, scenes, device capabilities and sensor readings fro
 
 ### Delay for new data
 
-A change made in the Govee Home app (new snapshot, renamed scene, new capability after a firmware update) is sometimes visible through the API immediately, sometimes only after a few seconds to a few minutes. If something you expect doesn't show up: wait briefly and trigger a refresh (write `true` to `devices.<sku_shortid>.snapshots.refresh_cloud`). Once Govee delivers the data, the adapter picks it up automatically.
+A change made in the Govee Home app (new snapshot, renamed scene, new capability after a firmware update) is sometimes visible through the API immediately, sometimes only after a few seconds to a few minutes. If something you expect doesn't show up: wait briefly and trigger a refresh (write `true` to `devices.<sku-shortid>.snapshots.refresh_cloud`). Once Govee delivers the data, the adapter picks it up automatically.
 
 ### No reverse channel for app and remote actions
 
@@ -237,7 +237,7 @@ If the device IS in the supported list but still shows no LAN: make sure your io
 
 Govee limits the Cloud API per device and per account (v2: 30 state/scene reads a minute and 2 commands a second per device, 30 device-list calls a minute and 12 commands a second per account; the v2 documentation names no daily limit, the adapter keeps a safety counter of 9 000 calls a day and 90 per appliance). A 429 answer ("too many requests") is no outage — Govee answered. If the Cloud is not connected at start-up because of it, the ready-summary names the reason (`rate-limited by Govee — will retry`). If the adapter trips its own daily counter, it skips further Cloud calls until the daily reset (UTC midnight): a command over the Cloud then fails with "Daily Govee Cloud budget is used up" and stays unconfirmed, LAN keeps working. `info.cloudConnected` stays as it is, because Govee itself is reachable.
 
-Writing `true` to `devices.<sku_shortid>.snapshots.refresh_cloud` repeatedly is the most common trigger — that re-pulls the device list and a couple of libraries, ~5–7 Cloud calls per click. Since v2.7.0 the refresh button lives *per device* (under each `snapshots/` channel) — there is no global `info.refresh_cloud_data` anymore. Hold off until the next day if the day-limit hit.
+Writing `true` to `devices.<sku-shortid>.snapshots.refresh_cloud` repeatedly is the most common trigger — that re-pulls the device list and a couple of libraries, ~5–7 Cloud calls per click. Since v2.7.0 the refresh button lives *per device* (under each `snapshots/` channel) — there is no global `info.refresh_cloud_data` anymore. Hold off until the next day if the day-limit hit.
 
 ### Govee Cloud not reachable
 

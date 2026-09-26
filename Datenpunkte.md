@@ -17,11 +17,11 @@ govee-smart.0.
 ├── info.devicesAllOnline            (true nur, solange jedes bekannte Gerät erreichbar ist)
 ├── info.verificationPending         (true, solange Govee auf einen Bestätigungscode wartet)
 ├── info.manualSyncDevices         (Schalter — `true` schreiben holt die Geräteliste frisch von Govee)
-├── devices.<sku_shortid>.…          (ein Ordner pro Gerät, siehe unten)
+├── devices.<sku-shortid>.…          (ein Ordner pro Gerät, siehe unten)
 └── groups.…                         (Gruppen aus der Govee Home App, nur mit MQTT-Credentials)
 ```
 
-`<sku_shortid>` ist der Govee-Produktcode plus die letzten vier Hex-Zeichen der Geräte-ID, z.B. `h61be_1d6f`. Ordner-IDs sind stabil; eine Umbenennung in der Govee-App ändert den Anzeigenamen des Geräts — `info.name` und das Geräteobjekt selbst — nie die Ordner-ID. Seit v2.38.0 erreicht das auch ein Gerät, das schon da ist: der App-Name ist der Name, den der Adapter für das Gerät führt, deshalb wird eine Umbenennung im ioBroker-Objektbaum beim nächsten Start zurückgesetzt. Umbenannt wird in der Govee-Home-App — oder per Alias unter `0_userdata`.
+`<sku-shortid>` ist der Govee-Produktcode, ein Bindestrich und die letzten vier Zeichen der Geräte-ID, z.B. `h61be-1d6f` (seit v3.0.0; bis v2.41.0 mit Unterstrich — der erste Start von v3.0.0 zieht jeden Baum einmal um, samt Werten, Aufzeichnungs-Einstellungen, Räumen, Funktionen und Aliasen). Enden zwei Geräte eines Modells auf dieselben vier Zeichen, bekommt das zweite seine ganze Geräte-ID. Ordner-IDs sind stabil; eine Umbenennung in der Govee-App ändert den Anzeigenamen des Geräts — `info.name` und das Geräteobjekt selbst — nie die Ordner-ID. Seit v2.38.0 erreicht das auch ein Gerät, das schon da ist: der App-Name ist der Name, den der Adapter für das Gerät führt, deshalb wird eine Umbenennung im ioBroker-Objektbaum beim nächsten Start zurückgesetzt. Umbenannt wird in der Govee-Home-App — oder per Alias unter `0_userdata`.
 
 ### Die drei Summen-Datenpunkte
 
@@ -35,7 +35,7 @@ Zwei Details, die dazugehören:
 ## Lights
 
 ```
-devices.h61be_1d6f.
+devices.h61be-1d6f.
 ├── info.name / .model / .serial / .ip
 ├── info.online / .type
 ├── control.power / .brightness / .color_rgb / .color_temperature
@@ -64,7 +64,7 @@ devices.h61be_1d6f.
 ## Sensoren und Appliances
 
 ```
-devices.h5179_3c1b.
+devices.h5179-3c1b.
 ├── info.name / .model / .serial / .online
 ├── info.gateway                                          (nur bei Sensoren über ein Govee-Gateway — zeigt das Gateway statt eines leeren IP-Feldes)
 ├── control.power / .target_temperature / .humidity / .work_mode / .mode_value / …   (nur was das Gerät freigibt)
@@ -83,14 +83,14 @@ Sensoren und Appliances haben kein LAN-Protokoll — Werte kommen alle 2 Minuten
 ```
 groups.
 ├── info.online                      (true wenn die Cloud-Verbindung steht)
-└── basegroup_1311.
+└── basegroup-1311.
     ├── info.name / .members / .membersUnreachable
     ├── control.power / .brightness / .color_rgb / .color_temperature   (Fan-Out auf Mitglieder)
     ├── scenes.light_scene           (Schnittmenge aller Mitglieder)
     └── music.music_mode             (Schnittmenge aller Mitglieder)
 ```
 
-`basegroup_<id>` ist eine Gruppe aus der Govee Home App. Der Adapter bildet die Capability-Schnittmenge der Mitglieder und legt nur States an, die alle Mitglieder beherrschen — keine halb-funktionierenden Befehle.
+`basegroup-<id>` ist eine Gruppe aus der Govee Home App. Der Adapter bildet die Capability-Schnittmenge der Mitglieder und legt nur States an, die alle Mitglieder beherrschen — keine halb-funktionierenden Befehle.
 
 ## Konventionen
 

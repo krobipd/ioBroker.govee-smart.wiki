@@ -14,10 +14,10 @@ Diese Seite behandelt alles **außer Lampen** — Govee-Thermometer, Heizgeräte
 
 ## State-Tree
 
-Ein typischer Sensor oder eine Appliance landet unter `devices.<sku>_<id>` mit diesen Channels:
+Ein typischer Sensor oder eine Appliance landet unter `devices.<sku>-<id>` mit diesen Channels:
 
 ```
-devices.h5179_aabb.
+devices.h5179-aabb.
 ├── info.name / .model / .serial / .online
 ├── control.power / .target_temperature / .work_mode / .mode_value / …  (nur was das Gerät wirklich bietet)
 ├── sensor.temperature / .humidity / .battery / .co2   (nur wenn das Gerät sie meldet)
@@ -40,6 +40,11 @@ Die Cloud wird einmal beim Start gefragt, für die Werte, die das Gerät noch ni
 (darunter die Luftqualität, bis ein Bericht sie sich ändern zeigt). Andere Haushaltsgeräte bekommen
 das, sobald ein Diagnosebericht ihre Meldungen zeigt.
 
+Dieselbe Meldung trägt den Ladestand der Akku-Tischlampe H1741 (seit v3.0.0), in `sensor.battery`.
+Govee meldet einen voll geladenen Akku mit etwa 80 Prozent, nicht 100 — der Datenpunkt zeigt die Zahl,
+wie sie kommt. Sobald die Lampe in ihren Akku-Sparmodus wechselt, meldet sie nichts mehr, und der
+letzte Stand bleibt bis zur nächsten Meldung stehen.
+
 `info.online` spiegelt, was Govee zum Gerät meldet — die Kontoliste, die Zustandsabfrage beim Start, Cloud-Ereignisse und die eigene Statusmeldung des Geräts. Seit v2.1.0 trackt der State beide Kanäle — Werte werden nur weiterhin aktualisiert solange `info.online = true`. Solange der Adapter selbst gestoppt ist, gilt jedes Gerät unabhängig davon als offline — siehe [Verhalten](Verhalten#was-beim-stoppen-des-adapters-passiert).
 
 ## Wie Updates ankommen
@@ -49,7 +54,7 @@ das, sobald ein Diagnosebericht ihre Meldungen zeigt.
 | **App-API-Poll** | alle 2 Minuten | H5179 Thermometer Temperatur/Luftfeuchtigkeit/Batterie |
 | **OpenAPI-MQTT-Push** | sofort wenn verbunden | "kein Wasser im Tank"-Event vom Luftbefeuchter |
 | **Cloud-REST-Poll** | bei Bedarf (Fallback beim Schreiben) | Ziel-Temperatur an ein Heizgerät senden |
-| **Statusmeldung des Geräts** (Konto-Login) | sofort, bei jeder Änderung — je Modell dekodiert, H7127 seit v2.35.0 | Modus, Stufe und Filterlebensdauer eines Luftreinigers |
+| **Statusmeldung des Geräts** (Konto-Login) | sofort, bei jeder Änderung — je Modell dekodiert, H7127 seit v2.35.0, H1741 seit v3.0.0 | Modus, Stufe und Filterlebensdauer eines Luftreinigers; Ladestand einer Akkulampe |
 
 Der 2-Minuten-Takt der App-API ist fix. Wer schnellere Sensor-Updates will: OpenAPI-MQTT liefert Events — aber Govee pusht nur bei *Änderung*, nicht periodisch.
 

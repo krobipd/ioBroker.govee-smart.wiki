@@ -17,11 +17,11 @@ govee-smart.0.
 ├── info.devicesAllOnline            (true only while every known device is reachable)
 ├── info.verificationPending         (true while Govee is waiting for a verification code)
 ├── info.manualSyncDevices         (button — write `true` to pull a fresh device list from Govee)
-├── devices.<sku_shortid>.…          (one folder per device, see below)
+├── devices.<sku-shortid>.…          (one folder per device, see below)
 └── groups.…                         (Govee Home app groups, only when MQTT credentials are present)
 ```
 
-`<sku_shortid>` is the Govee product code plus the last four hex characters of the device id, e.g. `h61be_1d6f`. Folder ids are stable; a rename in the Govee Home app changes the display name of the device — `info.name` and the device object itself — never the folder id. Since v2.38.0 that also reaches a device you already have: the app name is the adapter's name for the device, so renaming the device in the ioBroker object tree is reset at the next start. Rename it in the Govee Home app, or give the datapoint an alias under `0_userdata`.
+`<sku-shortid>` is the Govee product code, a hyphen and the last four characters of the device id, e.g. `h61be-1d6f` (since v3.0.0; up to v2.41.0 with an underscore — the first start of v3.0.0 moves every tree once, with values, recording settings, rooms, functions and aliases). Should two devices of one model end in the same four characters, the second one gets its whole device id. Folder ids are stable; a rename in the Govee Home app changes the display name of the device — `info.name` and the device object itself — never the folder id. Since v2.38.0 that also reaches a device you already have: the app name is the adapter's name for the device, so renaming the device in the ioBroker object tree is reset at the next start. Rename it in the Govee Home app, or give the datapoint an alias under `0_userdata`.
 
 ### The three summary datapoints
 
@@ -35,7 +35,7 @@ Two details worth knowing:
 ## Lights
 
 ```
-devices.h61be_1d6f.
+devices.h61be-1d6f.
 ├── info.name / .model / .serial / .ip
 ├── info.online / .type
 ├── control.power / .brightness / .color_rgb / .color_temperature
@@ -64,7 +64,7 @@ devices.h61be_1d6f.
 ## Sensors and appliances
 
 ```
-devices.h5179_3c1b.
+devices.h5179-3c1b.
 ├── info.name / .model / .serial / .online
 ├── info.gateway                                          (only for sensors that talk through a Govee gateway — shows the gateway instead of an empty IP field)
 ├── control.power / .target_temperature / .humidity / .work_mode / .mode_value / …   (only what the device exposes)
@@ -83,14 +83,14 @@ Sensors and appliances have no LAN protocol — readings come from the App API e
 ```
 groups.
 ├── info.online                      (true while the Cloud channel is up)
-└── basegroup_1311.
+└── basegroup-1311.
     ├── info.name / .members / .membersUnreachable
     ├── control.power / .brightness / .color_rgb / .color_temperature   (fan-out to members)
     ├── scenes.light_scene           (intersection across members)
     └── music.music_mode             (intersection across members)
 ```
 
-`basegroup_<id>` is a Govee Home app group. The adapter computes the capability intersection of the members and only exposes states that all members support — no half-broken commands.
+`basegroup-<id>` is a Govee Home app group. The adapter computes the capability intersection of the members and only exposes states that all members support — no half-broken commands.
 
 ## Conventions
 

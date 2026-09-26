@@ -71,13 +71,13 @@ Those "save current state" buttons in the Govee Home app? Those are what end up 
 - **Requires:** API key (the list comes from Cloud)
 - **Activation:** Locally over LAN when possible, Cloud fallback otherwise
 - **You cannot create or delete Cloud snapshots from ioBroker** — that is app-only
-- **New snapshot in the Govee Home app?** Write `true` to `devices.<sku_shortid>.snapshots.refresh_cloud` — the adapter re-fetches scene and snapshot lists *plus* the scene/music/DIY libraries for that specific device, so newly rolled-out Govee scenes and snapshots show up too without a restart
+- **New snapshot in the Govee Home app?** Write `true` to `devices.<sku-shortid>.snapshots.refresh_cloud` — the adapter re-fetches scene and snapshot lists *plus* the scene/music/DIY libraries for that specific device, so newly rolled-out Govee scenes and snapshots show up too without a restart
 
 ### Local snapshots
 
 Local snapshots are created and managed by *this adapter*. They live on your ioBroker server, independent of the Govee Cloud.
 
-**Stored with the device, included in `iob backup` / BackItUp.** Since v2.37.0 a device's local snapshots live on its own device object (`govee-smart.0.devices.<sku_shortid>`, field `native.localSnapshots`) — where the device goes, its snapshots go, and the standard ioBroker backup (`iob backup`) and BackItUp pack them up with every other object. v2.11.0–v2.36.0 kept them as files in a `snapshots` folder at the top of the object tree, and versions before v2.11.0 under `iobroker-data/govee-smart.0/snapshots/` outside the backup scope; the first start of v2.37.0 carries whatever it finds in either place over to the device objects and removes the folder (log line `Local snapshots moved into their device objects ...`).
+**Stored with the device, included in `iob backup` / BackItUp.** Since v2.37.0 a device's local snapshots live on its own device object (`govee-smart.0.devices.<sku-shortid>`, field `native.localSnapshots`) — where the device goes, its snapshots go, and the standard ioBroker backup (`iob backup`) and BackItUp pack them up with every other object. v2.11.0–v2.36.0 kept them as files in a `snapshots` folder at the top of the object tree, and versions before v2.11.0 under `iobroker-data/govee-smart.0/snapshots/` outside the backup scope; the first start of v2.37.0 carries whatever it finds in either place over to the device objects and removes the folder (log line `Local snapshots moved into their device objects ...`).
 
 **Four datapoints work together:**
 

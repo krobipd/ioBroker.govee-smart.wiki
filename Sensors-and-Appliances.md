@@ -14,10 +14,10 @@ This page covers everything **except lights** — Govee thermometers, heaters, k
 
 ## State tree
 
-A typical sensor or appliance lands under `devices.<sku>_<id>` with these channels:
+A typical sensor or appliance lands under `devices.<sku>-<id>` with these channels:
 
 ```
-devices.h5179_aabb.
+devices.h5179-aabb.
 ├── info.name / .model / .serial / .online
 ├── control.power / .target_temperature / .work_mode / .mode_value / …  (only what the device actually exposes)
 ├── sensor.temperature / .humidity / .battery / .co2   (only when the device reports them)
@@ -39,6 +39,11 @@ device itself — and the adapter decodes that report instead of asking the clou
 once at start, for the values the device has not reported yet (air quality among them, until a report
 shows it changing). Other appliance models get this as soon as a diagnostics report shows their frames.
 
+The same report carries the charge level of the H1741 battery table lamp (since v3.0.0), in
+`sensor.battery`. Govee reports a fully charged battery as about 80 percent, not 100 — the datapoint
+shows the number as it comes. Once the lamp switches to its battery saver it stops reporting, and the
+last level stays until the next report.
+
 `info.online` reflects what Govee reports about the device — the account list, the device-state query at start, cloud events and the device's own status push. From v2.1.0 it tracks both channels — readings keep updating only while `info.online` is `true`. While the adapter itself is stopped, every device is marked offline regardless — see [Behavior](Behavior#what-happens-when-the-adapter-is-stopped).
 
 ## How updates arrive
@@ -48,7 +53,7 @@ shows it changing). Other appliance models get this as soon as a diagnostics rep
 | **App API poll** | every 2 minutes | H5179 thermometer temperature/humidity/battery |
 | **OpenAPI MQTT push** | instant when connected | "no water in tank" event from a humidifier |
 | **Cloud REST poll** | on demand (state-write fallback) | sending a heater target-temperature command |
-| **Device status push** (account login) | instant, on every change — decoded per model, H7127 since v2.35.0 | an air purifier's mode, level and filter life |
+| **Device status push** (account login) | instant, on every change — decoded per model, H7127 since v2.35.0, H1741 since v3.0.0 | an air purifier's mode, level and filter life; a battery lamp's charge level |
 
 The two-minute App-API poll is fixed. If you want faster sensor updates, OpenAPI MQTT delivers events — but Govee only pushes events for *change* of state, not periodic readings.
 

@@ -782,7 +782,7 @@ hast du echte Daten — und unser Adapter wird mit jedem Bericht besser.
 2. Häkchen setzen: **„Experimentelle Geräte-Unterstützung aktivieren"**
 3. Speichern → Adapter startet neu
 4. Nach 1-2 Minuten: dein Gerät erscheint im Object-Browser unter
-   `govee-smart.0.devices.<sku>_<id>`
+   `govee-smart.0.devices.<sku>-<id>`
 5. Probier die Funktionen durch (Power, Helligkeit, Farbe, Modes — was
    dein Gerät eben kann)
 

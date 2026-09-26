@@ -4,9 +4,9 @@
 
 ## Ordnernamen
 
-Geräteordner heißen **`sku_shortid`** — also z.B. `h61be_1d6f`. Der Name aus der Govee Home App steht in `common.name` und in `info.name`, aber die Ordner-ID bleibt stabil.
+Geräteordner heißen **`sku-shortid`** — also z.B. `h61be-1d6f`. Zwei Geräte eines Modells, die auf dieselben vier Zeichen enden, bekommen je einen Ordner — das zweite trägt seine ganze Geräte-ID. Der Name aus der Govee Home App steht in `common.name` und in `info.name`, aber die Ordner-ID bleibt stabil.
 
-**Warum:** Namen in der Govee Home App kann man jederzeit ändern. Würde sich die Ordner-ID mitändern, würden alle Skripte und Visualisierungen beim Umbenennen brechen. `sku_shortid` ist felsenfest.
+**Warum:** Namen in der Govee Home App kann man jederzeit ändern. Würde sich die Ordner-ID mitändern, würden alle Skripte und Visualisierungen beim Umbenennen brechen. `sku-shortid` ist felsenfest.
 
 **Navigation:** In ioBroker Objekte steht der Klartext-Name neben dem Ordner — du musst dir die ID nicht merken.
 
@@ -176,7 +176,7 @@ Der Adapter holt Snapshots, Szenen, Geräte-Capabilities und Sensorwerte von Gov
 
 ### Verzögerung bei neuen Daten
 
-Eine Änderung in der Govee Home App (neuer Snapshot, umbenannte Szene, neue Capability nach Firmware-Update) ist über die API manchmal sofort sichtbar, manchmal erst nach ein paar Sekunden bis wenigen Minuten. Wenn etwas Erwartetes nicht auftaucht: kurz warten und einen Refresh triggern (`devices.<sku_shortid>.snapshots.refresh_cloud` auf `true` schreiben). Sobald Govee die Daten ausliefert, übernimmt der Adapter sie automatisch.
+Eine Änderung in der Govee Home App (neuer Snapshot, umbenannte Szene, neue Capability nach Firmware-Update) ist über die API manchmal sofort sichtbar, manchmal erst nach ein paar Sekunden bis wenigen Minuten. Wenn etwas Erwartetes nicht auftaucht: kurz warten und einen Refresh triggern (`devices.<sku-shortid>.snapshots.refresh_cloud` auf `true` schreiben). Sobald Govee die Daten ausliefert, übernimmt der Adapter sie automatisch.
 
 ### Kein Rückkanal für App- und Fernbedienungs-Aktionen
 
@@ -246,7 +246,7 @@ Wenn das Gerät in der Liste steht aber trotzdem kein LAN zeigt: sicherstellen d
 
 Govee limitiert die Cloud-API je Gerät und je Konto (v2: 30 Zustands-/Szenenabrufe pro Minute und 2 Befehle pro Sekunde je Gerät, 30 Gerätelisten-Abrufe pro Minute und 12 Befehle pro Sekunde je Konto; ein Tageslimit nennt die v2-Doku nicht, der Adapter führt einen Sicherheitszähler von 9 000 Aufrufen pro Tag und 90 je Haushaltsgerät). Antwortet Govee mit 429 („zu viele Aufrufe“), ist das kein Ausfall — Govee hat geantwortet. Ist die Cloud beim Start deshalb noch nicht verbunden, nennt die Ready-Zusammenfassung den Grund (`rate-limited by Govee — will retry`). Reißt der Adapter seinen eigenen Tageszähler, lässt er weitere Cloud-Aufrufe bis zum täglichen Reset (UTC-Mitternacht) aus: ein Befehl über die Cloud scheitert dann mit „Daily Govee Cloud budget is used up“ und bleibt unbestätigt, LAN läuft weiter. `info.cloudConnected` bleibt dabei unverändert, denn Govee selbst ist erreichbar.
 
-Häufigster Auslöser: `devices.<sku_shortid>.snapshots.refresh_cloud` mehrfach auf `true` setzen — das holt Geräteliste plus ein paar Bibliotheken neu, ~5–7 Cloud-Calls pro Klick. Seit v2.7.0 hängt der Refresh-Button *pro Gerät* unter dessen `snapshots/`-Channel — den alten globalen `info.refresh_cloud_data` gibt es nicht mehr. Bei erreichtem Tageslimit bis zum nächsten Tag warten.
+Häufigster Auslöser: `devices.<sku-shortid>.snapshots.refresh_cloud` mehrfach auf `true` setzen — das holt Geräteliste plus ein paar Bibliotheken neu, ~5–7 Cloud-Calls pro Klick. Seit v2.7.0 hängt der Refresh-Button *pro Gerät* unter dessen `snapshots/`-Channel — den alten globalen `info.refresh_cloud_data` gibt es nicht mehr. Bei erreichtem Tageslimit bis zum nächsten Tag warten.
 
 ### Govee-Cloud nicht erreichbar
 
