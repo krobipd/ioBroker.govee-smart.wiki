@@ -14,9 +14,9 @@ Erfahrungsbericht eines Anwenders liegt vor. Weitere Tests erwünscht.
 
 ### ⚪ Experimentell
 Ungetestet, es liegen noch keine Erfahrungsberichte vor.
-Standardmäßig deaktiviert — wenn du es ausprobieren willst, in der
-Adapter-Konfiguration aktivieren. Dabei können Probleme auftreten oder
-einzelne Funktionen fehlen.
+Das Gerät läuft wie jedes andere; Korrekturen, die der Katalog für das Modell
+mitbringt (falls vorhanden), bleiben aus, bis du die experimentelle
+Unterstützung in der Adapter-Konfiguration einschaltest.
 
 ## Geräte-Liste
 
@@ -776,15 +776,16 @@ Klick auf einen Gerätetyp öffnet seine Modelle.
 Wir haben dein Gerät noch nicht selbst getestet. Wenn du es ausprobierst,
 hast du echte Daten — und unser Adapter wird mit jedem Bericht besser.
 
-### Aktivieren
+### Ausprobieren
 
-1. Adapter-Konfiguration öffnen (govee-smart in der ioBroker Instanzen-Liste)
-2. Häkchen setzen: **„Experimentelle Geräte-Unterstützung aktivieren"**
-3. Speichern → Adapter startet neu
-4. Nach 1-2 Minuten: dein Gerät erscheint im Object-Browser unter
-   `govee-smart.0.devices.<sku>-<id>`
-5. Probier die Funktionen durch (Power, Helligkeit, Farbe, Modes — was
+1. Dein Gerät steht schon im Object-Browser unter
+   `govee-smart.0.devices.<sku>-<id>` — dafür braucht es keinen Schalter
+2. Probier die Funktionen durch (Power, Helligkeit, Farbe, Modes — was
    dein Gerät eben kann)
+3. Stimmt etwas nicht (ein Bereich, ein Wert): in der Adapter-Konfiguration
+   **„Experimentelle Geräte-Unterstützung aktivieren"** ankreuzen und
+   speichern — der Adapter startet neu und wendet die Korrekturen an, die der
+   Katalog für dein Modell mitbringt, falls es welche gibt
 
 ### Daten exportieren und teilen
 
@@ -804,8 +805,8 @@ willst: gerne ein Pull-Request gegen `devices.json`. Details in
 ### Was passiert mit deinem Bericht
 
 Sobald wir Diagnostics von deinem Gerät haben, wandert es im nächsten Release
-auf 🟢 **User-bestätigt** — dann ist es für alle ohne Sonder-Aktivierung
-direkt nutzbar.
+auf 🟢 **User-bestätigt** — seine Korrekturen gelten dann für alle, ohne den
+experimentellen Schalter.
 
 ---
 

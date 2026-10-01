@@ -14,8 +14,9 @@ One user has reported success with diagnostics. More tests welcome.
 
 ### ⚪ Experimental
 Untested, no user reports yet.
-Disabled by default — to try it, enable it in the adapter configuration.
-Problems or missing functions are possible.
+The device works like any other; corrections the catalog carries for the
+model (if any) stay off until you enable experimental support in the
+adapter configuration.
 
 ## Device list
 
@@ -775,15 +776,16 @@ Click a device type to unfold its models.
 We haven't tested your device ourselves yet. If you try it, you have
 real data — and the adapter improves with every report.
 
-### Enable
+### Try it
 
-1. Open the adapter configuration (govee-smart in the ioBroker instance list)
-2. Tick **"Enable experimental device support"**
-3. Save → adapter restarts
-4. After 1–2 minutes: your device appears in the object browser under
-   `govee-smart.0.devices.<sku>-<id>`
-5. Try the functions (power, brightness, color, modes — whatever your
+1. Your device is already in the object browser under
+   `govee-smart.0.devices.<sku>-<id>` — no switch needed for that
+2. Try the functions (power, brightness, color, modes — whatever your
    device supports)
+3. If something is off (a range, a value): tick **"Enable experimental
+   device support"** in the adapter configuration and save — the adapter
+   restarts and applies the corrections the catalog carries for your model,
+   if there are any
 
 ### Export data and share
 
@@ -803,7 +805,7 @@ a pull request against `devices.json` is welcome — see
 ### What happens with your report
 
 Once we have diagnostics from your device, it moves to 🟢 **User-confirmed**
-in the next release — then it's directly usable for everyone without the
+in the next release — its corrections then apply for everyone, without the
 experimental toggle.
 
 ---
