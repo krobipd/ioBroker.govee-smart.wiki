@@ -23,7 +23,7 @@ adapter configuration.
 Click a device type to unfold its models.
 
 <details>
-<summary><b>Lights</b> · 494 models (✅ 10 · 🟢 18 · ⚪ 466)</summary>
+<summary><b>Lights</b> · 497 models (✅ 10 · 🟢 18 · ⚪ 469)</summary>
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
@@ -179,6 +179,8 @@ Click a device type to unfold its models.
 | `H6109` | Smart Light | ⚪ | v2.33.0 |
 | `H610A` | Light Strip | ⚪ | v2.30.0 |
 | `H610B` | Smart Light | ⚪ | v2.33.0 |
+| `H610E` | Smart Light | ⚪ | v3.2.0 |
+| `H610F` | Smart Light | ⚪ | v3.2.0 |
 | `H6110` | Smart Light | ⚪ | v2.30.0 |
 | `H6113` | Car Light | ⚪ | v2.33.0 |
 | `H6114` | Smart Light | ⚪ | v2.33.0 |
@@ -374,6 +376,7 @@ Click a device type to unfold its models.
 | `H702A` | Smart Light | ⚪ | v2.33.0 |
 | `H702B` | Smart Light | ⚪ | v2.33.0 |
 | `H702C` | Smart Light | ⚪ | v2.33.0 |
+| `H7030` | Outdoor String Lights 2 | ⚪ | v3.2.0 |
 | `H7031` | Smart Light | ⚪ | v2.33.0 |
 | `H7032` | Smart Light | ⚪ | v2.33.0 |
 | `H7033` | Smart Light | ⚪ | v2.33.0 |
@@ -644,7 +647,7 @@ Click a device type to unfold its models.
 </details>
 
 <details>
-<summary><b>Fans</b> · 12 models (✅ 0 · 🟢 1 · ⚪ 11)</summary>
+<summary><b>Fans</b> · 13 models (✅ 0 · 🟢 1 · ⚪ 12)</summary>
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
@@ -657,6 +660,7 @@ Click a device type to unfold its models.
 | `H7105` | Smart Fan | ⚪ | v2.33.0 |
 | `H7106` | Smart Fan | ⚪ | v2.33.0 |
 | `H7107` | Smart Fan | ⚪ | v2.33.0 |
+| `H7108` | Smart Fan | ⚪ | v3.2.0 |
 | `H7111` | Smart Air Circulator Fan | ⚪ | v2.16.0 |
 | `H7112` | Smart Fan | ⚪ | v2.33.0 |
 | `R1310` | Smart Fan | ⚪ | v2.33.0 |
@@ -753,12 +757,15 @@ Click a device type to unfold its models.
 </details>
 
 <details>
-<summary><b>Gateways</b> · 2 models (✅ 0 · 🟢 0 · ⚪ 2)</summary>
+<summary><b>Gateways</b> · 5 models (✅ 0 · 🟢 0 · ⚪ 5)</summary>
 
 | SKU | Govee name | Status | Since |
 | --- | --- | --- | --- |
 | `H5042` | Smart Gateway | ⚪ | v2.39.0 |
 | `H5043` | Wi-Fi Smart Gateway 2 | ⚪ | v2.39.0 |
+| `H5044` | Smart Gateway 1s | ⚪ | v3.2.0 |
+| `H5151` | Wi-Fi Gateway | ⚪ | v3.2.0 |
+| `R5044` | Smart Gateway 1s | ⚪ | v3.2.0 |
 
 </details>
 
@@ -810,4 +817,4 @@ experimental toggle.
 
 ---
 
-*This page is auto-generated. 629 entries*
+*This page is auto-generated. 636 entries*
