@@ -203,7 +203,7 @@ Im Adapter den Reiter **Experte** öffnen, auf **Diagnose** drücken, Gerät wä
 
 Ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) aufmachen, die Datei anhängen, Problem beschreiben. Das löst es meistens. Der Bericht ist anonymisiert und viel zu lang zum Einfügen — deshalb ist er eine Datei.
 
-Was die Datei enthält: Modell, Govee-Geräte-Id, LAN-Adresse, den in der Govee-Home-App vergebenen Namen, die letzten Adapter-Logzeilen und die letzten API-Antworten zu diesem Gerät. Zugangsdaten, Token und Gateway-Geheimnisse werden vor dem Schreiben maskiert; Adressen, E-Mail-Adressen und Gerätenamen ersetzt der Adapter durch gleichbleibende Marken (`device-1`, `address-local-1`, …), die nur innerhalb einer Datei gelten.
+Was die Datei enthält: Modell, Govee-Geräte-Id, LAN-Adresse, den in der Govee-Home-App vergebenen Namen, die letzten Adapter-Logzeilen und die letzten API-Antworten zu diesem Gerät. Zugangsdaten, Token und Gateway-Geheimnisse werden vor dem Schreiben maskiert; Adressen, E-Mail-Adressen und Gerätenamen ersetzt der Adapter durch gleichbleibende Marken (`name-1`, `address-1`, `mac-1`, …), die nur innerhalb einer Datei gelten.
 
 ### Schnellcheck bei typischen Symptomen
 

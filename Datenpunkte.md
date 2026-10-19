@@ -58,7 +58,7 @@ devices.h61be-1d6f.
 ├── snapshots.refresh_cloud          (`true` schreiben, um Szenen/Snapshots/Bibliotheken aus der Govee Cloud neu zu laden)
 ├── segments.count / .command        (Per-Segment Farbe und Helligkeit, siehe Segmente-Seite)
 │   └── segments.0 / .1 / …          (ein Kanal pro Segment, mit .color und .brightness)
-└── diag.lastExport / .tier            (Self-Service-Diagnostik — siehe "Diagnostik-Kanal" unten)
+└── diag.tier                         (Katalog-Status des Modells — siehe "Diagnostik-Kanal" unten)
 ```
 
 ## Sensoren und Appliances
@@ -73,7 +73,7 @@ devices.h5179-3c1b.
 ├── sensor.temperature / .humidity / .battery / .co2      (nur wenn das Gerät sie meldet)
 ├── sensor.air_quality / .filter_life_time                (Luftreiniger)
 ├── events.lack_water_event / .ice_full_event / .body_appeared_event / …   (nur wenn das Gerät solche sendet)
-└── diag.lastExport / .tier                               (gleicher Diagnostik-Kanal wie bei Lights)
+└── diag.tier                                            (gleicher Diagnostik-Kanal wie bei Lights)
 ```
 
 Sensoren und Appliances haben kein LAN-Protokoll — Werte kommen alle 2 Minuten aus der App-API, Events sofort über den OpenAPI-MQTT-Broker (wenn verbunden).
@@ -105,10 +105,10 @@ Jedes Gerät hat einen eigenen `diag/`-Unterbaum:
 
 | Datenpunkt          | Typ      | Was er tut                                                                                          |
 |---------------------|----------|-----------------------------------------------------------------------------------------------------|
-| `diag.lastExport`   | String   | Wann der letzte Bericht erzeugt wurde (ISO-Zeitstempel, UTC).                                        |
 | `diag.tier`         | String   | Ob dein Modell `verified` / `reported` / `seed` / `unknown` ist (Tabelle unten).                     |
 
-**Seit v2.29.0 ist der Bericht ein Download, kein Datenpunkt**, und seit v2.31.0 führt nur noch der
+**Der Bericht ist ein Download, nie ein Datenpunkt** — seit v3.2.0 wird nicht einmal mehr der
+Zeitpunkt des letzten Berichts geschrieben (`diag.lastExport` wird beim ersten Start entfernt). Nur der
 Reiter **Experte** dorthin: auf **Diagnose** drücken, Gerät wählen, Knopf drücken — der Browser legt
 die Datei ab. Diese Datei dann an ein GitHub-Issue anhängen; das Formular für Geräte-Unterstützung fragt
 genau danach.
@@ -127,12 +127,11 @@ reicht, um ein Problem zu finden oder ein neues Modell einzupflegen — niemand 
 dein ioBroker.
 
 **Er ist anonymisiert.** Adressen (auch die Zahlform, in der Govee die LAN-Adresse eines Geräts meldet),
-E-Mail-Adressen, Gerätenamen, WLAN-Namen und Govee-Konto-Topics werden durch gleichbleibende Marken
-ersetzt (`address-local-1`, `device-1`, `wifi-1`, `GA/topic-1`, …), Geräte- und
-Gruppenkennungen auf die letzten vier Zeichen gekürzt — dieselben vier, die im Objektbaum den
-Ordnernamen bilden. Zugangsdaten werden ganz entfernt, nicht markiert. Derselbe echte Wert bekommt *innerhalb einer Datei* immer dieselbe Marke,
-der Bericht bleibt also nachvollziehbar; zwischen zwei Dateien sind die Marken **nicht** vergleichbar.
-Die Datei erklärt das alles in ihrem eigenen Kopf.
+E-Mail-Adressen, Geräte- und Gruppennamen, deine eigenen Snapshot- und DIY-Namen, WLAN-Namen,
+Govee-Konto-Topics und Hardware-Kennungen werden durch gleichbleibende Marken ersetzt (`address-1`,
+`name-1`, `wifi-1`, `GA/topic-1`, `mac-1`, …); Govees eigene Szenennamen bleiben lesbar. Zugangsdaten
+werden ganz entfernt, nicht markiert. Derselbe echte Wert bekommt *innerhalb einer Datei* immer dieselbe
+Marke, der Bericht bleibt also nachvollziehbar; zwischen zwei Dateien sind die Marken **nicht** vergleichbar.
 
 > *Geändert in v2.29.0.* `diag.result` trug den ganzen Bericht als Text — rund 68.000 Zeichen, über
 > GitHubs Grenze für den Issue-Text, er passte also nicht mehr dorthin, wofür er gedacht war. Der

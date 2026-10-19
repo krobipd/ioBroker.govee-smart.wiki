@@ -22,7 +22,7 @@ devices.h5179-aabb.
 ├── control.power / .target_temperature / .work_mode / .mode_value / …  (only what the device actually exposes)
 ├── sensor.temperature / .humidity / .battery / .co2   (only when the device reports them)
 ├── events.lack_water_event / .ice_full_event / .body_appeared_event / .dirt_detected_event  (only when the device sends them)
-└── diag.lastExport / .tier            (self-service diagnostics — export a file and attach it)
+└── diag.tier                         (catalogue status of the model — report in the Expert tab)
 ```
 
 Channels that don't apply to a given device are simply not created — no empty `events/` channel on a thermometer. The full layout for every device type lives on the [State tree](State-Tree) page.

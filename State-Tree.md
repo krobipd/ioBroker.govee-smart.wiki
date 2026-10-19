@@ -58,7 +58,7 @@ devices.h61be-1d6f.
 ├── snapshots.refresh_cloud          (write `true` to re-fetch scenes/snapshots/libraries from the Govee Cloud)
 ├── segments.count / .command        (per-segment color and brightness, see Segments page)
 │   └── segments.0 / .1 / …          (one channel per segment, with .color and .brightness)
-└── diag.lastExport / .tier            (self-service diagnostics — see "Diagnostics channel" below)
+└── diag.tier                         (catalogue status of the model — see "Diagnostics channel" below)
 ```
 
 ## Sensors and appliances
@@ -73,7 +73,7 @@ devices.h5179-3c1b.
 ├── sensor.temperature / .humidity / .battery / .co2      (only when the device reports them)
 ├── sensor.air_quality / .filter_life_time                (air purifiers)
 ├── events.lack_water_event / .ice_full_event / .body_appeared_event / …   (only for devices that emit these)
-└── diag.lastExport / .tier                               (same diagnostics channel as lights)
+└── diag.tier                                            (same diagnostics channel as lights)
 ```
 
 Sensors and appliances have no LAN protocol — readings come from the App API every 2 minutes, events from the OpenAPI MQTT broker (instant when connected).
@@ -105,10 +105,10 @@ Each device has its own `diag/` subtree:
 
 | Datapoint           | Type     | What it does                                                                                          |
 |---------------------|----------|-------------------------------------------------------------------------------------------------------|
-| `diag.lastExport`   | string   | When the most recent report was taken (ISO timestamp, UTC).                                            |
 | `diag.tier`         | string   | Whether your model is `verified` / `reported` / `seed` / `unknown` (see table below).                  |
 
-**Since v2.29.0 the report is a download, not a datapoint**, and since v2.31.0 the adapter's
+**The report is a download, never a datapoint** — since v3.2.0 not even the time of the last report
+is written (`diag.lastExport` is removed at the first start). The adapter's
 **Expert** tab is the only way to ask for one: press **Diagnostics**, pick the device, press the
 button, and your browser saves the file. Then attach that file to a GitHub issue; the device-support
 form asks for exactly it. Nothing is kept in the instance: since v2.37.0 the adapter stores no copy of a
@@ -125,12 +125,11 @@ role, recent activity, what your last commands actually did, the last responses 
 is enough to track a problem down or add a new model — nobody needs access to your ioBroker.
 
 **It is pseudonymised.** IP addresses (also the number form Govee uses for a device's LAN address),
-mail addresses, device names, Wi-Fi network names and Govee account topics are replaced by stable
-markers (`address-local-1`, `device-1`, `wifi-1`, `GA/topic-1`, …) and device and group ids
-shortened to their last four characters — the same four the object tree uses as a folder name.
-Credentials are removed entirely, not marked.
-The same real value always maps to the same marker *inside one file*, so the report stays followable;
-markers are **not** comparable between two files. The file explains all of this in its own header.
+mail addresses, device and group names, your own snapshot and DIY scene names, Wi-Fi network names,
+Govee account topics and hardware ids are replaced by stable markers (`address-1`, `name-1`, `wifi-1`,
+`GA/topic-1`, `mac-1`, …); Govee's own scene names stay readable. Credentials are removed entirely, not
+marked. The same real value always maps to the same marker *inside one file*, so the report stays
+followable; markers are **not** comparable between two files.
 
 > *Changed in v2.29.0.* `diag.result` held the whole report as text — around 68,000 characters, past
 > GitHub's limit for an issue body, so it no longer fitted where it was meant to go. The datapoint is

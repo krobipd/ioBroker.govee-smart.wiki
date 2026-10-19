@@ -22,7 +22,7 @@ devices.h5179-aabb.
 ├── control.power / .target_temperature / .work_mode / .mode_value / …  (nur was das Gerät wirklich bietet)
 ├── sensor.temperature / .humidity / .battery / .co2   (nur wenn das Gerät sie meldet)
 ├── events.lack_water_event / .ice_full_event / .body_appeared_event / .dirt_detected_event  (nur wenn das Gerät Events sendet)
-└── diag.lastExport / .tier            (Self-Service-Diagnostik — Bericht als Datei anhängen)
+└── diag.tier                         (Katalog-Status des Modells — Bericht im Reiter Experte)
 ```
 
 Channels die für ein Gerät nicht gelten, werden nicht angelegt — kein leerer `events/`-Channel bei einem Thermometer. Den vollständigen Layout-Überblick für alle Gerätetypen findest du auf der [Datenpunkte](Datenpunkte)-Seite.

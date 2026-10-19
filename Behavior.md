@@ -194,7 +194,7 @@ Open the adapter's **Expert** tab, press **Diagnostics**, pick the device and pr
 
 Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), attach the file, describe the problem. That usually solves it. The report is pseudonymised and far too long to paste, which is why it is a file.
 
-What the file contains: the device's model, its Govee device id, its LAN address, the name you gave it in the Govee Home app, recent adapter log lines and the last API responses for that device. Credentials, tokens and gateway secrets are masked before the report is written; addresses, mail addresses and device names are replaced by stable markers (`device-1`, `address-local-1`, …) that hold only inside one file.
+What the file contains: the device's model, its Govee device id, its LAN address, the name you gave it in the Govee Home app, recent adapter log lines and the last API responses for that device. Credentials, tokens and gateway secrets are masked before the report is written; addresses, mail addresses and device names are replaced by stable markers (`name-1`, `address-1`, `mac-1`, …) that hold only inside one file.
 
 ### Common quick checks
 
