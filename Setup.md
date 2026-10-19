@@ -67,7 +67,7 @@ Since v2.25.0 the adapter settings show one **Govee connection** card instead of
 
 **Connect** signs in right away with whatever you just typed — you don't have to save first. When it reports success, save the settings so the login is kept.
 
-> The card needs **Admin 8**. The adapter declares `admin >= 8.0.14`; on an older Admin the settings page cannot render it.
+> The card needs **Admin 8**. The adapter declares `admin >= 8.2.0`; on an older Admin the settings page cannot render it.
 
 ### Govee asks for a verification code
 
