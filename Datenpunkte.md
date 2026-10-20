@@ -95,6 +95,7 @@ groups.
 ## Konventionen
 
 - **Hot Path** (`power`, `brightness`, `color_rgb`, `color_temperature`) geht über LAN, sobald LAN erreichbar ist.
+- **Farbmodus:** ein Licht ist entweder im Farb- oder im Farbtemperatur-Modus und meldet, in welchem. Im Farbmodus trägt `color_rgb` die Farbe und `color_temperature` ist leer (`null`), im Farbtemperatur-Modus umgekehrt. Manche Modelle stellen eine Farbtemperatur über die Govee-App als Weißton ein — der Adapter erkennt diese Weißtöne und füllt dann beide.
 - **Cloud-only** Datenpunkte fallen auf Cloud REST zurück, wenn LAN die Capability nicht beherrscht (Szenen werden lokal aktiviert wo möglich, siehe [Szenen und Snapshots](Szenen-und-Snapshots)).
 - **Sensor- und Event**-Datenpunkte sind read-only — Schreiben wird ignoriert.
 - **Leere Kanäle** werden automatisch entfernt. Wenn du `scenes/` nicht siehst, exponiert dein Gerät keine Szenen-Capabilities zur Cloud.
