@@ -84,6 +84,7 @@ Sensors and appliances have no LAN protocol — readings come from the App API e
 groups.
 ├── info.online                      (true while the Cloud channel is up)
 └── basegroup-1311.
+    ├── info.online                  (true while every member is reachable)
     ├── info.name / .members / .membersUnreachable
     ├── control.power / .brightness / .color_rgb / .color_temperature   (fan-out to members)
     ├── scenes.light_scene           (intersection across members)

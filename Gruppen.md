@@ -26,6 +26,7 @@ Konsequenzen:
 - Gruppenbefehle sind schnell (LAN), aber nicht exakt zeitgleich — Mitglieder reagieren im Millisekundenabstand
 - Fällt ein Mitglied aus, reagieren die anderen trotzdem
 - Nicht erreichbare Mitglieder stehen in `info.membersUnreachable` (komma-separierte `sku-shortid`s). Wenn alles erreichbar ist bleibt der State mit **leerem String** stehen — kein Datenpunkt-Flackern, kein „has no existing object"-WARN.
+- Das eigene `info.online` der Gruppe ist `true`, solange jedes Mitglied erreichbar ist, und wird `false`, sobald eines davon es nicht ist.
 
 ## Capability-Schnittmenge
 

@@ -84,6 +84,7 @@ Sensoren und Appliances haben kein LAN-Protokoll — Werte kommen alle 2 Minuten
 groups.
 ├── info.online                      (true wenn die Cloud-Verbindung steht)
 └── basegroup-1311.
+    ├── info.online                  (true, solange jedes Mitglied erreichbar ist)
     ├── info.name / .members / .membersUnreachable
     ├── control.power / .brightness / .color_rgb / .color_temperature   (Fan-Out auf Mitglieder)
     ├── scenes.light_scene           (Schnittmenge aller Mitglieder)
