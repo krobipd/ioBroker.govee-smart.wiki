@@ -38,6 +38,7 @@ Zwei Details, die dazugehören:
 devices.h61be-1d6f.
 ├── info.name / .model / .serial / .ip
 ├── info.online / .type
+├── info.tier                        (Katalog-Status des Modells — siehe "Vertrauensstufe" unten)
 ├── control.power / .brightness / .color_rgb / .color_temperature
 ├── control.gradient_toggle          (nur wenn das Gerät es kann)
 ├── control.dream_view_toggle        (nur bei Geräten mit Govees DreamView)
@@ -56,9 +57,8 @@ devices.h61be-1d6f.
 ├── snapshots.snapshot_local         (vom Adapter gespeicherte Snapshots)
 ├── snapshots.snapshot_save / .snapshot_delete   (Name schreiben zum Speichern/Löschen lokaler Snapshots)
 ├── snapshots.refresh_cloud          (`true` schreiben, um Szenen/Snapshots/Bibliotheken aus der Govee Cloud neu zu laden)
-├── segments.count / .command        (Per-Segment Farbe und Helligkeit, siehe Segmente-Seite)
-│   └── segments.0 / .1 / …          (ein Kanal pro Segment, mit .color und .brightness)
-└── diag.tier                         (Katalog-Status des Modells — siehe "Diagnostik-Kanal" unten)
+└── segments.count / .command        (Per-Segment Farbe und Helligkeit, siehe Segmente-Seite)
+    └── segments.0 / .1 / …          (ein Kanal pro Segment, mit .color und .brightness)
 ```
 
 ## Sensoren und Appliances
@@ -67,13 +67,13 @@ devices.h61be-1d6f.
 devices.h5179-3c1b.
 ├── info.name / .model / .serial / .online
 ├── info.gateway                                          (nur bei Sensoren über ein Govee-Gateway — zeigt das Gateway statt eines leeren IP-Feldes)
+├── info.tier                                             (Katalog-Status des Modells, wie bei Lights)
 ├── control.power / .target_temperature / .humidity / .work_mode / .mode_value / …   (nur was das Gerät freigibt)
 ├── control.oscillation_toggle                            (Ventilatoren, die schwenken können)
 ├── control.warm_mist_toggle                              (Luftbefeuchter, die das Wasser vor dem Vernebeln erwärmen)
 ├── sensor.temperature / .humidity / .battery / .co2      (nur wenn das Gerät sie meldet)
 ├── sensor.air_quality / .filter_life_time                (Luftreiniger)
-├── events.lack_water_event / .ice_full_event / .body_appeared_event / …   (nur wenn das Gerät solche sendet)
-└── diag.tier                                            (gleicher Diagnostik-Kanal wie bei Lights)
+└── events.lack_water_event / .ice_full_event / .body_appeared_event / …   (nur wenn das Gerät solche sendet)
 ```
 
 Sensoren und Appliances haben kein LAN-Protokoll — Werte kommen alle 2 Minuten aus der App-API, Events sofort über den OpenAPI-MQTT-Broker (wenn verbunden).
@@ -101,13 +101,17 @@ groups.
 - **Sensor- und Event**-Datenpunkte sind read-only — Schreiben wird ignoriert.
 - **Leere Kanäle** werden automatisch entfernt. Wenn du `scenes/` nicht siehst, exponiert dein Gerät keine Szenen-Capabilities zur Cloud.
 
-## Diagnostik-Kanal (diag/)
+## Vertrauensstufe und Diagnosebericht
 
-Jedes Gerät hat einen eigenen `diag/`-Unterbaum:
+Jedes Gerät zeigt den Katalog-Status seines Modells im `info`-Kanal:
 
 | Datenpunkt          | Typ      | Was er tut                                                                                          |
 |---------------------|----------|-----------------------------------------------------------------------------------------------------|
-| `diag.tier`         | String   | Ob dein Modell `verified` / `reported` / `seed` / `unknown` ist (Tabelle unten).                     |
+| `info.tier`         | String   | Ob dein Modell `verified` / `reported` / `seed` / `unknown` ist (Tabelle unten).                     |
+
+> *Verschoben in v3.3.0.* Bis v3.2.1 stand der Status als `diag.tier` in einem eigenen Kanal `diag`. Der
+> erste Start von v3.3.0 verschiebt ihn nach `info.tier` — Aufzeichnung, Aliase, Räume und Funktionen ziehen
+> mit — und entfernt den Kanal `diag`. Skripte, die `diag.tier` lesen, müssen angepasst werden.
 
 **Der Bericht ist ein Download, nie ein Datenpunkt** — seit v3.2.0 wird nicht einmal mehr der
 Zeitpunkt des letzten Berichts geschrieben (`diag.lastExport` wird beim ersten Start entfernt). Nur der
@@ -142,7 +146,7 @@ Marke, der Bericht bleibt also nachvollziehbar; zwischen zwei Dateien sind die M
 
 > *Umbenannt in v2.1.1.* Frühere Installs hatten `info.diagnostics_export` / `info.diagnostics_result` / `info.diagnostics_tier`. Der Adapter räumt die alten Datenpunkte beim ersten Start automatisch auf.
 
-### Tier-Labels (diag.tier)
+### Tier-Labels (info.tier)
 
 | Tier         | Bedeutung                                                                |
 |--------------|--------------------------------------------------------------------------|

@@ -258,6 +258,6 @@ Die undokumentierten App-API-Endpoints des Adapters (Szenen-/Musik-/DIY-Biblioth
 
 ### Falsche Farbtemperatur-Bereiche oder kaputte Metadaten
 
-Manche Gerätemodelle liefern falsche Metadaten über die Cloud. Der Adapter hat eingebaute Korrekturen für bekannte Fälle. Die Wiki-Seite **[Geräte](Geraete)** listet jeden SKU und welche Korrekturen (falls vorhanden) angewandt werden. Jedes Gerät hat einen `diag.tier`-State der zeigt wo das Gerät im Katalog steht (`verified` / `reported` / `seed` / `unknown`) — komplette Übersicht auf der [Datenpunkte](Datenpunkte)-Seite.
+Manche Gerätemodelle liefern falsche Metadaten über die Cloud. Der Adapter hat eingebaute Korrekturen für bekannte Fälle. Die Wiki-Seite **[Geräte](Geraete)** listet jeden SKU und welche Korrekturen (falls vorhanden) angewandt werden. Jedes Gerät hat einen `info.tier`-State der zeigt wo das Gerät im Katalog steht (`verified` / `reported` / `seed` / `unknown`) — komplette Übersicht auf der [Datenpunkte](Datenpunkte)-Seite.
 
 Wenn dein Gerät einen falschen Farbtemperatur-Slider zeigt, sich seltsam verhält oder gar nicht in der Liste steht: einen Bericht aus dem Reiter **Experte** an ein [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) hängen — das nächste Release kann den Fix einbauen.

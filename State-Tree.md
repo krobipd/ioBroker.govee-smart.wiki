@@ -38,6 +38,7 @@ Two details worth knowing:
 devices.h61be-1d6f.
 ├── info.name / .model / .serial / .ip
 ├── info.online / .type
+├── info.tier                        (catalogue status of the model — see "Trust tier" below)
 ├── control.power / .brightness / .color_rgb / .color_temperature
 ├── control.gradient_toggle          (only for devices that support it)
 ├── control.dream_view_toggle        (only for devices with Govee's DreamView)
@@ -56,9 +57,8 @@ devices.h61be-1d6f.
 ├── snapshots.snapshot_local         (snapshots saved by this adapter)
 ├── snapshots.snapshot_save / .snapshot_delete   (write a name to save/delete a local snapshot)
 ├── snapshots.refresh_cloud          (write `true` to re-fetch scenes/snapshots/libraries from the Govee Cloud)
-├── segments.count / .command        (per-segment color and brightness, see Segments page)
-│   └── segments.0 / .1 / …          (one channel per segment, with .color and .brightness)
-└── diag.tier                         (catalogue status of the model — see "Diagnostics channel" below)
+└── segments.count / .command        (per-segment color and brightness, see Segments page)
+    └── segments.0 / .1 / …          (one channel per segment, with .color and .brightness)
 ```
 
 ## Sensors and appliances
@@ -67,13 +67,13 @@ devices.h61be-1d6f.
 devices.h5179-3c1b.
 ├── info.name / .model / .serial / .online
 ├── info.gateway                                          (only for sensors that talk through a Govee gateway — shows the gateway instead of an empty IP field)
+├── info.tier                                             (catalogue status of the model, as for lights)
 ├── control.power / .target_temperature / .humidity / .work_mode / .mode_value / …   (only what the device exposes)
 ├── control.oscillation_toggle                            (fans that can swivel)
 ├── control.warm_mist_toggle                              (humidifiers that heat the water before misting)
 ├── sensor.temperature / .humidity / .battery / .co2      (only when the device reports them)
 ├── sensor.air_quality / .filter_life_time                (air purifiers)
-├── events.lack_water_event / .ice_full_event / .body_appeared_event / …   (only for devices that emit these)
-└── diag.tier                                            (same diagnostics channel as lights)
+└── events.lack_water_event / .ice_full_event / .body_appeared_event / …   (only for devices that emit these)
 ```
 
 Sensors and appliances have no LAN protocol — readings come from the App API every 2 minutes, events from the OpenAPI MQTT broker (instant when connected).
@@ -101,13 +101,17 @@ groups.
 - **Sensor and event** datapoints are read-only — writes are ignored.
 - **Empty channels** are pruned automatically. If you don't see `scenes/`, your device doesn't expose scene capabilities to the Cloud.
 
-## Diagnostics channel (diag/)
+## Trust tier and diagnostics report
 
-Each device has its own `diag/` subtree:
+Each device shows the catalogue status of its model in its `info` channel:
 
 | Datapoint           | Type     | What it does                                                                                          |
 |---------------------|----------|-------------------------------------------------------------------------------------------------------|
-| `diag.tier`         | string   | Whether your model is `verified` / `reported` / `seed` / `unknown` (see table below).                  |
+| `info.tier`         | string   | Whether your model is `verified` / `reported` / `seed` / `unknown` (see table below).                  |
+
+> *Moved in v3.3.0.* Until v3.2.1 the status stood as `diag.tier` in a `diag` channel of its own. The first
+> start of v3.3.0 moves it to `info.tier` — its recording, aliases, rooms and functions go along — and
+> removes the `diag` channel. Scripts that read `diag.tier` need adjusting.
 
 **The report is a download, never a datapoint** — since v3.2.0 not even the time of the last report
 is written (`diag.lastExport` is removed at the first start). The adapter's
@@ -139,7 +143,7 @@ followable; markers are **not** comparable between two files.
 
 > *Renamed in v2.1.1.* Earlier installs had `info.diagnostics_export` / `info.diagnostics_result` / `info.diagnostics_tier`. The adapter cleans up the old datapoints on first start.
 
-### Tier labels (diag.tier)
+### Tier labels (info.tier)
 
 | Tier         | Meaning                                                                 |
 |--------------|-------------------------------------------------------------------------|

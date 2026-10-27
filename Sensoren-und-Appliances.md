@@ -19,10 +19,10 @@ Ein typischer Sensor oder eine Appliance landet unter `devices.<sku>-<id>` mit d
 ```
 devices.h5179-aabb.
 ├── info.name / .model / .serial / .online
+├── info.tier                        (Katalog-Status des Modells — Bericht im Reiter Experte)
 ├── control.power / .target_temperature / .work_mode / .mode_value / …  (nur was das Gerät wirklich bietet)
 ├── sensor.temperature / .humidity / .battery / .co2   (nur wenn das Gerät sie meldet)
-├── events.lack_water_event / .ice_full_event / .body_appeared_event / .dirt_detected_event  (nur wenn das Gerät Events sendet)
-└── diag.tier                         (Katalog-Status des Modells — Bericht im Reiter Experte)
+└── events.lack_water_event / .ice_full_event / .body_appeared_event / .dirt_detected_event  (nur wenn das Gerät Events sendet)
 ```
 
 Channels die für ein Gerät nicht gelten, werden nicht angelegt — kein leerer `events/`-Channel bei einem Thermometer. Den vollständigen Layout-Überblick für alle Gerätetypen findest du auf der [Datenpunkte](Datenpunkte)-Seite.
