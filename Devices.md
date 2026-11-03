@@ -12,11 +12,10 @@ Multiple verified user reports on file.
 ### 🟢 User-confirmed
 One user has reported success with diagnostics. More tests welcome.
 
-### ⚪ Experimental
-Untested, no user reports yet.
-The device works like any other; corrections the catalog carries for the
-model (if any) stay off until you enable experimental support in the
-adapter configuration.
+### ⚪ Untested
+No user reports yet. Corrections the catalog carries for the model (if any)
+apply anyway. At start the log names the model "untested" and asks for a
+diagnostics report.
 
 ## Device list
 
@@ -786,13 +785,9 @@ real data — and the adapter improves with every report.
 ### Try it
 
 1. Your device is already in the object browser under
-   `govee-smart.0.devices.<sku>-<id>` — no switch needed for that
+   `govee-smart.0.devices.<sku>-<id>`
 2. Try the functions (power, brightness, color, modes — whatever your
    device supports)
-3. If something is off (a range, a value): tick **"Enable experimental
-   device support"** in the adapter configuration and save — the adapter
-   restarts and applies the corrections the catalog carries for your model,
-   if there are any
 
 ### Export data and share
 
@@ -812,8 +807,7 @@ a pull request against `devices.json` is welcome — see
 ### What happens with your report
 
 Once we have diagnostics from your device, it moves to 🟢 **User-confirmed**
-in the next release — its corrections then apply for everyone, without the
-experimental toggle.
+in the next release.
 
 ---
 

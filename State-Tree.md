@@ -147,7 +147,7 @@ followable; markers are **not** comparable between two files.
 
 | Tier         | Meaning                                                                 |
 |--------------|-------------------------------------------------------------------------|
-| **verified** | Confirmed on real hardware — full per-SKU corrections active.           |
+| **verified** | Confirmed on real hardware.                                             |
 | **reported** | Community-reported, treated as verified.                                |
-| **seed**     | Beta, untested. Turn on **Enable experimental device support** to try the model; where the catalogue carries per-SKU corrections, the toggle applies them. Then export a report in the Expert tab and attach the file to a GitHub issue so the model can be promoted. |
+| **seed**     | Untested. Corrections the catalogue carries for the model apply anyway. Export a report in the Expert tab and attach the file to a GitHub issue so the model can be promoted. |
 | **unknown**  | The SKU isn't in the catalogue yet. Export a report in the Expert tab (Diagnostics) and attach the file to a GitHub issue. |

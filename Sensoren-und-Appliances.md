@@ -87,9 +87,7 @@ Zwei Info-States zeigen was gerade läuft:
 2. [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) öffnen, **die Datei anhängen**, Symptom beschreiben. Der Bericht ist anonymisiert — Adressen, Gerätenamen und WLAN-Namen sind durch Marken ersetzt, Zugangsdaten entfernt.
 3. Falls ein Quirk-Fix in `devices.json` landet, schaltet das nächste Adapter-Release ihn für alle scharf.
 
-**Temperaturen in °F.** Manche Modelle melden die Temperatur der Cloud-Zustandsabfrage in °F — die Liste ist die von govee2mqtt (H5051, H5100, H5103, H5179, H7130–H7135, H713A, H713B, H7170, H7171, H7173). Der Adapter rechnet sie in °C um, bevor sie `sensor.temperature` erreicht; beim H5179 von Haus aus, bei den anderen mit dem Experimentell-Schalter unten. Der Wert der Kontoliste ist immer °C und wird nie umgerechnet.
-
-Bei SKUs die auf der [Geräte](Geraete)-Seite ⚪ zeigen, zusätzlich die Checkbox **"Experimentelle Geräte-Unterstützung aktivieren"** in den Adapter-Einstellungen anhaken — damit greifen die SKU-spezifischen Korrekturen für ungeprüfte Modelle.
+**Temperaturen in °F.** Manche Modelle melden die Temperatur der Cloud-Zustandsabfrage in °F — die Liste ist die von govee2mqtt (H5051, H5100, H5103, H5179, H7130–H7135, H713A, H713B, H7170, H7171, H7173). Der Adapter rechnet sie in °C um, bevor sie `sensor.temperature` erreicht, bei jedem Modell der Liste. Der Wert der Kontoliste ist immer °C und wird nie umgerechnet.
 
 ## Warum Appliance-Befehle begrenzt sind
 

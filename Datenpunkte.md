@@ -150,7 +150,7 @@ Marke, der Bericht bleibt also nachvollziehbar; zwischen zwei Dateien sind die M
 
 | Tier         | Bedeutung                                                                |
 |--------------|--------------------------------------------------------------------------|
-| **verified** | Auf echter Hardware bestätigt — volle SKU-spezifische Korrekturen aktiv. |
+| **verified** | Auf echter Hardware bestätigt.                                           |
 | **reported** | Community-Report, wird wie verified behandelt.                           |
-| **seed**     | Beta, ungetestet. **Experimentelle Geräte-Unterstützung aktivieren** einschalten, um das Modell auszuprobieren; trägt der Katalog SKU-Korrekturen, schaltet der Schalter sie dazu. Danach im Reiter Experte einen Bericht erzeugen und die Datei an ein GitHub-Issue anhängen, damit das Modell aufsteigen kann. |
+| **seed**     | Ungetestet. Korrekturen, die der Katalog für das Modell mitbringt, gelten trotzdem. Im Reiter Experte einen Bericht erzeugen und die Datei an ein GitHub-Issue anhängen, damit das Modell aufsteigen kann. |
 | **unknown**  | SKU steht noch nicht im Katalog. Im Reiter Experte (Diagnose) einen Bericht erzeugen und die Datei an ein GitHub-Issue anhängen. |

@@ -10,7 +10,7 @@ Steuert alle **Govee WiFi-Geräte**:
 - Sensoren — Govee Thermometer und Hygrometer (z.B. H5179)
 - Appliances — Heizgeräte, Luftbefeuchter, Wasserkocher, Eiswürfelbereiter, Lüfter, Luftreiniger, …
 
-Die Wiki-Seite **[Geräte](Geraete)** listet jedes vom Adapter bekannte Modell und seinen Test-Status (verifiziert ✅, User-bestätigt 🟢, experimentell ⚪).
+Die Wiki-Seite **[Geräte](Geraete)** listet jedes vom Adapter bekannte Modell und seinen Test-Status (verifiziert ✅, User-bestätigt 🟢, ungetestet ⚪).
 
 ## Was nicht
 
@@ -113,6 +113,6 @@ Seit 2.37.0 zeigen die Einstellungen den eingehenden Port 4002 als schreibgesch�
 
 **Port 4002 von einem anderen Programm belegt.** Seit 2.40.0 teilt der Adapter den Port 4002 nicht mehr mit einem anderen Programm (zweite Instanz, homebridge-govee, govee2mqtt auf demselben Host). Vorher bekamen beide den Port und nur eines die Antworten der Lampen — still. Jetzt stoppt der lokale Kanal mit einer Warnung und einem Hinweis in der Admin, das andere Programm zu beenden; danach diese Instanz neu starten.
 
-## Experimentelle Geräte-Unterstützung
+## Ungetestete Geräte
 
-Viele Govee-SKUs sind in `devices.json` eingetragen, aber kein Tester hat sie bisher bestätigt — sie zeigen ⚪ auf der [Geräte](Geraete)-Seite. Mit der Checkbox **"Experimentelle Geräte-Unterstützung aktivieren"** in den Adapter-Einstellungen werden für diese Geräte die SKU-spezifischen Quirk-Korrekturen scharf geschaltet (z.B. Farbtemperatur-Bereiche). Die Geräte selbst tauchen unabhängig vom Schalter im State-Tree auf — der Schalter steuert nur, ob bekannte Korrekturen greifen.
+Viele Govee-SKUs sind in `devices.json` eingetragen, aber kein Tester hat sie bisher bestätigt — sie zeigen ⚪ auf der [Geräte](Geraete)-Seite. Sie erscheinen und laufen wie jedes andere Gerät, und jede Korrektur, die der Katalog für ein Modell mitbringt (z.B. einen Farbtemperatur-Bereich), gilt für genau dieses Modell. Beim Start nennt das Log so ein Modell „untested“ und bittet um einen Diagnosebericht: im Reiter **Experte** unter **Diagnose** den Bericht erzeugen und die Datei an ein GitHub-Issue anhängen — damit steigt das Modell auf.

@@ -10,7 +10,7 @@ Controls all **Govee WiFi products**:
 - Sensors — Govee thermometers and hygrometers (e.g. H5179)
 - Appliances — heaters, humidifiers, kettles, ice makers, fans, purifiers, …
 
-The Wiki page **[Devices](Devices)** lists every model the adapter knows about and its test status (verified ✅, user-confirmed 🟢, experimental ⚪).
+The Wiki page **[Devices](Devices)** lists every model the adapter knows about and its test status (verified ✅, user-confirmed 🟢, untested ⚪).
 
 ## What it does not
 
@@ -113,6 +113,6 @@ Since 2.37.0 the settings show the inbound port 4002 as a read-only field: the a
 
 **Port 4002 taken by another process.** Since 2.40.0 the adapter no longer shares port 4002 with another program (a second instance, homebridge-govee, govee2mqtt on the same host). Before, both got the port and only one of them received the lights' replies — silently. Now the local channel stops with a warning and a notice in the admin telling you to stop the other program; after that, restart this instance.
 
-## Experimental device support
+## Untested devices
 
-Many Govee SKUs are documented in `devices.json` but no tester has confirmed them yet — they show ⚪ on the [Devices](Devices) page. Flip the **"Enable experimental device support"** checkbox in the adapter config to activate their per-SKU quirk corrections (e.g. color-temperature range overrides). The devices themselves are always exposed, regardless of the toggle — the toggle only controls whether known quirk corrections kick in.
+Many Govee SKUs are listed in `devices.json` but no tester has confirmed them yet — they show ⚪ on the [Devices](Devices) page. They appear and work like any other device, and every correction the catalogue carries for a model (e.g. a color-temperature range) applies to exactly that model. At start the log names such a model "untested" and asks for a diagnostics report: open the **Expert** tab, create the report under **Diagnostics** and attach the file to a GitHub issue — with it the model moves up.
