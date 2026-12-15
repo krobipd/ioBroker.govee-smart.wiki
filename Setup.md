@@ -95,9 +95,25 @@ The encrypted MQTT bundle, derived after the first successful login, is included
 
 If you have multiple network interfaces (Wi-Fi *and* Ethernet, or multiple VLANs), the adapter may listen on the wrong one and not find devices. Pick the right interface in the adapter settings under **Network Interface**.
 
-## Lights in another subnet
+## Finding lights
 
-Discovery asks three ways at once: the Govee multicast address, the broadcast address of the selected network interface's network (every card's network for "all interfaces"), and every light the adapter has seen before. The adapter only searches where ioBroker itself has a network interface. If the lights sit in a routed network (a separate IoT VLAN, for example), there are two ways: give ioBroker its own interface in that network, or let the router forward multicast and broadcast on ports 4001/4002 (multicast relay). The "Additional scan addresses" setting of 2.40.0 is gone since 2.41.0.
+The setting **Find lights** decides where the search goes (since 3.3.0):
+
+- **Network search and entered addresses** (default) — the Govee multicast address, the broadcast address of the selected network interface's network (every card's network for "all interfaces"), every light the adapter has seen before, and the addresses you entered.
+- **Only network search** — the same without the entered addresses.
+- **Only entered addresses** — the adapter asks nothing but the addresses you entered.
+
+With a Govee account (email and password) the network search also asks the address Govee's account knows for each light.
+
+**Add a light by its IP address** under **Devices** when the search does not reach it — ioBroker in Docker without the host network, or the lights in a routed network such as a separate IoT VLAN. The adapter asks that address once; the light answers with its model and gets its card. On a light's card, **Edit IP address** changes the address, an empty field removes it. The light must have "LAN Control" switched on in the Govee app, and ports 4001–4003 must be open between ioBroker and the light. Without an entered address there are the two other ways: give ioBroker its own interface in that network, or let the router forward multicast and broadcast on ports 4001/4002 (multicast relay).
+
+## Devices in the settings
+
+Under **Devices** the settings show every device as a card: its model, address, reachability and the ways it runs over — LAN, Govee account, API.
+
+**Delete** on a card removes the device with its datapoints. The adapter writes it to its list of excluded devices first: no device list of your Govee account and no answer to the network search brings it back. **Excluded devices…** lists them; tick one to admit it again — it returns with the next device list or its next answer to the search. A light also comes back when you add its address again.
+
+When a device or a datapoint goes, a datapoint you record (History, InfluxDB, SQL) stays with everything above it, and the log counts it. **Delete datapoints with recording** lets it go as well; with **Delete the recorded data too** each recording instance deletes its data first.
 
 ## Ports
 

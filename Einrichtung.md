@@ -95,9 +95,25 @@ Das verschlüsselte MQTT-Bundle (aus dem ersten erfolgreichen Login abgeleitet) 
 
 Bei mehreren Netzwerk-Interfaces (WLAN *und* LAN, oder mehrere VLANs) lauscht der Adapter eventuell auf dem falschen und findet keine Geräte. In den Adapter-Einstellungen unter **Network Interface** das richtige wählen.
 
-## Lampen in einem anderen Subnetz
+## Lampen finden
 
-Die Suche fragt auf drei Wegen gleichzeitig: die Govee-Multicast-Adresse, die Broadcast-Adresse des Netzes der gewählten Netzwerkkarte (bei „alle Interfaces“ das Netz jeder Karte) und jede Lampe, die der Adapter schon kennt. Gesucht wird nur dort, wo ioBroker selbst eine Netzwerkkarte hat. Liegen die Lampen in einem gerouteten Netz (zum Beispiel einem eigenen IoT-VLAN), gibt es zwei Wege: ioBroker bekommt in diesem Netz eine eigene Schnittstelle, oder der Router leitet Multicast und Broadcast auf den Ports 4001/4002 weiter (Multicast-Relay). Die Einstellung „Zusätzliche Suchadressen“ aus 2.40.0 gibt es seit 2.41.0 nicht mehr.
+Die Einstellung **Lampen finden** legt fest, wohin die Suche geht (seit 3.3.0):
+
+- **Netzwerksuche und eingetragene Adressen** (Vorgabe) — die Govee-Multicast-Adresse, die Broadcast-Adresse des Netzes der gewählten Netzwerkkarte (bei „alle Interfaces“ das Netz jeder Karte), jede Lampe, die der Adapter schon kennt, und die eingetragenen Adressen.
+- **Nur Netzwerksuche** — dasselbe ohne die eingetragenen Adressen.
+- **Nur eingetragene Adressen** — der Adapter fragt nur die eingetragenen Adressen.
+
+Mit Govee-Konto (E-Mail und Passwort) fragt die Netzwerksuche zusätzlich die Adresse, die Govees Konto für jede Lampe kennt.
+
+**Lampe per IP-Adresse hinzufügen** unter **Geräte**, wenn die Suche sie nicht erreicht — ioBroker im Docker ohne Host-Netzwerk oder die Lampen in einem gerouteten Netz wie einem eigenen IoT-VLAN. Der Adapter fragt die Adresse einmal; die Lampe antwortet mit ihrem Modell und bekommt ihre Karte. Auf der Karte einer Lampe ändert **IP-Adresse bearbeiten** die Adresse, ein leeres Feld entfernt sie. In der Govee-App muss für die Lampe „LAN Control“ eingeschaltet sein, und die Ports 4001–4003 müssen zwischen ioBroker und der Lampe offen sein. Ohne eingetragene Adresse bleiben die zwei anderen Wege: ioBroker bekommt in diesem Netz eine eigene Schnittstelle, oder der Router leitet Multicast und Broadcast auf den Ports 4001/4002 weiter (Multicast-Relay).
+
+## Geräte in den Einstellungen
+
+Unter **Geräte** zeigen die Einstellungen jedes Gerät als Karte: Modell, Adresse, Erreichbarkeit und die Wege, über die es läuft — LAN, Govee-Account, API.
+
+**Löschen** auf einer Karte entfernt das Gerät samt Datenpunkten. Der Adapter trägt es zuerst in seine Liste ausgeschlossener Geräte ein: keine Geräteliste deines Govee-Kontos und keine Antwort auf die Netzwerksuche holt es zurück. **Ausgeschlossene Geräte…** listet sie; ein Haken lässt ein Gerät wieder zu — es kommt mit der nächsten Geräteliste oder seiner nächsten Antwort auf die Suche zurück. Eine Lampe kommt auch zurück, wenn du ihre Adresse wieder einträgst.
+
+Geht ein Gerät oder ein Datenpunkt, bleibt ein Datenpunkt, den du aufzeichnest (History, InfluxDB, SQL), samt allem über ihm stehen, und das Log zählt ihn. **Datenpunkte mit Aufzeichnung löschen** lässt auch ihn gehen; mit **Auch die aufgezeichneten Daten löschen** löscht jede Aufzeichnungs-Instanz vorher seine Daten.
 
 ## Ports
 
