@@ -85,7 +85,7 @@ Two info states tell you what is currently working:
 2. Open a [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues), **attach the file**, describe the symptom. The report is pseudonymised — addresses, device names and Wi-Fi network names are replaced by markers, credentials are removed.
 3. If a quirk fix lands in `devices.json`, the next adapter release activates it for everyone.
 
-**Temperatures in °F.** Some models report the temperature of the cloud state query in °F — the list is govee2mqtt's (H5051, H5100, H5103, H5179, H7130–H7135, H713A, H713B, H7170, H7171, H7173). The adapter converts it to °C before it reaches `sensor.temperature`, for every model on the list. The account list's reading is always °C and is never converted.
+**Temperatures in °F.** Some models report the temperature of the cloud state query in °F — the list is govee2mqtt's (H5051, H5100, H5103, H5179, H7130–H7135, H713A, H713B, H7170, H7171, H7173). The adapter converts it to °C before it reaches `sensor.temperature`, for every model on the list. The account list's reading is always °C and is never converted. For a model that is not on the list, with a Govee account the adapter compares the cloud's number with the account list's reading of the same sensor: when it is that reading in °F, it is converted. Without an account, or until the account list has delivered a current reading, the number stays as it is.
 
 ## Why appliance commands are limited
 
