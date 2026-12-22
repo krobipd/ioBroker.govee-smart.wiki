@@ -67,7 +67,7 @@ Seit v2.25.0 zeigen die Adapter-Einstellungen EINE Karte **Govee-Verbindung** st
 
 **Verbinden** meldet sich sofort mit dem an, was du gerade eingetippt hast — du musst vorher nicht speichern. Meldet die Karte Erfolg, speicherst du die Einstellungen, damit der Login erhalten bleibt.
 
-> Die Karte braucht **Admin 8**. Der Adapter fordert `admin >= 8.2.0`; auf einem älteren Admin kann die Einstellungsseite sie nicht darstellen.
+> Die Karte braucht **Admin 8**. Seit v3.3.0 fordert der Adapter `admin >= 8.3.27`; auf einem älteren Admin kann die Einstellungsseite sie nicht darstellen.
 
 ### Govee fordert einen Verifizierungscode an
 

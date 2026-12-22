@@ -41,8 +41,8 @@ Die Cloud wird einmal beim Start gefragt, für die Werte, die das Gerät noch ni
 das, sobald ein Diagnosebericht ihre Meldungen zeigt.
 
 Dieselbe Meldung trägt den Ladestand der Akku-Tischlampe H1741 (seit v3.0.0), in `sensor.battery`.
-Govee meldet einen voll geladenen Akku mit etwa 80 Prozent, nicht 100 — der Datenpunkt zeigt die Zahl,
-wie sie kommt. Sobald die Lampe in ihren Akku-Sparmodus wechselt, meldet sie nichts mehr, und der
+Seit v3.3.0 zeigt der Datenpunkt die Balken der Govee-App als 0, 25, 50, 75 oder 100 Prozent; davor
+stand dort die rohe Zahl, bei vollem Akku etwa 80. Sobald die Lampe in ihren Akku-Sparmodus wechselt, meldet sie nichts mehr, und der
 letzte Stand bleibt bis zur nächsten Meldung stehen.
 
 `info.online` spiegelt, was Govee zum Gerät meldet — die Kontoliste, die Zustandsabfrage beim Start, Cloud-Ereignisse und die eigene Statusmeldung des Geräts. Seit v2.1.0 trackt der State beide Kanäle — Werte werden nur weiterhin aktualisiert solange `info.online = true`. Solange der Adapter selbst gestoppt ist, gilt jedes Gerät unabhängig davon als offline — siehe [Verhalten](Verhalten#was-beim-stoppen-des-adapters-passiert).

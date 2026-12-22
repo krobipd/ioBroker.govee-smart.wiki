@@ -40,8 +40,8 @@ once at start, for the values the device has not reported yet (air quality among
 shows it changing). Other appliance models get this as soon as a diagnostics report shows their frames.
 
 The same report carries the charge level of the H1741 battery table lamp (since v3.0.0), in
-`sensor.battery`. Govee reports a fully charged battery as about 80 percent, not 100 — the datapoint
-shows the number as it comes. Once the lamp switches to its battery saver it stops reporting, and the
+`sensor.battery`. Since v3.3.0 the datapoint shows the bars of the Govee app as 0, 25, 50, 75 or
+100 percent; before that it carried the raw number, about 80 for a full battery. Once the lamp switches to its battery saver it stops reporting, and the
 last level stays until the next report.
 
 `info.online` reflects what Govee reports about the device — the account list, the device-state query at start, cloud events and the device's own status push. From v2.1.0 it tracks both channels — readings keep updating only while `info.online` is `true`. While the adapter itself is stopped, every device is marked offline regardless — see [Behavior](Behavior#what-happens-when-the-adapter-is-stopped).
