@@ -54,7 +54,7 @@ letzte Stand bleibt bis zur nächsten Meldung stehen.
 | **App-API-Poll** | alle 2 Minuten | H5179 Thermometer Temperatur/Luftfeuchtigkeit/Batterie |
 | **OpenAPI-MQTT-Push** | sofort wenn verbunden | "kein Wasser im Tank"-Event vom Luftbefeuchter |
 | **Cloud-REST-Poll** | bei Bedarf (Fallback beim Schreiben) | Ziel-Temperatur an ein Heizgerät senden |
-| **Statusmeldung des Geräts** (Konto-Login) | sofort, bei jeder Änderung — je Modell dekodiert, H7127 seit v2.35.0, H1741 seit v3.0.0 | Modus, Stufe und Filterlebensdauer eines Luftreinigers; Ladestand einer Akkulampe |
+| **Statusmeldung des Geräts** (Konto-Login) | sofort, bei jeder Änderung — je Modell dekodiert, H7127 seit v2.35.0, H1741 seit v3.0.0, Heizgeräte, Wasserkocher, H5106 und H5140 seit v3.3.0 | Modus, Stufe und Filterlebensdauer eines Luftreinigers; Ladestand einer Akkulampe; gemessene Temperatur |
 
 Der 2-Minuten-Takt der App-API ist fix. Wer schnellere Sensor-Updates will: OpenAPI-MQTT liefert Events — aber Govee pusht nur bei *Änderung*, nicht periodisch.
 
@@ -87,7 +87,7 @@ Zwei Info-States zeigen was gerade läuft:
 2. [GitHub Issue](https://github.com/krobipd/ioBroker.govee-smart/issues) öffnen, **die Datei anhängen**, Symptom beschreiben. Der Bericht ist anonymisiert — Adressen, Gerätenamen und WLAN-Namen sind durch Marken ersetzt, Zugangsdaten entfernt.
 3. Falls ein Quirk-Fix in `devices.json` landet, schaltet das nächste Adapter-Release ihn für alle scharf.
 
-**Temperaturen in °F.** Manche Modelle melden die Temperatur der Cloud-Zustandsabfrage in °F — die Liste ist die von govee2mqtt (H5051, H5100, H5103, H5179, H7130–H7135, H713A, H713B, H7170, H7171, H7173). Der Adapter rechnet sie in °C um, bevor sie `sensor.temperature` erreicht, bei jedem Modell der Liste. Der Wert der Kontoliste ist immer °C und wird nie umgerechnet. Bei einem Modell, das nicht auf der Liste steht, vergleicht der Adapter mit Govee-Konto die Zahl der Cloud mit dem Messwert der Kontoliste für denselben Sensor: ist sie dieser Messwert in °F, rechnet er sie um. Ohne Konto, oder solange die Kontoliste noch keinen frischen Messwert geliefert hat, bleibt die Zahl, wie sie ist.
+**Temperaturen in °C oder °F.** Seit v3.3.0 steht jede Temperatur in der Einheit, die für das Gerät in der Govee-App eingestellt ist, und der Datenpunkt nennt diese Einheit. Ist die Einstellung nicht bekannt, ist es °C. Stellst du sie in der App um, ändern sich Wert und Einheit innerhalb von zwei Minuten mit; eine eigene Einstellung dafür hat der Adapter nicht. Die gemessene Temperatur (`sensor.temperature`) kommt nur mit einem Govee-Account: Govees API schickt eine Zahl, ohne zu sagen, ob es °C oder °F sind. Ohne Account gibt es diesen Datenpunkt nicht, Feuchte und CO₂ bleiben. Heizgeräte, Wasserkocher, der H5106 und der H5140 melden ihre Temperatur selbst, sie erscheint also mit der ersten Meldung. Eine Zieltemperatur wird in der Einheit gelesen, die Govee dazu nennt; nennt Govee keine, gibt es kein `control.target_temperature`.
 
 ## Warum Appliance-Befehle begrenzt sind
 
