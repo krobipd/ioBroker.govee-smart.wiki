@@ -12,6 +12,8 @@ LED-Strips bestehen aus **Segmenten** — einzeln ansteuerbare Farbzonen. Ein 3-
 - Das Gerät muss per **LAN** erreichbar sein (`info.online` prüfen)
 - Segment-Farben setzen im Scene-, Gradient- oder Music-Modus funktioniert — der Adapter schaltet automatisch vorher in den Farbmodus, praktisch ohne Verzögerung
 
+Eine Ausnahme ist die Deckenleuchte H60A6: Sie nimmt Segmente nur über den **Govee-Account** an, nicht über LAN. Segment 0 bis 11 sind ihr Ring, Segment 12 ist das Hauptlicht. Den Assistenten gibt es für sie nicht.
+
 ## Warum die Anzahl manchmal falsch ist
 
 Govee Cloud liefert oft falsche Werte:

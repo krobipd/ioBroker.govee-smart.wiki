@@ -12,6 +12,8 @@ LED strips are split into **segments** — individually addressable color zones.
 - The device must be reachable on **LAN** (check `info.online`)
 - Setting segment colors while the strip is in Scene, Gradient or Music mode works — the adapter switches to color mode first, with no perceptible delay
 
+One exception is the H60A6 ceiling light: it takes segments over the **Govee account** only, not over LAN. Segments 0 to 11 are its ring, segment 12 is the main light. The wizard is not offered for it.
+
 ## Why the count is sometimes wrong
 
 Govee Cloud often reports incorrect numbers:

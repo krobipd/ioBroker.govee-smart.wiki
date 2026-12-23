@@ -57,6 +57,10 @@ devices.h61be-1d6f.
 ├── snapshots.snapshot_local         (vom Adapter gespeicherte Snapshots)
 ├── snapshots.snapshot_save / .snapshot_delete   (Name schreiben zum Speichern/Löschen lokaler Snapshots)
 ├── snapshots.refresh_cloud          (`true` schreiben, um Szenen/Snapshots/Bibliotheken aus der Govee Cloud neu zu laden)
+├── laser.power / .brightness / .pattern_red / .pattern_green / .pattern_blue   (Projektor H7073, braucht einen Govee-Account)
+├── laser.breathing / .breathing_speed / .orbit / .orbit_speed
+├── aurora.power / .brightness / .flow_speed
+├── aurora.colors / .color_change / .color_change_speed   (eine bis acht Farben als #rrggbb, mit Komma getrennt)
 └── segments.count / .command        (Per-Segment Farbe und Helligkeit, siehe Segmente-Seite)
     └── segments.0 / .1 / …          (ein Kanal pro Segment, mit .color und .brightness)
 ```

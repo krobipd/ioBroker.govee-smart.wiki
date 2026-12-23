@@ -22,7 +22,7 @@ das Modell beim Start „untested“ und bittet um einen Diagnosebericht.
 Klick auf einen Gerätetyp öffnet seine Modelle.
 
 <details>
-<summary><b>Lights</b> · 497 Modelle (✅ 10 · 🟢 18 · ⚪ 469)</summary>
+<summary><b>Lights</b> · 497 Modelle (✅ 10 · 🟢 22 · ⚪ 465)</summary>
 
 | SKU | Govee-Name | Status | Seit |
 | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ Klick auf einen Gerätetyp öffnet seine Modelle.
 | `H6009` | Smart Light | ⚪ | v2.33.0 |
 | `H600A` | Smart Light | ⚪ | v2.33.0 |
 | `H600B` | Smart Light | ⚪ | v2.33.0 |
-| `H600C` | Smart Light | ⚪ | v2.33.0 |
+| `H600C` | Smart Bulb | 🟢 | v2.33.0 |
 | `H600D` | GU10 Smart Bulb | 🟢 | v2.33.0 |
 | `H6010` | Smart Light | ⚪ | v2.30.0 |
 | `H6011` | Smart Light | ⚪ | v2.33.0 |
@@ -99,7 +99,7 @@ Klick auf einen Gerätetyp öffnet seine Modelle.
 | `H601E` | Smart Light | ⚪ | v2.33.0 |
 | `H601F` | Smart Light | ⚪ | v2.33.0 |
 | `H6020` | Smart Light | ⚪ | v2.33.0 |
-| `H6022` | LED Bulb (RGBWW) | ⚪ | v2.0.0 |
+| `H6022` | Table Lamp | 🟢 | v2.0.0 |
 | `H6038` | Smart Light | ⚪ | v2.33.0 |
 | `H6039` | Smart Light | ⚪ | v2.33.0 |
 | `H6042` | Smart Light | ⚪ | v2.33.0 |
@@ -131,9 +131,9 @@ Klick auf einen Gerätetyp öffnet seine Modelle.
 | `H6063` | Smart Light | ⚪ | v2.33.0 |
 | `H6065` | Smart Light | ⚪ | v2.33.0 |
 | `H6066` | Smart Light | ⚪ | v2.33.0 |
-| `H6067` | Smart Light | ⚪ | v2.33.0 |
+| `H6067` | Glide Tri | ⚪ | v2.33.0 |
 | `H6069` | Smart Light | ⚪ | v2.33.0 |
-| `H606A` | Smart Light | ⚪ | v2.33.0 |
+| `H606A` | Glide Hexa Ultra | ⚪ | v2.33.0 |
 | `H6071` | Smart Light | ⚪ | v2.30.0 |
 | `H6072` | Lyra Floor Lamp | 🟢 | v2.16.0 |
 | `H6073` | Smart Light | ⚪ | v2.33.0 |
@@ -162,13 +162,13 @@ Klick auf einen Gerätetyp öffnet seine Modelle.
 | `H6099` | Smart Light | ⚪ | v2.30.0 |
 | `H609D` | Galaxy Light Projector 2 Pro | ⚪ | v2.22.0 |
 | `H60A0` | Smart Light | ⚪ | v2.33.0 |
-| `H60A1` | LED Bulb | ⚪ | v2.0.0 |
+| `H60A1` | Ceiling Light | ⚪ | v2.0.0 |
 | `H60A4` | Smart Light | ⚪ | v2.33.0 |
-| `H60A6` | Smart Light | ⚪ | v2.33.0 |
-| `H60B0` | Smart Light | ⚪ | v2.33.0 |
+| `H60A6` | Ceiling Light | 🟢 | v2.33.0 |
+| `H60B0` | Uplighter Floor Lamp | ⚪ | v2.33.0 |
 | `H60B1` | Smart Light | ⚪ | v2.33.0 |
 | `H60B2` | Smart Light | ⚪ | v2.33.0 |
-| `H60B3` | Smart Light | ⚪ | v2.33.0 |
+| `H60B3` | Uplighter Floor Lamp | ⚪ | v2.33.0 |
 | `H60C1` | Smart Light | ⚪ | v2.33.0 |
 | `H6101` | Smart Light | ⚪ | v2.33.0 |
 | `H6102` | LED Strip | ⚪ | v2.0.0 |
@@ -418,7 +418,7 @@ Klick auf einen Gerätetyp öffnet seine Modelle.
 | `H7070` | Smart Light | ⚪ | v2.33.0 |
 | `H7071` | Decoration Projector | ⚪ | v2.33.0 |
 | `H7072` | Lamp Post Lights | ⚪ | v2.33.0 |
-| `H7073` | Smart Light | ⚪ | v2.33.0 |
+| `H7073` | Projector Light | 🟢 | v2.33.0 |
 | `H7075` | Smart Light | ⚪ | v2.33.0 |
 | `H7076` | Smart Light | ⚪ | v2.33.0 |
 | `H7078` | Smart Light | ⚪ | v2.33.0 |
