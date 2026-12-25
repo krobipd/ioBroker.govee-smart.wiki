@@ -113,7 +113,7 @@ Unter **Geräte** zeigen die Einstellungen jedes Gerät als Karte: Modell, Adres
 
 **Löschen** auf einer Karte entfernt das Gerät samt Datenpunkten. Der Adapter trägt es zuerst in seine Liste ausgeschlossener Geräte ein: keine Geräteliste deines Govee-Kontos und keine Antwort auf die Netzwerksuche holt es zurück. **Ausgeschlossene Geräte…** listet sie; ein Haken lässt ein Gerät wieder zu — es kommt mit der nächsten Geräteliste oder seiner nächsten Antwort auf die Suche zurück. Eine Lampe kommt auch zurück, wenn du ihre Adresse wieder einträgst.
 
-Geht ein Gerät oder ein Datenpunkt, bleibt ein Datenpunkt, den du aufzeichnest (History, InfluxDB, SQL), samt allem über ihm stehen, und das Log zählt ihn. **Datenpunkte mit Aufzeichnung löschen** lässt auch ihn gehen; mit **Auch die aufgezeichneten Daten löschen** löscht jede Aufzeichnungs-Instanz vorher seine Daten.
+Geht ein Gerät oder ein Datenpunkt, bleibt ein Datenpunkt, den du aufzeichnest (History, InfluxDB, SQL), samt allem über ihm stehen, und das Log nennt ihn. **Datenpunkte löschen** lässt auch ihn gehen; mit **Auch die History-Werte löschen** löscht jede Aufzeichnungs-Instanz vorher seine Daten.
 
 ## Ports
 

@@ -113,7 +113,7 @@ Under **Devices** the settings show every device as a card: its model, address, 
 
 **Delete** on a card removes the device with its datapoints. The adapter writes it to its list of excluded devices first: no device list of your Govee account and no answer to the network search brings it back. **Excluded devices…** lists them; tick one to admit it again — it returns with the next device list or its next answer to the search. A light also comes back when you add its address again.
 
-When a device or a datapoint goes, a datapoint you record (History, InfluxDB, SQL) stays with everything above it, and the log counts it. **Delete datapoints with recording** lets it go as well; with **Delete the recorded data too** each recording instance deletes its data first.
+When a device or a datapoint goes, a datapoint you record (History, InfluxDB, SQL) stays with everything above it, and the log names it. **Delete datapoints** lets it go as well; with **Delete the history data too** each recording instance deletes its data first.
 
 ## Ports
 
